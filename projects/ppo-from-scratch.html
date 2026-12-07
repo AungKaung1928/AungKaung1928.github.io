@@ -327,10 +327,10 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
           <code>np.linalg.solve</code> — it shares no algebra with the hand-eliminated formulas the environment
           uses, so agreement to 2.6e−15 rules out sign errors and bad elimination. Check 3 reaches outside the
           code entirely: √(3g/4l) = 3.834058 s⁻¹ is a number you can derive on paper, and the simulator
-          reproduces it to eleven digits.</p>
+          reproduces it to a relative error of 3.4e−11, about ten significant digits.</p>
         <p lang="ja">最も強い検証は1です。質量行列をLagrangianから組み立てて<code>np.linalg.solve</code>で解くため、環境が使う手計算で消去した式とは
           代数を一切共有しません。したがって2.6e−15での一致は、符号ミスや消去の誤りがないことを示します。検証3はコードの外側に根拠を持ちます。
-          √(3g/4l) = 3.834058 s⁻¹は紙の上で導出できる値で、シミュレータはこれを11桁まで再現します。</p>
+          √(3g/4l) = 3.834058 s⁻¹は紙の上で導出できる値で、シミュレータはこれを相対誤差3.4e−11（有効数字約10桁）で再現します。</p>
         <div class="note warnbox">
           <span class="note-label"><span lang="en">What none of this proves</span><span lang="ja">これらが証明しないこと</span></span>
           <p lang="en">gymnasium is not installed, so there is no bit-diff against the reference implementation. Checks 1–3
