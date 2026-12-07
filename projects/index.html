@@ -76,8 +76,8 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
         <div class="card-body">
           <div class="card-top"><h3>A C++ Environment That Matches Python to the Bit</h3>
             <span class="repo">mujoco-vecenv-cpp</span></div>
-          <p lang="en">The Microduck environment rewritten in C++17 on threads: 6,275 of 6,275 observations bit-identical to Python first, speed second. Same PPO loop, no difference in the trained policy.</p>
-          <p lang="ja">Microduck環境をC++17・スレッド並列で再実装。まず6,275個のobservationがPythonとビット単位で一致することを示し、速度はその後。同じPPOループで、学習結果に差はありません。</p>
+          <p lang="en">The Microduck environment rewritten in C++17 on threads: 6,275 of 6,275 observations bit-identical to Python first, speed second. Same PPO loop, similar policy scores; the C++ runs used a 21× weaker velocity penalty, retrain pending.</p>
+          <p lang="ja">Microduck環境をC++17・スレッド並列で再実装。まず6,275個のobservationがPythonとビット単位で一致することを示し、速度はその後。同じPPOループで、policyのスコアは同等。ただしC++側は速度ペナルティが21分の1で学習（再学習は未実施）。</p>
           <p class="result"><b>1.9–2.0×</b> <span lang="en">the Python vector env at 8 workers</span><span lang="ja">Python vector env比（8 workers）</span> · 50M steps <b>3.1 h</b> vs 3.8–4.4 h · 339.4 ± 2.3 vs 348.1 ± 8.1</p>
           <div class="tech"><span>C++17</span><span>MuJoCo</span><span>pybind11</span><span>ASan / TSan</span></div>
           <div class="links">
