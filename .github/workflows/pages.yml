@@ -43,6 +43,7 @@ jobs:
           node tools/check-names.js
           node tools/check-og.js
           node tools/check-twins.js
+          node tools/check-twin-numbers.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
