@@ -798,7 +798,7 @@ ce = vecenv_cpp.Env(make_config(**kw), s); o_cpp = ce.reset(params)
 </section>
 
 <section id="run" data-depth="deep">
-  <div class="sec-head"><span class="sec-num">10</span><h2><span lang="en">Running it</span><span lang="ja">実行方法</span></h2><p class="sec-sub" lang="en">A C++17 compiler, CMake 3.18 or later, Python 3.8 or later, and the Python project next door.</p><p class="sec-sub" lang="ja">C++17コンパイラ、CMake 3.18以降、Python 3.8以降、そして隣のディレクトリにPythonプロジェクトが必要です。</p></div>
+  <div class="sec-head"><span class="sec-num">10</span><h2><span lang="en">Running it</span><span lang="ja">実行方法</span></h2><p class="sec-sub" lang="en">A C++17 compiler, CMake 3.18 or later, Python 3.10 or 3.11, and the Python project next door. Python 3.12 changed <code>sum()</code> of floats to compensated summation, which moves the reward’s last bit on about half the steps, so the bit-for-bit check holds only up to 3.11.</p><p class="sec-sub" lang="ja">C++17コンパイラ、CMake 3.18以降、Python 3.10または3.11、そして隣のディレクトリにPythonプロジェクトが必要です。Python 3.12では浮動小数点の<code>sum()</code>が補正付き加算に変わり、約半数のstepでrewardの最終ビットが変わるため、ビット単位の一致は3.11までしか成り立ちません。</p></div>
   <div class="stack">
     <pre><code>git clone https://github.com/AungKaung1928/microduck-rl.git ../microduck-rl
 (cd ../microduck-rl && python3 -m venv .venv && . .venv/bin/activate \
