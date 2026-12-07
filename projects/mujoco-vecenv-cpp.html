@@ -892,7 +892,7 @@ obs, rew, done, info = envs.step(actions)                     # actions: (8, 14)
       同じ比較から、Pythonのvector environmentの速度は、同プロジェクトが物理計算だけから見積もった値の約半分だと分かりました。プロセス間の往復がその積算に含まれていなかったためです。
       8 workerでのスレッド効率45%はPythonプロセスの42%と同水準で、スケーリングの損失はプロセス分離ではなくチップによるものでした。
       そして本当に重要な証明として、Pythonプロジェクトの50M stepのPPO学習をこのbackendで3つの学習seedについて再実行しました。所要時間は3.8〜4.4時間ではなく各約3.1時間で、
-      得られたpolicyはPython環境で500点満点中339.4 ± 2.3、Python環境で学習したものは348.1 ± 8.1でした。3 seedsではreturnにもsurvivalにもbackend間の差はなく、
+      得られたpolicyはPython環境で500点満点中339.4 ± 2.3、Python環境で学習したものは348.1 ± 8.1でした。3 seedsではreturnにもsurvivalにもbackend間の差はなく（C++側の学習はjoint速度ペナルティが21分の1、2026-11-21修正、再学習は未実施）、、
       途中で同じstep sizeの失敗と同じ対処も再現しています。</p>
   </div>
 </section>
