@@ -295,7 +295,7 @@ html.full .deep-note{display:none}
 .glance-visual{min-width:0;display:flex;flex-direction:column;gap:10px}
 .glance-visual .vtitle{font-family:var(--disp);font-size:.95rem;font-weight:620}
 .glance-visual .vsub{font-size:var(--fs-small);color:var(--muted);margin-top:-6px}
-@media (max-width:600px){.glance-visual{overflow-x:auto;overscroll-behavior-x:contain}.glance-visual .viz{min-width:480px}.glance-visual:focus-visible{outline:2px solid var(--accent);outline-offset:2px}}
+@media (max-width:600px){.glance-visual{overflow-x:auto;overscroll-behavior-x:contain;background:linear-gradient(to left,var(--bg) 40%,transparent) right/32px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,color-mix(in srgb,var(--ink) 22%,transparent),transparent) right/14px 100% no-repeat scroll}.glance-visual .viz{min-width:480px}.glance-visual:focus-visible{outline:2px solid var(--accent);outline-offset:2px}}
 .keypoints{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .keypoints li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:.93rem;line-height:1.5;color:var(--ink2)}
 .keypoints li b{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;color:var(--accent);
