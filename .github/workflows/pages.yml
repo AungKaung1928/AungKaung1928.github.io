@@ -44,6 +44,7 @@ jobs:
           node tools/check-og.js
           node tools/check-twins.js
           node tools/check-twin-numbers.js
+          node tools/check-img-dims.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
