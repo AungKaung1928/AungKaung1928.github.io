@@ -128,7 +128,7 @@ html.dark-mode .sun-icon { display: none; }
 html.dark-mode .moon-icon { display: block; }
 
 /* ── Hero ───────────────────────────────────────────────────────── */
-.hero { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) clamp(2rem, 1rem + 3vw, 4rem); }
+.hero { padding-block: clamp(2.5rem, 1rem + 5vw, 5rem) clamp(2rem, 1rem + 3vw, 4rem); }
 #projects { padding-top: clamp(2rem, 1rem + 3vw, 4rem); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 300px); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
 .hero-text { display: grid; gap: 1.25rem; min-width: 0; }
@@ -162,6 +162,7 @@ section { padding-block: var(--section-y); }
     padding-block: clamp(2rem, 4vw, 3.5rem);
 }
 .project-card + .project-card { border-top: 1px solid var(--border); }
+.section-head + .project-card { padding-top: 0; }
 .project-card:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
 .project-card:nth-of-type(even) .project-fig { order: 2; }
 .project-fig { display: block; overflow: hidden; border-radius: 4px; background: var(--fig-bg); }
