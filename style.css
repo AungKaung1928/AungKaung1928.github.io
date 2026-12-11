@@ -140,10 +140,10 @@ html.dark-mode .moon-icon { display: block; }
 .hero-role { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); letter-spacing: -0.02em; color: var(--ink); }
 .hero-desc { max-width: 34em; color: var(--ink-2); }
 .hero-links, .project-links, .contact-line p { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-.hero-links a, .project-links a, .contact-line a, .more-links a, .section-link {
+.hero-links a, .hero-desc a, .project-links a, .contact-line a, .more-links a, .section-link {
     color: var(--ink); border-bottom: 1px solid var(--border-strong); padding-bottom: 1px; transition: border-color 0.15s, color 0.15s;
 }
-.hero-links a:hover, .project-links a:hover, .contact-line a:hover, .more-links a:hover, .section-link:hover { color: var(--accent); border-color: var(--accent); }
+.hero-links a:hover, .hero-desc a:hover, .project-links a:hover, .contact-line a:hover, .more-links a:hover, .section-link:hover { color: var(--accent); border-color: var(--accent); }
 a.link-strong { color: var(--accent); border-color: var(--accent); }
 .hero-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
 
