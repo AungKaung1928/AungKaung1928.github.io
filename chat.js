@@ -65,9 +65,9 @@ const TOPICS = [
            "## What the day job looks like\n" +
            "ROS 2 systems work: autonomous mobile robots, perception pipelines, and getting software onto physical machines. C++ and Python on Linux, with Nav2, SLAM, PCL and MoveIt 2 as the working toolset.\n\n" +
            "## What the projects prove\n" +
-           "- Microduck Balance and Push Recovery — a PPO policy for a 14-servo biped, with the reward rebuilt from measurement and a PD baseline it has to beat\n" +
-           "- Threaded C++ MuJoCo Backend, Bit-Identical — the same environment in C++17 on threads, 6,275 of 6,275 observations identical to the Python one, about 2x its throughput at 8 workers\n" +
            "- SO-ARM100 Manipulation with RL, Imitation and Language — one bench, three ways of learning the same arm tasks, one evaluation protocol\n" +
+           "- Threaded C++ MuJoCo Backend, Bit-Identical — the same environment in C++17 on threads, 6,275 of 6,275 observations identical to the Python one, about 2x its throughput at 8 workers\n" +
+           "- Microduck Balance and Push Recovery — a PPO policy for a 14-servo biped, with the reward rebuilt from measurement and a PD baseline it has to beat\n" +
            "- Tabletop Clutter Detector, INT8 on One Thread — an anchor-free detector, COCO mAP implemented from scratch, then quantised and pruned for a one-thread latency budget\n" +
            "Earlier: PPO vs LQR on Cart-Pole, Cube Pose Regression CNN, MoveIt 2 Pick & Place Demo, Fleet Monitoring System.\n\n" +
            "Together they cover model, policy, simulation backend, and the infrastructure around them.\n\n" +
@@ -364,8 +364,8 @@ const TOPICS = [
         a: "Yes. Every current project trains a PyTorch model against a hand-written baseline measured first: Microduck PPO 344.8 vs PD 175.8 of 500; arm RL, imitation and language policies; detector mAP 0.911 vs 0.532, then INT8. Earlier: cube-pose CNN 0.59 mm, PPO vs LQR over 16 seeds. CPU only, no publications.",
         deep: "## What is actually here\n" +
            "Learned projects, all public, all reproducible on a CPU:\n" +
-           "- Microduck Balance and Push Recovery — PPO with a running normaliser and a truncation bootstrap, a reward rebuilt from measured term shares, a PD baseline of 175.2 ± 3.1 of 500 under that reward\n" +
            "- SO-ARM100 Manipulation — one bench, then curriculum PPO with and without domain randomisation, behaviour cloning, DAgger, an action-chunking transformer with a 10-to-200-demonstration scaling curve, and a language-conditioned policy scored on held-out paraphrases and unseen task-colour pairs. 291 tests green in CI; imitation measured: action chunking lifts 0.77 where single-step cloning lifts 0.05\n" +
+           "- Microduck Balance and Push Recovery — PPO with a running normaliser and a truncation bootstrap, a reward rebuilt from measured term shares, a PD baseline of 175.2 ± 3.1 of 500 under that reward\n" +
            "- Tabletop Clutter Detector — anchor-free detection with a heatmap, size and offset head. 380,631 parameters, mAP@[.5:.95] 0.911 against a fitted classical pipeline's 0.532, 1.20 ms per image through ONNX Runtime at 8 threads, then static INT8 in QDQ form and structured channel pruning for the one-thread budget\n" +
            "- Earlier: Cube Pose Regression CNN — a spatial soft-argmax head, 27k parameters, 0.59 mm median error, beating a 130k generic head at a fifth of the size; and PPO vs LQR on Cart-Pole — PPO from scratch, 16 seeds, three ablations with two-sided permutation tests\n" +
            "## The method that runs through all of them\n" +
