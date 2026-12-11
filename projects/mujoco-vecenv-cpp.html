@@ -55,7 +55,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
     </div>
     <dl class="factgrid">
       <div class="fact"><dt><span lang="en">Equality</span><span lang="ja">一致</span></dt><dd><em>6,275 / 6,275</em> <span lang="en">identical · 0 reward diffs</span><span lang="ja">一致 · reward差 0</span></dd></div>
-      <div class="fact"><dt>PPO, 50M steps</dt><dd><em>339.4</em> vs 348.1 <span lang="en">of 500 · 3 seeds each</span><span lang="ja">（500点満点）· 各3 seeds</span> · 3.1 h vs 3.8–4.4 h</dd></div>
+      <div class="fact"><dt>PPO, 50M steps</dt><dd><em>339.4</em> vs 348.1 <span lang="en">of 500 · 3 seeds each</span><span lang="ja">（500点満点）· 各3 seeds</span> · 3.1–3.2 h vs 3.8–4.4 h</dd></div>
       <div class="fact"><dt>C++ vs Python, 8 workers</dt><dd><em>1.9–2.0×</em> env-steps/s</dd></div>
       <div class="fact"><dt><span lang="en">Full env, 8 threads</span><span lang="ja">環境全体・8スレッド</span></dt><dd>20,287 burst · 13.3–16.2k sustained</dd></div>
       <div class="fact"><dt><span lang="en">Tests</span><span lang="ja">テスト</span></dt><dd><span lang="en">39 C++ cases · 86 Python tests</span><span lang="ja">C++ 39ケース · Python 86テスト</span></dd></div>
@@ -98,7 +98,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
         </div>
         <div>
           <span class="tag"><span lang="en">C++17 · 8 threads, this repo</span><span lang="ja">C++17 · 8スレッド（本リポジトリ）</span></span>
-          <span class="big">3.1 h</span>
+          <span class="big">3.1–3.2 h</span>
           <p lang="en">Same 50M-step PPO run, <code>ppo.py</code> unchanged, one reward weight 21× weaker (fixed 2026-11-21, retrain pending). Return <strong>339.4 ± 2.3</strong> over 3 seeds — no backend difference. Shared memory, one atomic counter; ASan · UBSan · TSan clean in CI.</p>
           <p lang="ja">同じ50M stepのPPO学習、<code>ppo.py</code>は無修正（reward重み1つが21分の1、2026-11-21修正、再学習は未実施）。returnは<strong>339.4 ± 2.3</strong>（3 seeds）でbackend間の差なし。共有メモリとatomicカウンタ1つ。CIでASan · UBSan · TSanすべてクリア。</p>
         </div>
@@ -109,7 +109,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
       <details class="tbl"><summary><span lang="en">Numbers as a table</span><span lang="ja">数値を表で見る</span></summary>
         <div class="tablewrap"><table><thead><tr><th><span lang="en">Measure</span><span lang="ja">項目</span></th><th class="num">Python</th><th class="num">C++</th></tr></thead>
         <tbody><tr class="hl"><td><span lang="en">env-steps/s, 8 workers</span><span lang="ja">8 workerでのenv-steps/s</span></td><td class="num">6,385</td><td class="num">12,327 (1.93×)</td></tr>
-        <tr><td><span lang="en">50M-step PPO, wall time</span><span lang="ja">50M step PPOの所要時間</span></td><td class="num">3.8–4.4 h</td><td class="num">3.1 h</td></tr>
+        <tr><td><span lang="en">50M-step PPO, wall time</span><span lang="ja">50M step PPOの所要時間</span></td><td class="num">3.8–4.4 h</td><td class="num">3.1–3.2 h</td></tr>
         <tr><td><span lang="en">return of 500, 3 seeds</span><span lang="ja">return（500点満点）、3 seeds</span></td><td class="num">348.1 ± 8.1</td><td class="num">339.4 ± 2.3</td></tr>
         <tr><td><span lang="en">efficiency at 8 workers</span><span lang="ja">8 workerでの効率</span></td><td class="num">42%</td><td class="num">45%</td></tr>
         <tr><td><span lang="en">observations bit-identical</span><span lang="ja">ビット一致したobservation</span></td><td class="num" colspan="2">6,275 / 6,275</td></tr></tbody></table></div></details>
@@ -117,7 +117,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
     <ul class="keypoints">
       <li><b>01</b><span lang="en"><strong>Bit-identical to the Python environment.</strong> 6,275 of 6,275 observations, 0 reward diffs over 25 episodes with no tolerance; CI reruns it on every push against a pinned commit of the Python repo.</span><span lang="ja"><strong>Python環境とビット単位で一致。</strong>25 episodesで6,275個中6,275個のobservationが一致、reward差0、許容誤差なし。CIがpushごとに、Pythonリポジトリの固定コミットに対して再実行。</span></li>
       <li><b>02</b><span lang="en"><strong>1.9–2.0× the Python processes at 8 workers.</strong> 12,327 vs 6,385 env-steps/s under identical random actions, above the 1.3× the README set as the bar; the full environment alone runs 20,287 burst and 13,300–16,200 sustained over six minutes.</span><span lang="ja"><strong>8 workerでPythonプロセスの1.9〜2.0倍。</strong>同一のランダムactionで12,327対6,385 env-steps/s。READMEが定めた基準1.3×を上回る。環境単体では20,287 burst、6分間のsustainedで13,300〜16,200。</span></li>
-      <li><b>03</b><span lang="en"><strong>Trains a similar policy, faster.</strong> The C++ runs used a joint-velocity penalty 21× weaker (fixed 2026-11-21, retrain pending). The 50M-step PPO run takes 3.1 h here vs 3.8–4.4 h; 339.4 ± 2.3 vs 348.1 ± 8.1 of 500 over 3 seeds, no backend difference in return or survival, and the same step-size failure and fix reproduce.</span><span lang="ja"><strong>同等のpolicyをより速く学習。</strong>C++側はjoint速度ペナルティが21分の1でした（2026-11-21修正、再学習は未実施）。50M stepのPPO学習は3.8〜4.4時間に対して3.1時間。3 seedsで500点中339.4 ± 2.3対348.1 ± 8.1、returnにもsurvivalにもbackend間の差なし。同じstep sizeの失敗と対処も再現。</span></li>
+      <li><b>03</b><span lang="en"><strong>Trains a similar policy, faster.</strong> The C++ runs used a joint-velocity penalty 21× weaker (fixed 2026-11-21, retrain pending). The 50M-step PPO run takes 3.1–3.2 h here vs 3.8–4.4 h; 339.4 ± 2.3 vs 348.1 ± 8.1 of 500 over 3 seeds, no backend difference in return or survival, and the same step-size failure and fix reproduce.</span><span lang="ja"><strong>同等のpolicyをより速く学習。</strong>C++側はjoint速度ペナルティが21分の1でした（2026-11-21修正、再学習は未実施）。50M stepのPPO学習は3.8〜4.4時間に対して3.1〜3.2時間。3 seedsで500点中339.4 ± 2.3対348.1 ± 8.1、returnにもsurvivalにもbackend間の差なし。同じstep sizeの失敗と対処も再現。</span></li>
       <li><b>04</b><span lang="en"><strong>39 C++ cases, 86 Python tests, three sanitizers.</strong> CI builds Release plus ASan/UBSan and TSan; four arithmetic details (numpy's pairwise sum, <code>pow</code>, float32 widening, solver warm-start) decided the last bit.</span><span lang="ja"><strong>C++ 39ケース、Python 86テスト、3つのsanitizer。</strong>CIはReleaseに加えASan/UBSanとTSanでビルド。最終ビットを決めたのは4つの演算の細部（numpyのpairwise sum、<code>pow</code>、float32の拡張、ソルバーのwarm-start）。</span></li>
       <li class="neg"><b>05</b><span lang="en"><strong>Scaling stalls at 45% — the chip, not the processes.</strong> Thread efficiency at 8 workers matches the Python processes' 42%, and the Python environment delivers about 6,400 env-steps/s, half the 13,300 its project had budgeted. Equality is proven on one machine, one compiler, one C library.</span><span lang="ja"><strong>スケーリングは効率45%で頭打ち — 原因はプロセスではなくチップ。</strong>8 workerでのスレッド効率はPythonプロセスの42%と同水準。Python環境は約6,400 env-steps/sで、同プロジェクトが見積もった13,300の半分。一致の証明は1台のマシン・1つのコンパイラ・1つのCライブラリでのもの。</span></li>
     </ul>
@@ -877,7 +877,7 @@ obs, rew, done, info = envs.step(actions)                     # actions: (8, 14)
       project had budgeted from physics alone, because the inter-process round trip had never been in that
       composition. Thread efficiency at eight workers, 45%, matched the Python processes' 42%, so process
       isolation was not the scaling loss; the chip is. Then the proof that matters: the Python project's full
-      50M-step PPO run, repeated on this backend on three training seeds in about 3.1 hours each instead of
+      50M-step PPO run, repeated on this backend on three training seeds in 3.1–3.2 hours each instead of
       3.8 to 4.4, trains policies that score 339.4 ± 2.3 of 500 on the Python environment against 348.1 ± 8.1
       for the ones trained there, with no backend difference in return or survival at three seeds (the C++ runs used a 21× weaker joint-velocity penalty, fixed 2026-11-21, retrain pending),
       and it reproduces the same step-size failure and the same fix along the way.</p>
@@ -891,7 +891,7 @@ obs, rew, done, info = envs.step(actions)                     # actions: (8, 14)
       同一のランダムactionでの直接比較では、8 workerでC++スレッドがPythonプロセスの1.9〜2.0倍で、READMEがビルドに見合う閾値として定めた1.3×を上回りました。
       同じ比較から、Pythonのvector environmentの速度は、同プロジェクトが物理計算だけから見積もった値の約半分だと分かりました。プロセス間の往復がその積算に含まれていなかったためです。
       8 workerでのスレッド効率45%はPythonプロセスの42%と同水準で、スケーリングの損失はプロセス分離ではなくチップによるものでした。
-      そして本当に重要な証明として、Pythonプロジェクトの50M stepのPPO学習をこのbackendで3つの学習seedについて再実行しました。所要時間は3.8〜4.4時間ではなく各約3.1時間で、
+      そして本当に重要な証明として、Pythonプロジェクトの50M stepのPPO学習をこのbackendで3つの学習seedについて再実行しました。所要時間は3.8〜4.4時間ではなく各3.1〜3.2時間で、
       得られたpolicyはPython環境で500点満点中339.4 ± 2.3、Python環境で学習したものは348.1 ± 8.1でした。3 seedsではreturnにもsurvivalにもbackend間の差はなく（C++側の学習はjoint速度ペナルティが21分の1、2026-11-21修正、再学習は未実施）、、
       途中で同じstep sizeの失敗と同じ対処も再現しています。</p>
   </div>

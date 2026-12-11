@@ -224,7 +224,7 @@ const TOPICS = [
         k: ['!c++', '!cpp', '!c++17', '!bit-identical', '!bit identical', '!bit-exact', '!thread', '!threads', '!threaded', '!multithreading', '!pybind', '!pybind11', '!cmake', '!sanitizer', '!sanitizers', '!asan', '!tsan', '!vector environment', '!vector env', '!backend', '!vecenv', '!numpy'],
         a: "The Microduck environment in C++17 on threads (pybind11, CMake), drop-in for the Python training script.\n" +
            "6,275 of 6,275 observations bit-identical to Python; 1.9–2.0x the Python processes at 8 workers; CI under ASan, UBSan, TSan.\n" +
-           "Full 50M PPO run: 3.1 h vs 4.4, 1.41x not 2x. Walkthrough: projects/mujoco-vecenv-cpp.html",
+           "Full 50M PPO run: 3.1–3.2 h vs 3.8–4.4 h over 3 seeds, 1.25x–1.43x, not 2x. Walkthrough: projects/mujoco-vecenv-cpp.html",
         deep: "## Threaded C++ MuJoCo Backend, Bit-Identical — C++17, MuJoCo, pybind11, CMake\n" +
            "A vector environment is the object that steps N copies of a simulated robot together so a policy sees a batch of observations per step. Python can only run one thread of its own code at a time, so the Microduck project's vector environment forks eight processes and talks to them through pipes. This repository is the same environment in C++17 on threads.\n" +
            "## The one claim\n" +
