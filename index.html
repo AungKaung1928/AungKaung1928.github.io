@@ -109,18 +109,18 @@
                 </div>
 
                 <article class="project-card">
-                    <div class="project-fig"><img src="img/microduck.webp" width="960" height="600" loading="lazy" decoding="async" alt="MuJoCo render of the Microduck biped standing"></div>
+                    <div class="project-fig"><img src="img/so-arm100.webp" width="960" height="600" loading="lazy" decoding="async" alt="MuJoCo render of the SO-ARM100 arm next to the red cube"></div>
                     <div class="project-body">
-                        <h3>Microduck Balance and Push Recovery</h3>
-                        <p class="project-num"><b>344.8</b> <span>vs PD 175.8 <span lang="en">of 500</span><span lang="ja">（500点満点）</span></span></p>
-                        <p class="project-line" lang="en">PPO balance policy for a small biped, 100 episodes × 5 seeds; upright 50% vs 13% of steps.</p>
-                        <p class="project-line" lang="ja">小型二足ロボットのPPOバランスpolicy、100 episodes × 5 seeds。直立時間 50% vs 13%。</p>
-                        <p class="project-limit" lang="en">Limit: domain randomisation made held-out physics worse (upright 28% vs 47%).</p>
-                        <p class="project-limit" lang="ja">限界：domain randomisationはheld-out物理モデルで悪化（直立 28% vs 47%）。</p>
-                        <ul class="project-tech"><li>Python</li><li>MuJoCo</li><li>PyTorch</li><li>ONNX</li></ul>
+                        <h3>SO-ARM100 Manipulation with RL, Imitation and Language</h3>
+                        <p class="project-num"><b>0.77</b> <span><span lang="en">lift success, ACT vs BC 0.05</span><span lang="ja">lift成功率、ACT vs BC 0.05</span></span></p>
+                        <p class="project-line" lang="en">From the camera (scripted expert 0.93, DAgger 0.14). DR fine-tune halves the held-out drop, 0.120 → 0.056.</p>
+                        <p class="project-line" lang="ja">カメラ入力（scripted expert 0.93、DAgger 0.14）。DR fine-tuneでheld-out低下が半減 0.120 → 0.056。</p>
+                        <p class="project-limit" lang="en">Limit: RL is one training seed; the language policy is weak (0.11 seen, 0.03 unseen).</p>
+                        <p class="project-limit" lang="ja">限界：RLは学習1 seedのみ。language policyは弱い（既知 0.11、未知 0.03）。</p>
+                        <ul class="project-tech"><li>Python</li><li>MuJoCo</li><li>PyTorch</li><li>LeRobot</li></ul>
                         <p class="project-links">
-                            <a href="projects/microduck-rl.html" class="link-strong"><span lang="en">How it works</span><span lang="ja">解説を読む</span> <span aria-hidden="true">→</span></a>
-                            <a href="https://github.com/AungKaung1928/microduck-rl" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                            <a href="projects/so-arm100.html" class="link-strong"><span lang="en">How it works</span><span lang="ja">解説を読む</span> <span aria-hidden="true">→</span></a>
+                            <a href="https://github.com/AungKaung1928/so-arm100-rl" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
                         </p>
                     </div>
                 </article>
@@ -143,18 +143,18 @@
                 </article>
 
                 <article class="project-card">
-                    <div class="project-fig"><img src="img/so-arm100.webp" width="960" height="600" loading="lazy" decoding="async" alt="MuJoCo render of the SO-ARM100 arm next to the red cube"></div>
+                    <div class="project-fig"><img src="img/microduck.webp" width="960" height="600" loading="lazy" decoding="async" alt="MuJoCo render of the Microduck biped standing"></div>
                     <div class="project-body">
-                        <h3>SO-ARM100 Manipulation with RL, Imitation and Language</h3>
-                        <p class="project-num"><b>0.77</b> <span><span lang="en">lift success, ACT vs BC 0.05</span><span lang="ja">lift成功率、ACT vs BC 0.05</span></span></p>
-                        <p class="project-line" lang="en">From the camera (scripted expert 0.93, DAgger 0.14). DR fine-tune halves the held-out drop, 0.120 → 0.056.</p>
-                        <p class="project-line" lang="ja">カメラ入力（scripted expert 0.93、DAgger 0.14）。DR fine-tuneでheld-out低下が半減 0.120 → 0.056。</p>
-                        <p class="project-limit" lang="en">Limit: RL is one training seed; the language policy is weak (0.11 seen, 0.03 unseen).</p>
-                        <p class="project-limit" lang="ja">限界：RLは学習1 seedのみ。language policyは弱い（既知 0.11、未知 0.03）。</p>
-                        <ul class="project-tech"><li>Python</li><li>MuJoCo</li><li>PyTorch</li><li>LeRobot</li></ul>
+                        <h3>Microduck Balance and Push Recovery</h3>
+                        <p class="project-num"><b>344.8</b> <span>vs PD 175.8 <span lang="en">of 500</span><span lang="ja">（500点満点）</span></span></p>
+                        <p class="project-line" lang="en">PPO balance policy for a small biped, 100 episodes × 5 seeds; upright 50% vs 13% of steps.</p>
+                        <p class="project-line" lang="ja">小型二足ロボットのPPOバランスpolicy、100 episodes × 5 seeds。直立時間 50% vs 13%。</p>
+                        <p class="project-limit" lang="en">Limit: domain randomisation made held-out physics worse (upright 28% vs 47%).</p>
+                        <p class="project-limit" lang="ja">限界：domain randomisationはheld-out物理モデルで悪化（直立 28% vs 47%）。</p>
+                        <ul class="project-tech"><li>Python</li><li>MuJoCo</li><li>PyTorch</li><li>ONNX</li></ul>
                         <p class="project-links">
-                            <a href="projects/so-arm100.html" class="link-strong"><span lang="en">How it works</span><span lang="ja">解説を読む</span> <span aria-hidden="true">→</span></a>
-                            <a href="https://github.com/AungKaung1928/so-arm100-rl" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                            <a href="projects/microduck-rl.html" class="link-strong"><span lang="en">How it works</span><span lang="ja">解説を読む</span> <span aria-hidden="true">→</span></a>
+                            <a href="https://github.com/AungKaung1928/microduck-rl" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
                         </p>
                     </div>
                 </article>
