@@ -55,18 +55,21 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
     </div>
     <div class="cards">
 
-      <article class="card" style="--h:#8c6e33">
+      <article class="card" style="--h:#96605f">
         <div class="hue"></div>
         <div class="card-body">
-          <div class="card-top"><h3>Microduck Balance and Push Recovery</h3>
-            <span class="repo">microduck-rl</span></div>
-          <p lang="en">A balance-and-recover policy for a 25 cm, 14-servo biped, trained with PPO in CPU MuJoCo against a PD baseline. Domain randomisation was run, came out worse on held-out physics, and is reported as such.</p>
-          <p lang="ja">25 cm・14サーボの二足ロボットに、CPU版MuJoCoでPPOによるバランス維持・復帰policyを学習し、PD baselineと比較。Domain randomisationはheld-out物理で悪化し、そのまま報告しています。</p>
-          <p class="result"><b>PPO 344.8 ± 2.9</b> vs PD 175.8 ± 0.2 <span lang="en">of 500</span><span lang="ja">（500点満点）</span> · 100 episodes × 5 seeds</p>
-          <div class="tech"><span>MuJoCo</span><span>PyTorch CPU</span><span>PPO</span><span>system ID</span><span>sim-to-real</span></div>
+          <div class="card-top"><h3>One Arm, Three Ways to Learn It</h3>
+            <span class="repo">so-arm100-sim · -rl · -il · -vla</span></div>
+          <p lang="en">One MuJoCo bench for the SO-ARM100 arm (four tasks, scripted expert, held-out physics) and three policy repos on it: curriculum PPO, imitation from BC to ACT, and a language-conditioned policy. All measured at 100 episodes × 5 seeds.</p>
+          <p lang="ja">SO-ARM100用の共通MuJoCoベンチ（4タスク、scripted expert、held-out physics）と、その上の3つのpolicy：curriculum PPO、BCからACTまでのimitation learning、language-conditioned policy。すべて100 episodes × 5 seedsで計測。</p>
+          <p class="result">ACT <b>0.77</b> <span lang="en">lift from the camera</span><span lang="ja">（カメラ入力でのlift成功率）</span> vs BC 0.05 · expert 0.93 · <span lang="en">DR fine-tune halves held-out drop</span><span lang="ja">DR fine-tuneでheld-out低下が半減</span> 0.120 → 0.056</p>
+          <div class="tech"><span>PyTorch CPU</span><span>PPO</span><span>BC · DAgger · ACT</span><span>LeRobotDataset</span><span>MiniLM</span></div>
           <div class="links">
-            <a class="primary" href="microduck-rl.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
-            <a href="https://github.com/AungKaung1928/microduck-rl" target="_blank" rel="noopener"><span lang="en">Repository ↗</span><span lang="ja">リポジトリ ↗</span></a>
+            <a class="primary" href="so-arm100.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
+            <a href="https://github.com/AungKaung1928/so-arm100-sim" target="_blank" rel="noopener">Bench ↗</a>
+            <a href="https://github.com/AungKaung1928/so-arm100-rl" target="_blank" rel="noopener">RL ↗</a>
+            <a href="https://github.com/AungKaung1928/so-arm100-il" target="_blank" rel="noopener">Imitation ↗</a>
+            <a href="https://github.com/AungKaung1928/so-arm100-vla" target="_blank" rel="noopener">Language ↗</a>
           </div>
         </div>
       </article>
@@ -87,21 +90,18 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
         </div>
       </article>
 
-      <article class="card" style="--h:#96605f">
+      <article class="card" style="--h:#8c6e33">
         <div class="hue"></div>
         <div class="card-body">
-          <div class="card-top"><h3>One Arm, Three Ways to Learn It</h3>
-            <span class="repo">so-arm100-sim · -rl · -il · -vla</span></div>
-          <p lang="en">One MuJoCo bench for the SO-ARM100 arm (four tasks, scripted expert, held-out physics) and three policy repos on it: curriculum PPO, imitation from BC to ACT, and a language-conditioned policy. All measured at 100 episodes × 5 seeds.</p>
-          <p lang="ja">SO-ARM100用の共通MuJoCoベンチ（4タスク、scripted expert、held-out physics）と、その上の3つのpolicy：curriculum PPO、BCからACTまでのimitation learning、language-conditioned policy。すべて100 episodes × 5 seedsで計測。</p>
-          <p class="result">ACT <b>0.77</b> <span lang="en">lift from the camera</span><span lang="ja">（カメラ入力でのlift成功率）</span> vs BC 0.05 · expert 0.93 · <span lang="en">DR fine-tune halves held-out drop</span><span lang="ja">DR fine-tuneでheld-out低下が半減</span> 0.120 → 0.056</p>
-          <div class="tech"><span>PyTorch CPU</span><span>PPO</span><span>BC · DAgger · ACT</span><span>LeRobotDataset</span><span>MiniLM</span></div>
+          <div class="card-top"><h3>Microduck Balance and Push Recovery</h3>
+            <span class="repo">microduck-rl</span></div>
+          <p lang="en">A balance-and-recover policy for a 25 cm, 14-servo biped, trained with PPO in CPU MuJoCo against a PD baseline. Domain randomisation was run, came out worse on held-out physics, and is reported as such.</p>
+          <p lang="ja">25 cm・14サーボの二足ロボットに、CPU版MuJoCoでPPOによるバランス維持・復帰policyを学習し、PD baselineと比較。Domain randomisationはheld-out物理で悪化し、そのまま報告しています。</p>
+          <p class="result"><b>PPO 344.8 ± 2.9</b> vs PD 175.8 ± 0.2 <span lang="en">of 500</span><span lang="ja">（500点満点）</span> · 100 episodes × 5 seeds</p>
+          <div class="tech"><span>MuJoCo</span><span>PyTorch CPU</span><span>PPO</span><span>system ID</span><span>sim-to-real</span></div>
           <div class="links">
-            <a class="primary" href="so-arm100.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
-            <a href="https://github.com/AungKaung1928/so-arm100-sim" target="_blank" rel="noopener">Bench ↗</a>
-            <a href="https://github.com/AungKaung1928/so-arm100-rl" target="_blank" rel="noopener">RL ↗</a>
-            <a href="https://github.com/AungKaung1928/so-arm100-il" target="_blank" rel="noopener">Imitation ↗</a>
-            <a href="https://github.com/AungKaung1928/so-arm100-vla" target="_blank" rel="noopener">Language ↗</a>
+            <a class="primary" href="microduck-rl.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
+            <a href="https://github.com/AungKaung1928/microduck-rl" target="_blank" rel="noopener"><span lang="en">Repository ↗</span><span lang="ja">リポジトリ ↗</span></a>
           </div>
         </div>
       </article>
