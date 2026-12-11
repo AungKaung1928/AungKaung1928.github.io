@@ -170,8 +170,8 @@ Projects — four current, all robot learning on CPU, plus four earlier ones.
    held-out sentence templates per task; splits seen / paraphrase / combo;
    SmolVLA-base run zero-shot in the same simulator as a reference line only;
    a LoRA gate at 0.51 s per step on a 176.7M stand-in passed its
-   pre-written under-5-s rule. Measured so far: 129 tests (63 / 21 / 21 / 24)
-   green; MiniLM cosines are dominated by surface words (lift green vs
+   pre-written under-5-s rule. 291 tests (96 / 54 / 47 / 94) green
+   in CI; MiniLM cosines are dominated by surface words (lift green vs
    lift blue 0.82, a true paraphrase 0.59), so paraphrase generalisation has
    to be tested, not assumed. Bench reference measured: scripted expert at
    100 episodes x 5 seeds, reach 1.00 everywhere, lift and pick-and-place
