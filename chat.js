@@ -67,7 +67,7 @@ const TOPICS = [
            "## What the projects prove\n" +
            "- SO-ARM100 Manipulation with RL, Imitation and Language — one bench, three ways of learning the same arm tasks, one evaluation protocol\n" +
            "- Threaded C++ MuJoCo Backend, Bit-Identical — the same environment in C++17 on threads, 6,275 of 6,275 observations identical to the Python one, about 2x its throughput at 8 workers\n" +
-           "- Microduck Balance and Push Recovery — a PPO policy for a 14-servo biped, with the reward rebuilt from measurement and a PD baseline it has to beat\n" +
+           "- Microduck: PPO Balance Under Repeated Pushes — a PPO policy for a 14-servo biped, with the reward rebuilt from measurement and a PD baseline it has to beat\n" +
            "- Tabletop Clutter Detector, INT8 on One Thread — an anchor-free detector, COCO mAP implemented from scratch, then quantised and pruned for a one-thread latency budget\n" +
            "Earlier: PPO vs LQR on Cart-Pole, Cube Pose Regression CNN, MoveIt 2 Pick & Place Demo, Fleet Monitoring System.\n\n" +
            "Together they cover model, policy, simulation backend, and the infrastructure around them.\n\n" +
@@ -87,7 +87,7 @@ const TOPICS = [
            "## Next\n" +
            "Physical AI — getting learned behaviour to run on real machines. Three pieces:\n" +
            "- Sim-to-real transfer: closing the gap between a policy that works in simulation and one that survives hardware. Domain randomisation, system identification, and residual policies are the method, not the buzzwords\n" +
-           "- Legged locomotion: Microduck Balance and Push Recovery is the first concrete step — a 25 cm biped, an observation made only of what its sensors report, a reward rebuilt from measurement, and PPO against a measured PD baseline\n" +
+           "- Legged locomotion: Microduck: PPO Balance Under Repeated Pushes is the first concrete step — a 25 cm biped, an observation made only of what its sensors report, a reward rebuilt from measurement, and PPO against a measured PD baseline\n" +
            "- Perception in unstructured environments, where the scene is not staged and the data is not clean\n\n" +
            "## Why the portfolio looks the way it does\n" +
            "Each block closes on a number. The augmentation ablation in the detection project exists because \"we added augmentation\" is not a result; +0.0007 mAP is. That habit is the whole point — sim-to-real is decided by measurements, not by descriptions.",
@@ -103,7 +103,7 @@ const TOPICS = [
            "## Where that shows in the projects\n" +
            "- MoveIt 2 Pick & Place Demo — mixed. The workspace validator that filters unreachable targets is C++ because it runs on every detection; the finite state machine that sequences grasps is Python because the value there is orchestration, not throughput\n" +
            "- Threaded C++ MuJoCo Backend — C++17, CMake, pybind11. One model per environment, N environments on T threads, tested under AddressSanitizer, UndefinedBehaviorSanitizer and ThreadSanitizer in CI. Written to be the same environment to the bit, then measured at about 2x the Python processes\n" +
-           "- Microduck Balance and Push Recovery, SO-ARM100 Manipulation, Tabletop Clutter Detector, and the earlier PPO vs LQR and Cube Pose projects — Python with PyTorch, NumPy and MuJoCo\n" +
+           "- Microduck: PPO Balance Under Repeated Pushes, SO-ARM100 Manipulation, Tabletop Clutter Detector, and the earlier PPO vs LQR and Cube Pose projects — Python with PyTorch, NumPy and MuJoCo\n" +
            "- Fleet Monitoring System — Python. Glue between ROS 2, Kafka and QuestDB, where iteration speed beats microseconds\n\n" +
            "## The deployment answer\n" +
            "Training in Python does not mean serving in Python. The learned projects export to ONNX and re-measure the full task metric through ONNX Runtime, which is the step that lets a C++ node run the same weights on a robot. In the detection project that export turned a 3.87 ms eager forward pass into 1.20 ms end to end, and step 6 takes the same graph to INT8 for a one-thread budget.\n\n" +
@@ -196,7 +196,7 @@ const TOPICS = [
         a: "Balance-and-recover PPO policy for a 25 cm, 14-servo biped in CPU MuJoCo; 48-dim observation, sensor-reported values only.\n" +
            "After 50M steps PPO scores 344.8 ± 2.9 of 500 vs the PD controller's 175.8 ± 0.2.\n" +
            "Domain randomisation made it worse: a crouch, upright 28% vs 47%. Walkthrough: projects/microduck-rl.html",
-        deep: "## Microduck Balance and Push Recovery — Python, MuJoCo, PyTorch, ONNX\n" +
+        deep: "## Microduck: PPO Balance Under Repeated Pushes — Python, MuJoCo, PyTorch, ONNX\n" +
            "Robot learning for a biped on a laptop with no GPU: stand, get pushed, recover, with every step measured before the next one was allowed to start.\n" +
            "## The robot and the task\n" +
            "The Microduck is an open-source 25 cm biped with 14 hobby servos. It is simulated in MuJoCo at 500 Hz physics with a 50 Hz control loop, using the model variant whose whole body can touch the floor, because a robot that has to get up from a fall needs a floor to lie on. Episodes are a fixed 5 seconds with three pushes at seeded times and random strength; there is no early termination, because ending the episode when the robot falls would make recovery unlearnable by construction.\n" +
@@ -365,7 +365,7 @@ const TOPICS = [
         deep: "## What is actually here\n" +
            "Learned projects, all public, all reproducible on a CPU:\n" +
            "- SO-ARM100 Manipulation — one bench, then curriculum PPO with and without domain randomisation, behaviour cloning, DAgger, an action-chunking transformer with a 10-to-200-demonstration scaling curve, and a language-conditioned policy scored on held-out paraphrases and unseen task-colour pairs. 291 tests green in CI; imitation measured: action chunking lifts 0.77 where single-step cloning lifts 0.05\n" +
-           "- Microduck Balance and Push Recovery — PPO with a running normaliser and a truncation bootstrap, a reward rebuilt from measured term shares, a PD baseline of 175.2 ± 3.1 of 500 under that reward\n" +
+           "- Microduck: PPO Balance Under Repeated Pushes — PPO with a running normaliser and a truncation bootstrap, a reward rebuilt from measured term shares, a PD baseline of 175.2 ± 3.1 of 500 under that reward\n" +
            "- Tabletop Clutter Detector — anchor-free detection with a heatmap, size and offset head. 380,631 parameters, mAP@[.5:.95] 0.911 against a fitted classical pipeline's 0.532, 1.20 ms per image through ONNX Runtime at 8 threads, then static INT8 in QDQ form and structured channel pruning for the one-thread budget\n" +
            "- Earlier: Cube Pose Regression CNN — a spatial soft-argmax head, 27k parameters, 0.59 mm median error, beating a 130k generic head at a fifth of the size; and PPO vs LQR on Cart-Pole — PPO from scratch, 16 seeds, three ablations with two-sided permutation tests\n" +
            "## The method that runs through all of them\n" +
@@ -408,7 +408,7 @@ const TOPICS = [
         weight: 0.9,
         a: "Four current projects, all robot learning on CPU: Microduck biped (PPO 344.8 vs PD 175.8 of 500), C++ MuJoCo backend (6,275 of 6,275 bit-identical, 1.9–2.0x), SO-ARM100 arm (chunking 0.77 vs cloning 0.05), clutter detector (mAP 0.911 vs 0.532, INT8 1.38 ms). Earlier: PPO vs LQR, cube pose CNN, MoveIt 2, fleet.",
         deep: "Four current projects and four earlier ones. All of the current work is robot learning, trained and measured on CPU only.\n\n" +
-           "## 1 · Microduck Balance and Push Recovery — Python, MuJoCo, PyTorch, ONNX\n" +
+           "## 1 · Microduck: PPO Balance Under Repeated Pushes — Python, MuJoCo, PyTorch, ONNX\n" +
            "A balance-and-recover policy for a 25 cm, 14-servo biped with no GPU in the stack.\n" +
            "- 48-dimensional observation made only of what the real sensors report; 13 simulator-only quantities dropped and a test that proves nothing leaked back in\n" +
            "- Reward rebuilt from measured term shares: two inert penalties dropped, a flat height Gaussian replaced by a linear ramp, the joint-velocity weight set so its share is about 5%\n" +
@@ -488,7 +488,7 @@ const TOPICS = [
            "- Two regimes in the Cube Pose Regression CNN — fixed appearance and randomised hue, light position, light intensity and table shade. The classical colour-threshold baseline's detection rate falls to 10.9% under the randomised regime while the network holds at 100%. That is the reality-gap experiment in miniature\n" +
            "- Evaluation discipline that survives contact with a real result: the val split touched exactly once, hyperparameters searched on seeds disjoint from the reported ones, and a training-selection leak found, fixed and quantified at 0.01 mm\n" +
            "- A deployment path: ONNX export with the full task metric recomputed through the runtime, and latency measured on the CPU budget a robot would actually have\n" +
-           "- Microduck Balance and Push Recovery: the observation is restricted to what the hardware reports, the randomisation ranges come from four measured fits of the same servo (friction loss disagrees by 6.7x between them), and two held-out model variants with backlash joints and rollers are the physics both policies were scored on without having trained on it. The measured answer was negative: randomisation bought robustness to backlash and cost the robot its stance, because it learned to brace in a crouch\n" +
+           "- Microduck: PPO Balance Under Repeated Pushes: the observation is restricted to what the hardware reports, the randomisation ranges come from four measured fits of the same servo (friction loss disagrees by 6.7x between them), and two held-out model variants with backlash joints and rollers are the physics both policies were scored on without having trained on it. The measured answer was negative: randomisation bought robustness to backlash and cost the robot its stance, because it learned to brace in a crouch\n" +
            "- SO-ARM100: six held-out physics cells that each sit outside the randomised range, asserted by a test, and a nominal-against-randomised comparison written into the protocol before any policy trained\n" +
            "- Threaded C++ MuJoCo Backend: a faster simulator only helps sim-to-real if it is the same simulator, so equality to the bit was proven before speed was measured\n" +
            "## What is honestly missing\n" +
@@ -501,7 +501,7 @@ const TOPICS = [
     {
         id: 'legged',
         k: ['!legged robotics', '!quadruped', '!quadrupedal', '!four-legged', '!four legged', '!walking robot', '!dog robot', '!humanoid'],
-        a: "Microduck Balance and Push Recovery: a balance-and-recover policy for a 25 cm, 737 g, 14-servo open-source biped in MuJoCo; PD baseline 175.2 ± 3.1 of 500, PPO 344.8 after 50M steps. Not a walking gait, no physical robot, and domain randomisation made it worse. A first step towards legged locomotion.",
+        a: "Microduck: PPO Balance Under Repeated Pushes: a balance-and-recover policy for a 25 cm, 737 g, 14-servo open-source biped in MuJoCo; PD baseline 175.2 ± 3.1 of 500, PPO 344.8 after 50M steps. Not a walking gait, no physical robot, and domain randomisation made it worse. A first step towards legged locomotion.",
     },
     {
         id: 'hardware',
@@ -722,7 +722,7 @@ const DEEP_EXTRA = {
         "- Simulation: MuJoCo, Gazebo, RViz, synthetic data\n" +
         "## Projects\n" +
         "- The four current projects together, or any one by name; the four earlier ones too\n" +
-        "- Microduck Balance and Push Recovery · Threaded C++ MuJoCo Backend, Bit-Identical · SO-ARM100 Manipulation with RL, Imitation and Language · Tabletop Clutter Detector, INT8 on One Thread\n" +
+        "- Microduck: PPO Balance Under Repeated Pushes · Threaded C++ MuJoCo Backend, Bit-Identical · SO-ARM100 Manipulation with RL, Imitation and Language · Tabletop Clutter Detector, INT8 on One Thread\n" +
         "- The numbers behind them, how each was measured, and which numbers do not exist\n" +
         "## How he works\n" +
         "- Baseline-first measurement, null results, corrections kept visible\n" +
@@ -755,7 +755,7 @@ const DEEP_EXTRA = {
         "An anchor-free detector at mAP@[.5:.95] 0.911 against a fitted classical pipeline's 0.532, with COCO mAP implemented from scratch and unit-tested before the detector existed, an augmentation ablation published as the null it returned, and a deployment path measured at 8 threads (1.20 ms) and at one (3.69 ms against the classical 2.13 ms). Step 6 answers the one-thread number with static INT8 and structured pruning on a mAP-versus-latency curve.\n" +
         "## Most exacting engineering — Threaded C++ MuJoCo Backend, Bit-Identical\n" +
         "The Microduck environment in C++17 on threads, proven equal to the Python one to the bit over 6,275 observations before any speed was quoted. Getting there meant reproducing numpy's pairwise summation tree, Python's libm pow, a float32 promotion and MuJoCo's warm-started forward pass, each found by measurement over millions of inputs. Then a measured 1.9 to 2.0x over the Python processes at 8 workers, with the benchmark's own stability verdicts printed next to the rows.\n" +
-        "## Closest to where he is heading — Microduck Balance and Push Recovery\n" +
+        "## Closest to where he is heading — Microduck: PPO Balance Under Repeated Pushes\n" +
         "A 25 cm biped, an observation made only of what its sensors report, a reward rebuilt after measuring that three of four penalties were inert, a PD baseline at 175.2 ± 3.1 of 500, and PPO trained against it in checkpointed chunks. Domain randomisation, tested on held-out physics, made the policy brace in a crouch instead of standing, and that negative result is on the page.\n" +
         "## Widest method coverage — SO-ARM100 Manipulation with RL, Imitation and Language\n" +
         "One bench with one evaluation protocol, and three ways of learning the same four tasks: curriculum PPO with and without randomisation, behaviour cloning through DAgger to action chunking, and a language-conditioned policy scored on held-out paraphrases and unseen task-colour pairs. 291 tests green in CI; action chunking lifts the cube 0.77 from the camera where single-step cloning lifts 0.05, and the language policy is measured and weak.\n" +
@@ -767,7 +767,7 @@ const DEEP_EXTRA = {
         "Right channel for the CV, availability, role scope, employers and dates, real-hardware detail, and anything else this page does not publish.\n" +
         "## GitHub\n" +
         "github.com/AungKaung1928 — every project is public, and every claim on this page is checkable against the code:\n" +
-        "- Microduck Balance and Push Recovery: https://github.com/AungKaung1928/microduck-rl\n" +
+        "- Microduck: PPO Balance Under Repeated Pushes: https://github.com/AungKaung1928/microduck-rl\n" +
         "- Threaded C++ MuJoCo Backend, Bit-Identical: https://github.com/AungKaung1928/mujoco-vecenv-cpp\n" +
         "- SO-ARM100 Manipulation with RL, Imitation and Language: https://github.com/AungKaung1928/so-arm100-rl, with so-arm100-sim, so-arm100-il and so-arm100-vla beside it\n" +
         "- Tabletop Clutter Detector, INT8 on One Thread: https://github.com/AungKaung1928/mujoco-clutter-detect\n" +

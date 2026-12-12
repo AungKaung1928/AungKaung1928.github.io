@@ -51,7 +51,7 @@ runs its tests.
 
 Projects — four current, all robot learning on CPU, plus four earlier ones.
 
-1. Microduck Balance and Push Recovery (Python, MuJoCo, PyTorch, ONNX)
+1. Microduck: PPO Balance Under Repeated Pushes (Python, MuJoCo, PyTorch, ONNX)
    https://github.com/AungKaung1928/microduck-rl
    A balance-and-recover policy for a 25 cm, 737 g open-source biped with 14
    position-controlled servos, trained with PPO in CPU MuJoCo. Physics at
