@@ -107,6 +107,8 @@
                     <h2 class="section-title"><span lang="en">Selected work</span><span lang="ja">主なプロジェクト</span></h2>
                     <a href="projects/" class="section-link"><span lang="en">All walkthroughs</span><span lang="ja">全プロジェクト解説</span> <span aria-hidden="true">→</span></a>
                 </div>
+                <p class="section-note" lang="en">Personal projects, all in simulation (MuJoCo). Transfer results are sim-to-sim: held-out physics, not a physical robot. My real-robot work is the day job.</p>
+                <p class="section-note" lang="ja">個人プロジェクトはすべてシミュレーション（MuJoCo）。転移の結果はsim-to-sim（未学習の物理パラメータ）で、実機での検証ではありません。実機ロボットの経験は業務によるものです。</p>
 
                 <article class="project-card">
                     <div class="project-fig"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/so-arm100.webp"><img src="img/so-arm100-lift.webp" width="768" height="480" fetchpriority="high" decoding="async" alt="SO-ARM100 arm in MuJoCo: the ACT-style policy grasps the red cube and lifts it (one test episode)"></picture></div>
@@ -145,12 +147,12 @@
                 <article class="project-card">
                     <div class="project-fig"><img src="img/microduck.webp" width="960" height="600" loading="lazy" decoding="async" alt="MuJoCo render of the Microduck biped standing"></div>
                     <div class="project-body">
-                        <h3>Microduck Balance and Push Recovery</h3>
+                        <h3>Microduck: PPO Balance Under Repeated Pushes</h3>
                         <p class="project-num"><b>344.8</b> <span>vs PD 175.8 <span lang="en">of 500</span><span lang="ja">（500点満点）</span></span></p>
                         <p class="project-line" lang="en">PPO balance policy for a small biped, 100 episodes × 5 seeds; upright 50% vs 13% of steps.</p>
                         <p class="project-line" lang="ja">小型二足ロボットのPPOバランスpolicy、100 episodes × 5 seeds。直立時間 50% vs 13%。</p>
-                        <p class="project-limit" lang="en">Limit: domain randomisation made held-out physics worse (upright 28% vs 47%).</p>
-                        <p class="project-limit" lang="ja">限界：domain randomisationはheld-out物理モデルで悪化（直立 28% vs 47%）。</p>
+                        <p class="project-limit" lang="en">Limit: domain randomisation made held-out physics worse (upright 28% vs 47%, sim-to-sim). Pushes are resisted; getting up after a fall is not shown.</p>
+                        <p class="project-limit" lang="ja">限界：domain randomisationはheld-out物理モデルで悪化（直立 28% vs 47%、sim-to-sim）。pushには耐えるが、転倒後の起き上がりは未実証。</p>
                         <ul class="project-tech"><li>Python</li><li>MuJoCo</li><li>PyTorch</li><li>ONNX</li></ul>
                         <p class="project-links">
                             <a href="projects/microduck-rl.html" class="link-strong"><span lang="en">How it works</span><span lang="ja">解説を読む</span> <span aria-hidden="true">→</span></a>

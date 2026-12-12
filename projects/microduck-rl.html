@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" style="--h:#8c6e33" data-title-ja="Microduck Balance and Push Recovery — Aung Kaung Myat">
+<html lang="en" style="--h:#8c6e33" data-title-ja="Microduck: PPO Balance Under Repeated Pushes — Aung Kaung Myat">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Microduck Balance and Push Recovery — Aung Kaung Myat</title>
+<title>Microduck: PPO Balance Under Repeated Pushes — Aung Kaung Myat</title>
 <meta name="description" content="A balance-and-recover policy for a 14-servo biped trained with PPO on a laptop CPU: the feasibility measurement, the 48-dimensional environment contract, the reward rebuilt from measurement, the PD baseline it has to beat, and the full 50M-step PPO run.">
 <meta name="author" content="Aung Kaung Myat">
 <link rel="canonical" href="https://aungkaung1928.github.io/projects/microduck-rl.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aungkaung1928.github.io/projects/microduck-rl.html">
-<meta property="og:title" content="Microduck Balance and Push Recovery">
+<meta property="og:title" content="Microduck: PPO Balance Under Repeated Pushes">
 <meta property="og:description" content="A balance-and-recover policy for a 14-servo biped trained with PPO on a laptop CPU: feasibility gate, environment contract, a reward rebuilt from measurement, the PD baseline, the full 50M-step PPO run.">
 <meta property="og:image" content="https://aungkaung1928.github.io/img/og/microduck-rl.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Walkthrough card: Microduck Balance and Push Recovery">
+<meta property="og:image:alt" content="Walkthrough card: Microduck: PPO Balance Under Repeated Pushes">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1420" media="(prefers-color-scheme: dark)">
@@ -41,7 +41,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <header class="top">
   <div class="wrap head-inner">
     <div class="eyebrow"><span lang="en">CPU-only robot-learning track · project 3 · repo</span><span lang="ja">CPUのみのrobot learningトラック · プロジェクト3 · リポジトリ</span> <code style="background:none;padding:0;color:inherit">microduck-rl</code></div>
-    <h1>Microduck Balance and Push Recovery</h1>
+    <h1>Microduck: PPO Balance Under Repeated Pushes</h1>
     <p class="deck" lang="en">A 25 cm, 737 g open-source biped with fourteen servos, trained to stay up under shoves with PPO on a laptop CPU — no GPU, no hardware. Measured against a PD controller, tested on physics it never saw, exported to ONNX.</p>
     <p class="deck" lang="ja">全高25 cm・重さ737 g、14サーボのオープンソース二足ロボットに、押されても立ち続ける動作をノートPCのCPUだけでPPO学習させました（GPUも実機もなし）。PD controllerと比較し、見たことのない物理モデルで検証し、ONNXへexportしています。</p>
     <div class="chips">

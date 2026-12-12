@@ -93,12 +93,12 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
       <article class="card" style="--h:#8c6e33">
         <div class="hue"></div>
         <div class="card-body">
-          <div class="card-top"><h3>Microduck Balance and Push Recovery</h3>
+          <div class="card-top"><h3>Microduck: PPO Balance Under Repeated Pushes</h3>
             <span class="repo">microduck-rl</span></div>
           <p lang="en">A balance-and-recover policy for a 25 cm, 14-servo biped, trained with PPO in CPU MuJoCo against a PD baseline. Domain randomisation was run, came out worse on held-out physics, and is reported as such.</p>
           <p lang="ja">25 cm・14サーボの二足ロボットに、CPU版MuJoCoでPPOによるバランス維持・復帰policyを学習し、PD baselineと比較。Domain randomisationはheld-out物理で悪化し、そのまま報告しています。</p>
           <p class="result"><b>PPO 344.8 ± 2.9</b> vs PD 175.8 ± 0.2 <span lang="en">of 500</span><span lang="ja">（500点満点）</span> · 100 episodes × 5 seeds</p>
-          <div class="tech"><span>MuJoCo</span><span>PyTorch CPU</span><span>PPO</span><span>system ID</span><span>sim-to-real</span></div>
+          <div class="tech"><span>MuJoCo</span><span>PyTorch CPU</span><span>PPO</span><span>system ID</span><span>sim-to-sim</span></div>
           <div class="links">
             <a class="primary" href="microduck-rl.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
             <a href="https://github.com/AungKaung1928/microduck-rl" target="_blank" rel="noopener"><span lang="en">Repository ↗</span><span lang="ja">リポジトリ ↗</span></a>

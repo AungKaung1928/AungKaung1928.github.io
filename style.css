@@ -176,6 +176,8 @@ section { padding-block: var(--section-y); }
 .project-num > span { color: var(--ink-3); font-size: 0.9375rem; }
 .project-line { color: var(--ink-2); }
 .project-limit { color: var(--ink-3); font-size: 0.9375rem; }
+.section-note { color: var(--ink-3); font-size: 0.9375rem; max-width: 62ch; margin-block-end: clamp(1.25rem, 2.5vw, 2rem); }
+.section-note + .project-card { padding-top: 0; }
 .project-tech { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-3); }
 .project-links { font-size: 0.9375rem; margin-top: 0.25rem; }
 
