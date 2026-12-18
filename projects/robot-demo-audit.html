@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-title-ja="ロボットデモの監査 — Aung Kaung Myat">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot Demo Audit — Aung Kaung Myat</title>
+<meta name="description" content="Finds bad demonstrations in three public SO-100/SO-101 datasets from the parquet alone, without decoding video, then measures whether they hurt a policy.">
+<meta name="author" content="Aung Kaung Myat">
+<link rel="canonical" href="https://aungkaung1928.github.io/projects/robot-demo-audit.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aungkaung1928.github.io/projects/robot-demo-audit.html">
+<meta property="og:title" content="Robot Demo Audit">
+<meta property="og:description" content="Finds bad demonstrations in three public SO-100/SO-101 datasets from the parquet alone, without decoding video, then measures whether they hurt a policy.">
+<meta property="og:image" content="https://aungkaung1928.github.io/img/og/robot-demo-audit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Robot Demo Audit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1118" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d3f72'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'>A</text></svg>">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(d){var l,t;try{l=new URLSearchParams(location.search).get('lang')}catch(e){}
+try{if(l)localStorage.setItem('lang',l);else l=localStorage.getItem('lang');t=localStorage.getItem('theme')}catch(e){}
+if(l==='ja'){d.setAttribute('data-lang','ja');d.lang='ja'}
+if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark-mode')})(document.documentElement);
+</script>
+</head>
+<body class="page">
+<a href="#main" class="skip-link"><span lang="en">Skip to content</span><span lang="ja">本文へ移動</span></a>
+<div id="scroll-percentage" aria-hidden="true">0%</div>
+<header>
+  <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+  <div class="container header-content">
+    <a href="../index.html" class="brand">← Aung Kaung Myat</a>
+    <a href="./" class="crumb"><span lang="en">All projects</span><span lang="ja">全プロジェクト</span></a>
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="Language / 言語"><button type="button" id="lang-en" data-set-lang="en" aria-pressed="true">EN</button><button type="button" id="lang-ja" data-set-lang="ja" aria-pressed="false">日本語</button></div>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Light / dark"><svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path></svg><svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="container page-body">
+<p class="card-tag"><span lang="en">Public real-robot data · LeRobot</span><span lang="ja">公開実機データ · LeRobot</span></p>
+<h1><span lang="en">Robot Demo Audit</span><span lang="ja">ロボットデモの監査</span></h1>
+<p class="page-intro" lang="en">Finds bad demonstrations in three public SO-100/SO-101 datasets from the parquet alone, without decoding video, then measures whether they hurt a policy.</p>
+<p class="page-intro" lang="ja">公開SO-100/SO-101データセット3つの不良デモを、動画をデコードせずparquetだけで見つけ、policyへの影響を計測。</p>
+<figure class="page-fig"><img src="../img/audit-card.webp" width="768" height="480" fetchpriority="high" decoding="async" alt="Frames from flagged stacking episodes: the gripper never moves"></figure>
+<dl class="par">
+<div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">Imitation learning trusts its demos. Stubs, idle episodes and command lag hide in public datasets.</span><span lang="ja">模倣学習はデモを信じる。公開データセットには短すぎるエピソード、止まったままのエピソード、指令の遅れが紛れている。</span></dd></div>
+<div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">Flag episodes shorter than 30 frames or idle for more than half their length, estimate command-to-joint lag per episode, then drop or corrupt demos and measure held-out policy error.</span><span lang="ja">30フレーム未満または半分以上静止しているエピソードを検出し、エピソードごとに指令から関節までの遅れを推定。その後デモを除外・破損させ、held-outでのpolicy誤差を計測。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">5 of 156 episodes flagged, all in one dataset. The arm follows its commands 3.4–4.0 frames late. Dropping the 5 leaves policy error unchanged; a 2–5 frame lag in a fifth of the demos raises it.</span><span lang="ja">156エピソード中5を検出、すべて1つのデータセット。アームは指令から3.4〜4.0フレーム遅れて追従。5つを除外してもpolicy誤差は変わらず、デモの5分の1に2〜5フレームの遅れを入れると悪化。</span></dd></div>
+</dl>
+<div class="table-wrap"><table>
+<thead><tr><th><span lang="en">dataset</span><span lang="ja">データセット</span></th><th><span lang="en">episodes</span><span lang="ja">エピソード</span></th><th><span lang="en">lag (frames)</span><span lang="ja">遅れ（フレーム）</span></th><th><span lang="en">flagged</span><span lang="ja">検出</span></th></tr></thead>
+<tbody>
+<tr><td>svla_so100_pickplace</td><td>50</td><td>3</td><td>0</td></tr>
+<tr><td>svla_so100_stacking</td><td>56</td><td>4</td><td>5</td></tr>
+<tr><td>svla_so101_pickplace</td><td>50</td><td>4</td><td>0</td></tr>
+</tbody></table></div>
+<figure class="page-fig"><img src="../img/audit-dose.webp" width="1050" height="540" loading="lazy" decoding="async" alt="Held-out policy error against the share of damaged demos: lag raises it, idle padding stays in the noise band"></figure>
+<h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
+<ul class="limits">
+<li><span lang="en">Offline action error of linear, random-feature and small-CNN policies only; no ACT or VLA training and no success rate on hardware.</span><span lang="ja">線形・ランダム特徴・小型CNNのpolicyのオフライン行動誤差のみ。ACTやVLAの学習、実機での成功率はなし。</span></li>
+</ul>
+<h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
+<pre><code>git clone https://github.com/AungKaung1928/robot-demo-audit &amp;&amp; cd robot-demo-audit
+uv venv .venv &amp;&amp; uv pip install --python .venv/bin/python -r requirements.txt
+curl -sL -o stacking.parquet https://huggingface.co/datasets/lerobot/svla_so100_stacking/resolve/main/data/chunk-000/file-000.parquet
+.venv/bin/python audit.py stacking.parquet --name svla_so100_stacking</code></pre>
+<p class="page-note"><span lang="en">Full results, tests and the quick start are in the repository README.</span><span lang="ja">詳細な結果、テスト、手順はリポジトリのREADMEにあります。</span></p>
+<p class="card-links"><a href="https://github.com/AungKaung1928/robot-demo-audit" target="_blank" rel="noopener">robot-demo-audit ↗</a></p>
+</article>
+</main>
+<footer><div class="container footer-inner"><p>Aung Kaung Myat · <span lang="en">Robotics Software Engineer</span><span lang="ja">ロボティクスソフトウェアエンジニア</span></p><a href="../index.html"><span lang="en">Home</span><span lang="ja">ホーム</span> ↑</a></div></footer>
+<script src="../script.js"></script>
+</body>
+</html>

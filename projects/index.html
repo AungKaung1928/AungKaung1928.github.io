@@ -1,217 +1,67 @@
 <!DOCTYPE html>
-<html lang="en" style="--h:#3d4a57" data-title-ja="プロジェクト解説 — Aung Kaung Myat">
+<html lang="en" data-title-ja="全プロジェクト — Aung Kaung Myat">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Walkthroughs — Aung Kaung Myat</title>
-<meta name="description" content="Long-form walkthroughs of eight robotics and robot-learning projects: what each one does, how the code is arranged, what was measured, and what it does not prove. English and Japanese.">
+<title>All projects — Aung Kaung Myat</title>
+<meta name="description" content="Every project with a short page: problem, approach, result, limits and how to reproduce.">
 <meta name="author" content="Aung Kaung Myat">
-<link rel="canonical" href="https://aungkaung1928.github.io/projects/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://aungkaung1928.github.io/projects/">
-<meta property="og:title" content="Project Walkthroughs — Aung Kaung Myat">
-<meta property="og:description" content="Eight robotics and robot-learning projects explained end to end: architecture, every file, the measurements, and the stated limits.">
+<link rel="canonical" href="https://aungkaung1928.github.io/projects/index.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aungkaung1928.github.io/projects/index.html">
+<meta property="og:title" content="All projects">
+<meta property="og:description" content="Every project with a short page: problem, approach, result, limits and how to reproduce.">
 <meta property="og:image" content="https://aungkaung1928.github.io/img/og/index.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Walkthrough card: Project Walkthroughs — Aung Kaung Myat">
+<meta property="og:image:alt" content="All projects">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1420" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%233d4a57'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'>A</text></svg>">
+<meta name="theme-color" content="#0c1118" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d3f72'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'>A</text></svg>">
+<link rel="stylesheet" href="../style.css">
 <script>
 (function(d){var l,t;try{l=new URLSearchParams(location.search).get('lang')}catch(e){}
 try{if(l)localStorage.setItem('lang',l);else l=localStorage.getItem('lang');t=localStorage.getItem('theme')}catch(e){}
 if(l==='ja'){d.setAttribute('data-lang','ja');d.lang='ja'}
 if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark-mode')})(document.documentElement);
 </script>
-<link rel="stylesheet" href="wt.css">
 </head>
-<body class="hub">
-<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="ja">本文へ移動</span></a>
-<div class="sitebar"><div class="wrap sitebar-inner">
-  <a href="../index.html">← Aung Kaung Myat</a><span class="sb-sep">/</span><span class="sb-here"><span lang="en">Walkthroughs</span><span lang="ja">プロジェクト解説</span></span>
-  <div class="sb-tools">
-    <div class="lang-switch" role="group" aria-label="Language / 言語"><button type="button" id="lang-en" data-set-lang="en" aria-pressed="true">EN</button><button type="button" id="lang-ja" data-set-lang="ja" aria-pressed="false">日本語</button></div>
-    <button class="sb-theme" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Light / dark"><svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
-  </div>
-</div></div>
-
-<header class="top">
-  <div class="wrap head-inner">
-    <div class="eyebrow"><span lang="en">Project walkthroughs</span><span lang="ja">プロジェクト解説</span></div>
-    <h1><span lang="en">How these projects actually work</span><span lang="ja">各プロジェクトの仕組みと計測結果</span></h1>
-    <p class="deck" lang="en">One page per project. Each opens with a visual summary and five key points; the full walkthrough (every file, every measurement, what the result does not prove) sits behind one toggle.</p>
-    <p class="deck" lang="ja">1プロジェクト1ページ。冒頭は図と5つの要点で、全文（全ファイル・全計測・結果から言えないこと）は1つのボタンの先にあります。</p>
+<body class="page">
+<a href="#main" class="skip-link"><span lang="en">Skip to content</span><span lang="ja">本文へ移動</span></a>
+<div id="scroll-percentage" aria-hidden="true">0%</div>
+<header>
+  <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+  <div class="container header-content">
+    <a href="../index.html" class="brand">← Aung Kaung Myat</a>
+    <a href="./" class="crumb"><span lang="en">All projects</span><span lang="ja">全プロジェクト</span></a>
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="Language / 言語"><button type="button" id="lang-en" data-set-lang="en" aria-pressed="true">EN</button><button type="button" id="lang-ja" data-set-lang="ja" aria-pressed="false">日本語</button></div>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Light / dark"><svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path></svg><svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+    </div>
   </div>
 </header>
-
-<main id="main" class="wrap">
-
-  <section class="track">
-    <div class="track-head">
-      <h2><span lang="en">Robot learning · CPU only</span><span lang="ja">Robot learning · CPUのみ</span></h2>
-      <span class="track-note"><span lang="en">Trained and measured on a laptop, no GPU anywhere in the stack.</span><span lang="ja">すべてノートPCで学習・計測。GPUは一切使っていません。</span></span>
-    </div>
-    <div class="cards">
-
-      <article class="card" style="--h:#96605f">
-        <div class="hue"></div>
-        <div class="card-body">
-          <div class="card-top"><h3>One Arm, Three Ways to Learn It</h3>
-            <span class="repo">so-arm100-sim · -rl · -il · -vla</span></div>
-          <p lang="en">One MuJoCo bench for the SO-ARM100 arm (four tasks, scripted expert, held-out physics) and three policy repos on it: curriculum PPO, imitation from BC to ACT, and a language-conditioned policy. All measured at 100 episodes × 5 seeds.</p>
-          <p lang="ja">SO-ARM100用の共通MuJoCoベンチ（4タスク、scripted expert、held-out physics）と、その上の3つのpolicy：curriculum PPO、BCからACTまでのimitation learning、language-conditioned policy。すべて100 episodes × 5 seedsで計測。</p>
-          <p class="result">ACT <b>0.77</b> <span lang="en">lift from the camera</span><span lang="ja">（カメラ入力でのlift成功率）</span> vs BC 0.05 · expert 0.93 · <span lang="en">DR fine-tune halves held-out drop</span><span lang="ja">DR fine-tuneでheld-out低下が半減</span> 0.120 → 0.056</p>
-          <div class="tech"><span>PyTorch CPU</span><span>PPO</span><span>BC · DAgger · ACT</span><span>LeRobotDataset</span><span>MiniLM</span></div>
-          <div class="links">
-            <a class="primary" href="so-arm100.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
-            <a href="https://github.com/AungKaung1928/so-arm100-sim" target="_blank" rel="noopener">Bench ↗</a>
-            <a href="https://github.com/AungKaung1928/so-arm100-rl" target="_blank" rel="noopener">RL ↗</a>
-            <a href="https://github.com/AungKaung1928/so-arm100-il" target="_blank" rel="noopener">Imitation ↗</a>
-            <a href="https://github.com/AungKaung1928/so-arm100-vla" target="_blank" rel="noopener">Language ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" style="--h:#4e7c7a">
-        <div class="hue"></div>
-        <div class="card-body">
-          <div class="card-top"><h3>A C++ Environment That Matches Python to the Bit</h3>
-            <span class="repo">mujoco-vecenv-cpp</span></div>
-          <p lang="en">The Microduck environment rewritten in C++17 on threads: 6,275 of 6,275 observations bit-identical to Python first, speed second. Same PPO loop, similar policy scores; the C++ runs used a 21× weaker velocity penalty, retrain pending.</p>
-          <p lang="ja">Microduck環境をC++17・スレッド並列で再実装。まず6,275個のobservationがPythonとビット単位で一致することを示し、速度はその後。同じPPOループで、policyのスコアは同等。ただしC++側は速度ペナルティが21分の1で学習（再学習は未実施）。</p>
-          <p class="result"><b>1.9–2.0×</b> <span lang="en">the Python vector env at 8 workers</span><span lang="ja">Python vector env比（8 workers）</span> · 50M steps <b>3.1–3.2 h</b> vs 3.8–4.4 h · 339.4 ± 2.3 vs 348.1 ± 8.1</p>
-          <div class="tech"><span>C++17</span><span>MuJoCo</span><span>pybind11</span><span>ASan / TSan</span></div>
-          <div class="links">
-            <a class="primary" href="mujoco-vecenv-cpp.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
-            <a href="https://github.com/AungKaung1928/mujoco-vecenv-cpp" target="_blank" rel="noopener"><span lang="en">Repository ↗</span><span lang="ja">リポジトリ ↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" style="--h:#8c6e33">
-        <div class="hue"></div>
-        <div class="card-body">
-          <div class="card-top"><h3>Microduck: PPO Balance Under Repeated Pushes</h3>
-            <span class="repo">microduck-rl</span></div>
-          <p lang="en">A balance-and-recover policy for a 25 cm, 14-servo biped, trained with PPO in CPU MuJoCo against a PD baseline. Domain randomisation was run, came out worse on held-out physics, and is reported as such.</p>
-          <p lang="ja">25 cm・14サーボの二足ロボットに、CPU版MuJoCoでPPOによるバランス維持・復帰policyを学習し、PD baselineと比較。Domain randomisationはheld-out物理で悪化し、そのまま報告しています。</p>
-          <p class="result"><b>PPO 344.8 ± 2.9</b> vs PD 175.8 ± 0.2 <span lang="en">of 500</span><span lang="ja">（500点満点）</span> · 100 episodes × 5 seeds</p>
-          <div class="tech"><span>MuJoCo</span><span>PyTorch CPU</span><span>PPO</span><span>system ID</span><span>sim-to-sim</span></div>
-          <div class="links">
-            <a class="primary" href="microduck-rl.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
-            <a href="https://github.com/AungKaung1928/microduck-rl" target="_blank" rel="noopener"><span lang="en">Repository ↗</span><span lang="ja">リポジトリ ↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" style="--h:#6a6fa8">
-        <div class="hue"></div>
-        <div class="card-body">
-          <div class="card-top"><h3>Tabletop Clutter Detector</h3>
-            <span class="repo">mujoco-clutter-detect</span></div>
-          <p lang="en">An anchor-free detector for overlapping tabletop objects, scored with a hand-written COCO mAP against a fitted classical pipeline, then quantised to INT8 for one CPU thread.</p>
-          <p lang="ja">重なり合うテーブル上の物体を検出するanchor-free検出器。自前実装のCOCO mAPで古典パイプラインと比較し、CPU 1スレッド向けにINT8量子化。</p>
-          <p class="result">mAP <b>0.911</b> vs classical 0.532 · INT8 <b>1.38 ms</b> <span lang="en">on one thread</span><span lang="ja">（1スレッド）</span> at mAP 0.910</p>
-          <div class="tech"><span>PyTorch CPU</span><span>CenterNet-style</span><span>focal loss</span><span>ONNX Runtime</span><span>INT8</span></div>
-          <div class="links">
-            <a class="primary" href="clutter-detect.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
-            <a href="https://github.com/AungKaung1928/mujoco-clutter-detect" target="_blank" rel="noopener"><span lang="en">Repository ↗</span><span lang="ja">リポジトリ ↗</span></a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="track">
-    <div class="track-head">
-      <h2><span lang="en">Earlier learning work</span><span lang="ja">初期の学習プロジェクト</span></h2>
-      <span class="track-note"><span lang="en">The two projects the ones above grew out of: the PPO loop and the keypoint head are reused there.</span><span lang="ja">上のプロジェクトの土台になった2件です。PPOのループとkeypoint headはここから再利用しています。</span></span>
-    </div>
-    <div class="cards">
-
-      <article class="card" style="--h:#4f7d93">
-        <div class="hue"></div>
-        <div class="card-body">
-          <div class="card-top"><h3>PPO Against LQR</h3>
-            <span class="repo">ppo-from-scratch</span></div>
-          <p lang="en">The same cart-pole solved by LQR and by a from-scratch PPO. Sixteen seeds, four ablations and a permutation test decide where the learned policy is genuinely better, and where it is not.</p>
-          <p lang="ja">同じcart-poleをLQRとゼロから実装したPPOで解く。16 seeds、4つのablation、permutation testで、学習policyが本当に優れている点とそうでない点を判定。</p>
-          <p class="result">16 / 16 seeds · <span lang="en">one training run</span><span lang="ja">学習1回</span> 11.4 s · LQR <span lang="en">needs 0 samples</span><span lang="ja">はサンプル不要</span></p>
-          <div class="tech"><span>PyTorch CPU</span><span>PPO / GAE</span><span>LQR</span><span>MuJoCo</span></div>
-          <div class="links">
-            <a class="primary" href="ppo-from-scratch.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
-            <a href="https://github.com/AungKaung1928/ppo-from-scratch" target="_blank" rel="noopener"><span lang="en">Repository ↗</span><span lang="ja">リポジトリ ↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" style="--h:#527a6c">
-        <div class="hue"></div>
-        <div class="card-body">
-          <div class="card-top"><h3>Sub-Millimetre Cube Pose</h3>
-            <span class="repo">mujoco-cube-pose-cnn</span></div>
-          <p lang="en">A 27 k-parameter CNN recovers a cube's position and yaw from one image to 0.59 mm median. Two classical baselines first; the second exposed a radial bias in the first.</p>
-          <p lang="ja">27 kパラメータのCNNが画像1枚から立方体の位置とyawを中央値0.59 mmで推定。先に古典的baselineを2つ作り、2つ目が1つ目の半径方向のbiasを発見。</p>
-          <p class="result"><span lang="en">Position error</span><span lang="ja">位置誤差</span> <b>0.59 mm</b> median · 27 k parameters · 0.23 ms / 1 thread</p>
-          <div class="tech"><span>PyTorch CPU</span><span>MuJoCo</span><span>soft-argmax</span><span>ONNX</span></div>
-          <div class="links">
-            <a class="primary" href="cube-pose-cnn.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
-            <a href="https://github.com/AungKaung1928/mujoco-cube-pose-cnn" target="_blank" rel="noopener"><span lang="en">Repository ↗</span><span lang="ja">リポジトリ ↗</span></a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="track">
-    <div class="track-head">
-      <h2>ROS 2 · <span lang="en">systems</span><span lang="ja">システム</span></h2>
-      <span class="track-note"><span lang="en">Perception driving a motion-planning stack, and the infrastructure layer under a fleet.</span><span lang="ja">認識結果で動作計画を動かすパイプラインと、複数ロボットを支えるインフラ層です。</span></span>
-    </div>
-    <div class="cards">
-
-      <article class="card" style="--h:#a2624a">
-        <div class="hue"></div>
-        <div class="card-body">
-          <div class="card-top"><h3>Panda Pick-and-Place Pipeline</h3>
-            <span class="repo">moveit_pickplace_demo</span></div>
-          <p lang="en">A Franka Panda clears seven balls off a table with nothing hard-coded: camera → OpenCV → C++ reachability filter → MoveIt 2 → state machine. 7 of 7 placed on mock hardware.</p>
-          <p lang="ja">Franka Pandaがテーブル上の7個のボールを片付けます。座標のハードコードなし：カメラ → OpenCV → C++の到達性フィルタ → MoveIt 2 → state machine。mock hardwareで7/7成功。</p>
-          <p class="result">7 / 7 <span lang="en">balls placed</span><span lang="ja">個を配置</span> · 11 nodes · <span lang="en">mock hardware</span><span lang="ja">mock hardware（実機不要）</span></p>
-          <div class="tech"><span>ROS 2 Humble</span><span>MoveIt 2</span><span>C++17</span><span>OpenCV</span><span>OMPL</span></div>
-          <div class="links">
-            <a class="primary" href="moveit-pickplace.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
-            <a href="https://github.com/AungKaung1928/moveit_pickplace_demo" target="_blank" rel="noopener"><span lang="en">Repository ↗</span><span lang="ja">リポジトリ ↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" style="--h:#8f6486">
-        <div class="hue"></div>
-        <div class="card-body">
-          <div class="card-top"><h3>Watching a Robot Fleet</h3>
-            <span class="repo">fleet_monitoring_ws</span></div>
-          <p lang="en">Three simulated robots publish position; Kafka carries it to two readers: one stores every row, one raises an alert when a robot stops. The whole fleet is one YAML file, proven end to end in CI.</p>
-          <p lang="ja">3台のシミュレーションロボットが位置をpublishし、Kafkaが2つの受信側へ届けます。1つは全行を保存、もう1つは停止を検知してアラート。フリート全体は1つのYAMLで定義し、CIでend-to-endに検証。</p>
-          <p class="result">3 robots · 2 databases · CI 4 / 4 · <span lang="en">smoke run</span><span lang="ja">smoke test</span> 369 rows / 25 s</p>
-          <div class="tech"><span>ROS 2 Humble</span><span>Apache Kafka</span><span>QuestDB</span><span>PostgreSQL</span><span>Docker</span></div>
-          <div class="links">
-            <a class="primary" href="fleet-monitoring.html"><span lang="en">Read the walkthrough →</span><span lang="ja">解説を読む →</span></a>
-            <a href="https://github.com/AungKaung1928/fleet_monitoring_ws" target="_blank" rel="noopener"><span lang="en">Repository ↗</span><span lang="ja">リポジトリ ↗</span></a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
+<main id="main">
+<article class="container page-body">
+<h1><span lang="en">All projects</span><span lang="ja">全プロジェクト</span></h1>
+<p class="page-intro" lang="en">Each page: the problem, the approach, one result table, the limits and how to reproduce it.</p>
+<p class="page-intro" lang="ja">各ページ：課題、方法、結果の表1つ、限界、再現方法。</p>
+<ul class="line-list">
+<li><a href="camera-lidar.html">Camera-LiDAR Calibration Check</a><span lang="en">Public real-world data · KITTI</span><span lang="ja">公開実データ · KITTI</span><a class="gh" href="https://github.com/AungKaung1928/camera-lidar-perception" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="tf-explorer.html">TF Transform Explorer</a><span lang="en">Simulation · ROS 2 + Gazebo</span><span lang="ja">シミュレーション · ROS 2 + Gazebo</span><a class="gh" href="https://github.com/AungKaung1928/TF-Transform-Explorer" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="so-arm100.html">SO-ARM100: One Arm, Three Ways to Learn</a><span lang="en">Simulation · MuJoCo</span><span lang="ja">シミュレーション · MuJoCo</span><a class="gh" href="https://github.com/AungKaung1928/so-arm100-il" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="mujoco-vecenv-cpp.html">Threaded C++ Simulation Backend</a><span lang="en">Simulation · C++17</span><span lang="ja">シミュレーション · C++17</span><a class="gh" href="https://github.com/AungKaung1928/mujoco-vecenv-cpp" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="clutter-detect.html">Tabletop Object Detector</a><span lang="en">Simulation · rendered images</span><span lang="ja">シミュレーション · レンダリング画像</span><a class="gh" href="https://github.com/AungKaung1928/mujoco-clutter-detect" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="robot-demo-audit.html">Robot Demo Audit</a><span lang="en">Public real-robot data · LeRobot</span><span lang="ja">公開実機データ · LeRobot</span><a class="gh" href="https://github.com/AungKaung1928/robot-demo-audit" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="microduck-rl.html">Microduck Balance Under Pushes</a><span lang="en">Simulation · MuJoCo</span><span lang="ja">シミュレーション · MuJoCo</span><a class="gh" href="https://github.com/AungKaung1928/microduck-rl" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="cube-pose-cnn.html">Cube Pose CNN</a><span lang="en">Simulation · rendered images</span><span lang="ja">シミュレーション · レンダリング画像</span><a class="gh" href="https://github.com/AungKaung1928/mujoco-cube-pose-cnn" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="ppo-from-scratch.html">PPO Against LQR</a><span lang="en">Simulation · cart-pole</span><span lang="ja">シミュレーション · cart-pole</span><a class="gh" href="https://github.com/AungKaung1928/ppo-from-scratch" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="moveit-pickplace.html">Panda Pick-and-Place</a><span lang="en">Simulation · ROS 2 + MoveIt 2</span><span lang="ja">シミュレーション · ROS 2 + MoveIt 2</span><a class="gh" href="https://github.com/AungKaung1928/moveit_pickplace_demo" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="fleet-monitoring.html">Robot Fleet Monitoring</a><span lang="en">Simulation · ROS 2 + Kafka</span><span lang="ja">シミュレーション · ROS 2 + Kafka</span><a class="gh" href="https://github.com/AungKaung1928/fleet_monitoring_ws" target="_blank" rel="noopener">GitHub ↗</a></li>
+</ul>
+</article>
 </main>
-
-<footer><div class="wrap">Aung Kaung Myat · <a href="../index.html"><span lang="en">back to the main site</span><span lang="ja">トップページへ戻る</span></a></div></footer>
-<script src="wt.js"></script>
+<footer><div class="container footer-inner"><p>Aung Kaung Myat · <span lang="en">Robotics Software Engineer</span><span lang="ja">ロボティクスソフトウェアエンジニア</span></p><a href="../index.html"><span lang="en">Home</span><span lang="ja">ホーム</span> ↑</a></div></footer>
+<script src="../script.js"></script>
 </body>
 </html>

@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Aung Kaung Myat</title>
-    <meta name="description" content="Robotics software engineer. ROS 2, C++ and LiDAR perception on real mobile robots at work; personal projects in robot learning: legged balance, arm manipulation by RL, imitation and language, a bit-identical C++ simulation backend, edge-ready detection. English / 日本語.">
+    <meta name="description" content="Robotics software engineer. Personal projects in robot perception, robot learning and sim-to-real: camera-LiDAR calibration on real KITTI data, ROS 2 navigation, imitation learning, a bit-identical C++ simulation backend, edge-ready detection, real-robot dataset audits. English / 日本語.">
     <meta name="author" content="Aung Kaung Myat">
     <link rel="canonical" href="https://aungkaung1928.github.io/">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://aungkaung1928.github.io/">
     <meta property="og:title" content="Aung Kaung Myat — Robotics Software Engineer">
-    <meta property="og:description" content="ROS 2 and LiDAR perception on real mobile robots at work; personal projects in robot learning: legged balance, arm manipulation, a bit-identical C++ simulation backend, edge-ready detection.">
+    <meta property="og:description" content="Robot perception, robot learning and sim-to-real, through hands-on engineering projects.">
     <meta property="og:image" content="https://aungkaung1928.github.io/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -20,11 +20,10 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0e1420" media="(prefers-color-scheme: dark)">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23005F73'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'>A</text></svg>">
+    <meta name="theme-color" content="#0c1118" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d3f72'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'>A</text></svg>">
 
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="chat.css">
 
     <!-- Theme and language are applied before first paint: no white flash, no English flash. -->
     <script>
@@ -51,32 +50,32 @@
             <a href="#top" class="brand">Aung Kaung Myat</a>
             <nav aria-label="Sections">
                 <a href="#projects"><span lang="en">Projects</span><span lang="ja">プロジェクト</span></a>
-                <a href="#study-apps"><span lang="en">Study apps</span><span lang="ja">学習アプリ</span></a>
+                <a href="#learning"><span lang="en">Learning apps</span><span lang="ja">学習アプリ</span></a>
                 <a href="#about"><span lang="en">About</span><span lang="ja">概要</span></a>
                 <a href="#contact"><span lang="en">Contact</span><span lang="ja">連絡先</span></a>
             </nav>
             <div class="header-tools">
-                    <div class="lang-switch" role="group" aria-label="Language / 言語">
-                        <button type="button" id="lang-en" data-set-lang="en" aria-pressed="true">EN</button>
-                        <button type="button" id="lang-ja" data-set-lang="ja" aria-pressed="false">日本語</button>
-                    </div>
-                    <button id="theme-toggle" aria-label="Toggle dark mode" title="Light / dark">
-                        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="3" y2="12"></line>
-                            <line x1="21" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                        </svg>
-                        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
-                    </button>
+                <div class="lang-switch" role="group" aria-label="Language / 言語">
+                    <button type="button" id="lang-en" data-set-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" id="lang-ja" data-set-lang="ja" aria-pressed="false">日本語</button>
                 </div>
+                <button id="theme-toggle" aria-label="Toggle dark mode" title="Light / dark">
+                    <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -84,18 +83,18 @@
         <section id="top" class="hero">
             <div class="container hero-grid">
                 <div class="hero-text">
-                    <p class="eyebrow">Robot Learning · Sim-to-Real · Physical AI</p>
                     <h1 class="hero-name">Aung Kaung Myat</h1>
                     <p class="hero-role"><span lang="en">Robotics Software Engineer</span><span lang="ja">ロボティクスソフトウェアエンジニア</span></p>
-                    <p class="hero-desc" lang="en">Real robots in my day job. In the projects here: learned <a href="projects/clutter-detect.html">perception</a> and <a href="projects/so-arm100.html">control</a>, trained in simulation, measured against classical baselines, with the limits stated.</p>
-                    <p class="hero-desc" lang="ja">業務では実機ロボットを担当。ここに載せたプロジェクトでは、シミュレーションで学習した<a href="projects/clutter-detect.html">認識</a>・<a href="projects/so-arm100.html">制御</a>を古典的なbaselineと比較して計測し、結果の限界まで明記しています。</p>
+                    <p class="hero-desc" lang="en">Exploring robot perception, robot learning and sim-to-real through hands-on engineering projects.</p>
+                    <p class="hero-desc" lang="ja">ロボットの認識、ロボット学習、sim-to-realを、手を動かすエンジニアリングプロジェクトで探求しています。</p>
                     <p class="hero-links">
-                        <a href="#projects" class="link-strong"><span lang="en">See the work</span><span lang="ja">プロジェクトを見る</span> <span aria-hidden="true">↓</span></a>
                         <a href="https://github.com/AungKaung1928" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                        <a href="https://www.linkedin.com/in/aung-kaung-myat-30943a215/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+                        <a href="#contact"><span lang="en">Contact</span><span lang="ja">連絡先</span></a>
                     </p>
                 </div>
                 <picture class="hero-photo">
-                    <source srcset="profile-600.webp 600w, profile.webp 900w" sizes="(max-width: 860px) 180px, 300px" type="image/webp">
+                    <source srcset="profile-600.webp 600w, profile.webp 900w" sizes="(max-width: 860px) 160px, 260px" type="image/webp">
                     <img src="profile.jpg" width="900" height="1200" alt="Aung Kaung Myat">
                 </picture>
             </div>
@@ -103,136 +102,117 @@
 
         <section id="projects">
             <div class="container">
-                <div class="section-head">
-                    <h2 class="section-title"><span lang="en">Selected work</span><span lang="ja">主なプロジェクト</span></h2>
-                    <a href="projects/" class="section-link"><span lang="en">All walkthroughs</span><span lang="ja">全プロジェクト解説</span> <span aria-hidden="true">→</span></a>
-                </div>
-                <p class="section-note" lang="en">Personal projects, all in simulation (MuJoCo). Transfer results are sim-to-sim: held-out physics, not a physical robot. My real-robot work is the day job.</p>
-                <p class="section-note" lang="ja">個人プロジェクトはすべてシミュレーション（MuJoCo）。転移の結果はsim-to-sim（未学習の物理パラメータ）で、実機での検証ではありません。実機ロボットの経験は業務によるものです。</p>
+                <h2 class="section-title"><span lang="en">Selected projects</span><span lang="ja">主なプロジェクト</span></h2>
 
-                <article class="project-card">
-                    <div class="project-fig"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/so-arm100.webp"><img src="img/so-arm100-lift.webp" width="768" height="480" fetchpriority="high" decoding="async" alt="SO-ARM100 arm in MuJoCo: the ACT-style policy grasps the red cube and lifts it (one test episode)"></picture></div>
-                    <div class="project-body">
-                        <h3>SO-ARM100 Manipulation with RL, Imitation and Language</h3>
-                        <p class="project-num"><b>0.77</b> <span><span lang="en">lift success, ACT vs BC 0.05</span><span lang="ja">lift成功率、ACT vs BC 0.05</span></span></p>
-                        <p class="project-line" lang="en">From the camera (scripted expert 0.93, DAgger 0.14). DR fine-tune halves the held-out drop, 0.120 → 0.056.</p>
-                        <p class="project-line" lang="ja">カメラ入力（scripted expert 0.93、DAgger 0.14）。DR fine-tuneでheld-out低下が半減 0.120 → 0.056。</p>
-                        <p class="project-limit" lang="en">Limit: RL is one training seed; the language policy is weak (0.11 seen, 0.03 unseen).</p>
-                        <p class="project-limit" lang="ja">限界：RLは学習1 seedのみ。language policyは弱い（既知 0.11、未知 0.03）。</p>
-                        <ul class="project-tech"><li>Python</li><li>MuJoCo</li><li>PyTorch</li><li>LeRobot</li></ul>
-                        <p class="project-links">
-                            <a href="projects/so-arm100.html" class="link-strong"><span lang="en">How it works</span><span lang="ja">解説を読む</span> <span aria-hidden="true">→</span></a>
-                            <a href="https://github.com/AungKaung1928/so-arm100-rl" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-                        </p>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-fig"><img src="img/vecenv-8.webp" width="1200" height="600" loading="lazy" decoding="async" alt="Eight Microduck environments after reset, one per worker"></div>
-                    <div class="project-body">
-                        <h3>Threaded C++ MuJoCo Backend, Bit-Identical</h3>
-                        <p class="project-num"><b>1.9–2.0×</b> <span><span lang="en">the Python env at 8 workers</span><span lang="ja">Python環境比（8 workers）</span></span></p>
-                        <p class="project-line" lang="en">6,275 of 6,275 observations bit-identical; 12,327 vs 6,385 env-steps/s; 50M-step PPO in 3.1–3.2 h vs 3.8–4.4 h.</p>
-                        <p class="project-line" lang="ja">observation 6,275 / 6,275がビット単位で一致。12,327 vs 6,385 env-steps/s。50M-step PPOが3.1〜3.2 h vs 3.8〜4.4 h。</p>
-                        <p class="project-limit" lang="en">Limit: faster to train, not better (339.4 vs 348.1 of 500). C++ runs used a 21× weaker velocity penalty; fixed, retrain pending.</p>
-                        <p class="project-limit" lang="ja">限界：速くなるだけで賢くはならない（500点中339.4 vs 348.1）。C++側はjoint速度ペナルティが21分の1で学習（修正済み、再学習は未実施）。</p>
-                        <ul class="project-tech"><li>C++17</li><li>MuJoCo</li><li>pybind11</li><li>CMake</li></ul>
-                        <p class="project-links">
-                            <a href="projects/mujoco-vecenv-cpp.html" class="link-strong"><span lang="en">How it works</span><span lang="ja">解説を読む</span> <span aria-hidden="true">→</span></a>
-                            <a href="https://github.com/AungKaung1928/mujoco-vecenv-cpp" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-                        </p>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-fig"><img src="img/microduck.webp" width="960" height="600" loading="lazy" decoding="async" alt="MuJoCo render of the Microduck biped standing"></div>
-                    <div class="project-body">
-                        <h3>Microduck: PPO Balance Under Repeated Pushes</h3>
-                        <p class="project-num"><b>344.8</b> <span>vs PD 175.8 <span lang="en">of 500</span><span lang="ja">（500点満点）</span></span></p>
-                        <p class="project-line" lang="en">PPO balance policy for a small biped, 100 episodes × 5 seeds; upright 50% vs 13% of steps.</p>
-                        <p class="project-line" lang="ja">小型二足ロボットのPPOバランスpolicy、100 episodes × 5 seeds。直立時間 50% vs 13%。</p>
-                        <p class="project-limit" lang="en">Limit: domain randomisation made held-out physics worse (upright 28% vs 47%, sim-to-sim). Pushes are resisted; getting up after a fall is not shown.</p>
-                        <p class="project-limit" lang="ja">限界：domain randomisationはheld-out物理モデルで悪化（直立 28% vs 47%、sim-to-sim）。pushには耐えるが、転倒後の起き上がりは未実証。</p>
-                        <ul class="project-tech"><li>Python</li><li>MuJoCo</li><li>PyTorch</li><li>ONNX</li></ul>
-                        <p class="project-links">
-                            <a href="projects/microduck-rl.html" class="link-strong"><span lang="en">How it works</span><span lang="ja">解説を読む</span> <span aria-hidden="true">→</span></a>
-                            <a href="https://github.com/AungKaung1928/microduck-rl" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-                        </p>
-                    </div>
-                </article>
-
-                <h3 class="more-title"><span lang="en">More projects</span><span lang="ja">その他のプロジェクト</span></h3>
-                <ul class="more-list">
-                    <li>
-                        <h3>Tabletop Clutter Detector</h3>
-                        <span class="more-line"><span lang="en">mAP@[.5:.95] 0.911 vs classical 0.532; INT8 1.38 ms on one thread. Rendered data only.</span><span lang="ja">mAP@[.5:.95] 0.911 vs 古典手法 0.532。INT8で1スレッド 1.38 ms。データはレンダリング画像のみ。</span></span>
-                        <span class="more-links"><a href="projects/clutter-detect.html"><span lang="en">Walkthrough</span><span lang="ja">解説</span></a><a href="https://github.com/AungKaung1928/mujoco-clutter-detect" target="_blank" rel="noopener">GitHub</a></span>
-                    </li>
-                    <li>
-                        <h3>PPO Against LQR</h3>
-                        <span class="more-line"><span lang="en">Cart-pole by LQR and by a from-scratch PPO: 16 / 16 seeds solve it, one training run 11.4 s.</span><span lang="ja">cart-poleをLQRと自作PPOで解く：16 / 16 seedsで成功、学習1回 11.4 s。</span></span>
-                        <span class="more-links"><a href="projects/ppo-from-scratch.html"><span lang="en">Walkthrough</span><span lang="ja">解説</span></a><a href="https://github.com/AungKaung1928/ppo-from-scratch" target="_blank" rel="noopener">GitHub</a></span>
-                    </li>
-                    <li>
-                        <h3>Sub-Millimetre Cube Pose</h3>
-                        <span class="more-line"><span lang="en">27 k-parameter CNN, cube position from one image: 0.59 mm median, 0.23 ms on one thread.</span><span lang="ja">27 kパラメータのCNNが画像1枚から立方体の位置を推定：中央値 0.59 mm、1スレッドで 0.23 ms。</span></span>
-                        <span class="more-links"><a href="projects/cube-pose-cnn.html"><span lang="en">Walkthrough</span><span lang="ja">解説</span></a><a href="https://github.com/AungKaung1928/mujoco-cube-pose-cnn" target="_blank" rel="noopener">GitHub</a></span>
-                    </li>
-                    <li>
+                <div class="card-grid">
+                    <article class="card">
+                        <a class="card-fig" href="projects/camera-lidar.html" tabindex="-1" aria-hidden="true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/calib-yaw-still.webp"><img src="img/calib-yaw.webp" width="792" height="375" fetchpriority="high" decoding="async" alt=""></picture></a>
+                        <p class="card-tag"><span lang="en">Public real-world data · KITTI</span><span lang="ja">公開実データ · KITTI</span></p>
                         <h3>Camera-LiDAR Calibration Check</h3>
-                        <span class="more-line"><span lang="en">Real KITTI drive, 154 frames: 1 deg of yaw error shifts projected LiDAR points 14.3-15.5 px; a label-free edge check flags it in 100&nbsp;% of frames, roll in only 71&nbsp;%.</span><span lang="ja">実データ KITTI 154 フレーム：yaw 1 deg の外部パラメータ誤差で LiDAR 投影点が 14.3-15.5 px ずれる。ラベル不要のエッジ検査は 100&nbsp;% のフレームで検出、roll は 71&nbsp;% のみ。</span></span>
-                        <span class="more-links"><a href="https://github.com/AungKaung1928/camera-lidar-perception" target="_blank" rel="noopener">GitHub</a></span>
-                    </li>
-                    <li>
-                        <h3>Panda Pick-and-Place Pipeline</h3>
-                        <span class="more-line"><span lang="en">Franka Panda on mock hardware: camera, OpenCV, a C++ reachability filter and MoveIt 2, with no hard-coded poses.</span><span lang="ja">mock hardware上のFranka Panda：カメラ、OpenCV、C++の到達性フィルタ、MoveIt 2。座標のハードコードなし。</span></span>
-                        <span class="more-links"><a href="projects/moveit-pickplace.html"><span lang="en">Walkthrough</span><span lang="ja">解説</span></a><a href="https://github.com/AungKaung1928/moveit_pickplace_demo" target="_blank" rel="noopener">GitHub</a></span>
-                    </li>
-                    <li>
-                        <h3>Watching a Robot Fleet</h3>
-                        <span class="more-line"><span lang="en">Three simulated robots report position over Kafka; an alert fires when a robot stops.</span><span lang="ja">シミュレーション上の3台のロボットがKafkaで位置を送信。停止したロボットを検知してアラート。</span></span>
-                        <span class="more-links"><a href="projects/fleet-monitoring.html"><span lang="en">Walkthrough</span><span lang="ja">解説</span></a><a href="https://github.com/AungKaung1928/fleet_monitoring_ws" target="_blank" rel="noopener">GitHub</a></span>
-                    </li>
+                        <p lang="en">How much calibration error camera-LiDAR fusion tolerates, and how to spot it without labels.</p>
+                        <p lang="ja">カメラ-LiDAR融合がどこまでのキャリブレーション誤差に耐えるか、ラベルなしでどう検出するか。</p>
+                        <p class="card-num"><b>14.3–15.5 px</b> <span lang="en">shift from 1° of yaw error</span><span lang="ja">yaw誤差1°による投影ずれ</span></p>
+                        <p class="card-limit" lang="en">The label-free check catches yaw in 100&nbsp;% of 154 frames, roll in only 71&nbsp;%.</p>
+                        <p class="card-limit" lang="ja">ラベル不要の検査は154フレームの100&nbsp;%でyawを検出、rollは71&nbsp;%のみ。</p>
+                        <p class="card-links"><a href="projects/camera-lidar.html"><span lang="en">Details</span><span lang="ja">詳細</span> →</a><a href="https://github.com/AungKaung1928/camera-lidar-perception" target="_blank" rel="noopener">GitHub ↗</a></p>
+                    </article>
+
+                    <article class="card">
+                        <a class="card-fig fig-light" href="projects/tf-explorer.html" tabindex="-1" aria-hidden="true"><img src="img/tf-tree.svg" width="860" height="548" loading="lazy" decoding="async" alt=""></a>
+                        <p class="card-tag"><span lang="en">Simulation · ROS 2 + Gazebo</span><span lang="ja">シミュレーション · ROS 2 + Gazebo</span></p>
+                        <h3>TF Transform Explorer</h3>
+                        <p lang="en">SLAM, Nav2 patrol, a TF anomaly detector and a custom Nav2 keepout costmap plugin, in C++.</p>
+                        <p lang="ja">SLAM、Nav2巡回、TF異常検知、自作のNav2 keepout costmapプラグインをC++で実装。</p>
+                        <p class="card-num"><b>12 / 12</b> <span lang="en">patrol goals reached, 0 aborts</span><span lang="ja">巡回ゴール到達、中断0</span></p>
+                        <p class="card-limit" lang="en">TurtleBot3 in Gazebo Harmonic, two 50 s windows. Not real hardware.</p>
+                        <p class="card-limit" lang="ja">Gazebo Harmonic上のTurtleBot3、50 sの計測を2回。実機ではありません。</p>
+                        <p class="card-links"><a href="projects/tf-explorer.html"><span lang="en">Details</span><span lang="ja">詳細</span> →</a><a href="https://github.com/AungKaung1928/TF-Transform-Explorer" target="_blank" rel="noopener">GitHub ↗</a></p>
+                    </article>
+
+                    <article class="card">
+                        <a class="card-fig" href="projects/so-arm100.html" tabindex="-1" aria-hidden="true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/so-arm100.webp"><img src="img/so-arm100-lift.webp" width="768" height="480" loading="lazy" decoding="async" alt=""></picture></a>
+                        <p class="card-tag"><span lang="en">Simulation · MuJoCo</span><span lang="ja">シミュレーション · MuJoCo</span></p>
+                        <h3>Arm Imitation Learning</h3>
+                        <p lang="en">An SO-ARM100 arm lifts a cube from camera images, trained on the same 200 demos.</p>
+                        <p lang="ja">SO-ARM100アームがカメラ画像からキューブを持ち上げる。同じ200デモで学習。</p>
+                        <p class="card-num"><b>0.77</b> <span lang="en">lift success, ACT-style vs 0.05 for BC</span><span lang="ja">lift成功率、ACT方式。BCは0.05</span></p>
+                        <p class="card-limit" lang="en">One training seed; across 6 seeds ACT spans 0.12–0.92.</p>
+                        <p class="card-limit" lang="ja">学習seedは1つ。6 seedではACTは0.12〜0.92とばらつく。</p>
+                        <p class="card-links"><a href="projects/so-arm100.html"><span lang="en">Details</span><span lang="ja">詳細</span> →</a><a href="https://github.com/AungKaung1928/so-arm100-il" target="_blank" rel="noopener">GitHub ↗</a></p>
+                    </article>
+
+                    <article class="card">
+                        <a class="card-fig" href="projects/mujoco-vecenv-cpp.html" tabindex="-1" aria-hidden="true"><img src="img/vecenv-8.webp" width="1200" height="600" loading="lazy" decoding="async" alt=""></a>
+                        <p class="card-tag"><span lang="en">Simulation · C++17</span><span lang="ja">シミュレーション · C++17</span></p>
+                        <h3>Threaded C++ Simulation Backend</h3>
+                        <p lang="en">The Python training env rebuilt as C++ threads, with every observation unchanged.</p>
+                        <p lang="ja">Pythonの学習環境をC++スレッドで作り直し、observationは完全に一致。</p>
+                        <p class="card-num"><b>1.93×</b> <span lang="en">env-steps/s at 8 workers</span><span lang="ja">env-steps/s（8 workers）</span></p>
+                        <p class="card-limit" lang="en">6,275 of 6,275 observations bit-identical. Faster training, not a better policy.</p>
+                        <p class="card-limit" lang="ja">observation 6,275 / 6,275がビット単位で一致。学習が速くなるだけで、policyは良くならない。</p>
+                        <p class="card-links"><a href="projects/mujoco-vecenv-cpp.html"><span lang="en">Details</span><span lang="ja">詳細</span> →</a><a href="https://github.com/AungKaung1928/mujoco-vecenv-cpp" target="_blank" rel="noopener">GitHub ↗</a></p>
+                    </article>
+
+                    <article class="card">
+                        <a class="card-fig" href="projects/clutter-detect.html" tabindex="-1" aria-hidden="true"><img src="img/clutter-card.webp" width="682" height="333" loading="lazy" decoding="async" alt=""></a>
+                        <p class="card-tag"><span lang="en">Simulation · rendered images</span><span lang="ja">シミュレーション · レンダリング画像</span></p>
+                        <h3>Tabletop Object Detector</h3>
+                        <p lang="en">A small CNN detects boxes, cylinders and spheres; INT8 runs in 1.38 ms on one CPU thread.</p>
+                        <p lang="ja">小型CNNで箱・円柱・球を検出。INT8でCPU 1スレッド 1.38 ms。</p>
+                        <p class="card-num"><b>0.91</b> <span lang="en">mAP@[.5:.95] vs 0.53 classical</span><span lang="ja">mAP@[.5:.95]、古典手法は0.53</span></p>
+                        <p class="card-limit" lang="en">On 50 real photos it scores 0.0063: sim-to-real not solved yet.</p>
+                        <p class="card-limit" lang="ja">実写真50枚では0.0063。sim-to-realは未解決。</p>
+                        <p class="card-links"><a href="projects/clutter-detect.html"><span lang="en">Details</span><span lang="ja">詳細</span> →</a><a href="https://github.com/AungKaung1928/mujoco-clutter-detect" target="_blank" rel="noopener">GitHub ↗</a></p>
+                    </article>
+
+                    <article class="card">
+                        <a class="card-fig" href="projects/robot-demo-audit.html" tabindex="-1" aria-hidden="true"><img src="img/audit-card.webp" width="768" height="480" loading="lazy" decoding="async" alt=""></a>
+                        <p class="card-tag"><span lang="en">Public real-robot data · LeRobot</span><span lang="ja">公開実機データ · LeRobot</span></p>
+                        <h3>Robot Demo Audit</h3>
+                        <p lang="en">Finds bad demonstrations in real-robot datasets, then tests whether they hurt a policy.</p>
+                        <p lang="ja">実機ロボットのデータセットから不良デモを見つけ、policyへの影響を検証。</p>
+                        <p class="card-num"><b>5 / 156</b> <span lang="en">episodes flagged</span><span lang="ja">エピソードを検出</span></p>
+                        <p class="card-limit" lang="en">Command lag hurts the policy, the flagged demos do not. Offline error only, no hardware runs.</p>
+                        <p class="card-limit" lang="ja">policyを悪化させるのは指令の遅れで、検出したデモではない。オフライン誤差のみ、実機試験なし。</p>
+                        <p class="card-links"><a href="projects/robot-demo-audit.html"><span lang="en">Details</span><span lang="ja">詳細</span> →</a><a href="https://github.com/AungKaung1928/robot-demo-audit" target="_blank" rel="noopener">GitHub ↗</a></p>
+                    </article>
+                </div>
+
+                <h3 class="list-title"><span lang="en">More projects</span><span lang="ja">その他のプロジェクト</span></h3>
+                <ul class="line-list">
+                    <li><a href="projects/so-arm100.html">SO-ARM100 RL and Language</a><span lang="en">PPO and a language-conditioned policy on the same arm bench; the language policy is still weak.</span><span lang="ja">同じアーム環境でPPOと言語条件付きpolicy。言語policyはまだ弱い。</span><a class="gh" href="https://github.com/AungKaung1928/so-arm100-vla" target="_blank" rel="noopener">GitHub ↗</a></li>
+                    <li><a href="https://github.com/AungKaung1928/so-arm100-world-model" target="_blank" rel="noopener">SO-ARM100 World Model</a><span lang="en">Learned arm dynamics: 1-step error 1.84 vs 2.92 mrad for a linear model.</span><span lang="ja">アームの動力学を学習：1ステップ誤差 1.84 mrad、線形モデルは2.92。</span><a class="gh" href="https://github.com/AungKaung1928/so-arm100-world-model" target="_blank" rel="noopener">GitHub ↗</a></li>
+                    <li><a href="projects/microduck-rl.html">Microduck Balance</a><span lang="en">PPO keeps a small biped up under pushes: 344.8 vs 175.8 for PD, of 500.</span><span lang="ja">小型二足のPPOバランス制御：500点中344.8、PDは175.8。</span><a class="gh" href="https://github.com/AungKaung1928/microduck-rl" target="_blank" rel="noopener">GitHub ↗</a></li>
+                    <li><a href="projects/cube-pose-cnn.html">Cube Pose CNN</a><span lang="en">Cube position from one image: 0.59 mm median error, 0.23 ms.</span><span lang="ja">画像1枚から立方体の位置：中央値誤差 0.59 mm、0.23 ms。</span><a class="gh" href="https://github.com/AungKaung1928/mujoco-cube-pose-cnn" target="_blank" rel="noopener">GitHub ↗</a></li>
+                    <li><a href="projects/ppo-from-scratch.html">PPO Against LQR</a><span lang="en">Cart-pole by LQR and a from-scratch PPO; 16 of 16 seeds solve it.</span><span lang="ja">cart-poleをLQRと自作PPOで。16 seed中16で成功。</span><a class="gh" href="https://github.com/AungKaung1928/ppo-from-scratch" target="_blank" rel="noopener">GitHub ↗</a></li>
+                    <li><a href="projects/moveit-pickplace.html">Panda Pick-and-Place</a><span lang="en">Camera to grasp with OpenCV and MoveIt 2, no hard-coded poses.</span><span lang="ja">カメラから把持まで、OpenCVとMoveIt 2。座標のハードコードなし。</span><a class="gh" href="https://github.com/AungKaung1928/moveit_pickplace_demo" target="_blank" rel="noopener">GitHub ↗</a></li>
+                    <li><a href="projects/fleet-monitoring.html">Robot Fleet Monitoring</a><span lang="en">Three simulated robots stream telemetry over Kafka; an alert fires when one stops.</span><span lang="ja">シミュレーション上の3台がKafkaでテレメトリ送信、停止でアラート。</span><a class="gh" href="https://github.com/AungKaung1928/fleet_monitoring_ws" target="_blank" rel="noopener">GitHub ↗</a></li>
                 </ul>
             </div>
         </section>
 
-        <section id="study-apps">
+        <section id="learning">
             <div class="container">
-                <div class="section-head">
-                    <h2 class="section-title"><span lang="en">Study apps</span><span lang="ja">学習アプリ</span></h2>
+                <h2 class="section-title"><span lang="en">Learning apps</span><span lang="ja">学習アプリ</span></h2>
+                <div class="app-grid">
+                    <a class="app" href="https://robotics-101.vercel.app" target="_blank" rel="noopener">
+                        <picture><source media="(prefers-reduced-motion: reduce)" srcset="img/r101-still.webp"><img src="img/r101.webp" width="480" height="337" loading="lazy" decoding="async" alt=""></picture>
+                        <span class="app-name">Robotics 101 ↗</span>
+                        <span lang="en">51 chapters from zero to ROS 2, Nav2 and MoveIt. English, Japanese, Burmese.</span>
+                        <span lang="ja">ゼロからROS 2、Nav2、MoveItまで全51章。英語・日本語・ビルマ語。</span>
+                    </a>
+                    <a class="app" href="https://hello-physical-ai.vercel.app" target="_blank" rel="noopener">
+                        <img src="img/hpa.webp" width="480" height="450" loading="lazy" decoding="async" alt="">
+                        <span class="app-name">Hello Physical AI ↗</span>
+                        <span lang="en">How robots learn, in eight chapters on one SO-ARM100 arm.</span>
+                        <span lang="ja">1台のSO-ARM100アームで、ロボットの学び方を8章で。</span>
+                    </a>
                 </div>
-                <ul class="more-list">
-                    <li>
-                        <h3>Robotics 101</h3>
-                        <span class="more-line"><span lang="en">Robotics from zero in 51 chapters: sense-think-act, ROS 2, TF, LiDAR, mapping, Nav2, PID and MoveIt. English, Japanese and Burmese.</span><span lang="ja">ゼロから学ぶロボティクス全51章：感知・判断・行動からROS 2、TF、LiDAR、地図作成、Nav2、PID、MoveItまで。英語・日本語・ビルマ語。</span></span>
-                        <span class="more-links"><a href="https://robotics-101.vercel.app" target="_blank" rel="noopener"><span lang="en">Open app</span><span lang="ja">アプリを開く</span> <span aria-hidden="true">↗</span></a><a href="https://github.com/AungKaung1928/robotics-101" target="_blank" rel="noopener">GitHub</a></span>
-                    </li>
-                    <li>
-                        <h3>Hello Physical AI</h3>
-                        <span class="more-line"><span lang="en">How robots learn, in eight chapters on one SO-ARM100 arm: real-to-sim fit, seed noise, imitation, domain randomisation, edge latency and language. English, Japanese and Burmese.</span><span lang="ja">1台のSO-ARM100アームでロボットの学び方を8章で：real-to-simフィット、seedのばらつき、模倣学習、ドメインランダム化、エッジ推論の遅延、言語指示。英語・日本語・ビルマ語。</span></span>
-                        <span class="more-links"><a href="https://hello-physical-ai.vercel.app" target="_blank" rel="noopener"><span lang="en">Open app</span><span lang="ja">アプリを開く</span> <span aria-hidden="true">↗</span></a><a href="https://github.com/AungKaung1928/hello-physical-ai" target="_blank" rel="noopener">GitHub</a></span>
-                    </li>
-                    <li>
-                        <h3>Photon to Torque</h3>
-                        <span class="more-line"><span lang="en">One robot control tick from the camera to the motor: what each stage does, its time budget and how it fails.</span><span lang="ja">カメラからモーターまで、ロボット制御1周期の流れ：各ステージの処理、時間予算、失敗の仕方。</span></span>
-                        <span class="more-links"><a href="https://photon-to-torque.vercel.app" target="_blank" rel="noopener"><span lang="en">Open app</span><span lang="ja">アプリを開く</span> <span aria-hidden="true">↗</span></a><a href="https://github.com/AungKaung1928/photon-to-torque" target="_blank" rel="noopener">GitHub</a></span>
-                    </li>
-                    <li>
-                        <h3>Pixels to Pose</h3>
-                        <span class="more-line"><span lang="en">Camera pixels to a scored pose in seven chapters, every number measured.</span><span lang="ja">カメラ画像から姿勢の評価まで7章。数値はすべて計測値。</span></span>
-                        <span class="more-links"><a href="https://pixels-to-pose.vercel.app" target="_blank" rel="noopener"><span lang="en">Open app</span><span lang="ja">アプリを開く</span> <span aria-hidden="true">↗</span></a><a href="https://github.com/AungKaung1928/pixels-to-pose" target="_blank" rel="noopener">GitHub</a></span>
-                    </li>
-                    <li>
-                        <h3>Demos to Policy</h3>
-                        <span class="more-line"><span lang="en">How to read imitation-learning results: when validation loss lies, and why one seed proves little.</span><span lang="ja">模倣学習の結果の読み方：validation lossが当てにならない時、1 seedでは何も言えない理由。</span></span>
-                        <span class="more-links"><a href="https://demos-to-policy.vercel.app" target="_blank" rel="noopener"><span lang="en">Open app</span><span lang="ja">アプリを開く</span> <span aria-hidden="true">↗</span></a><a href="https://github.com/AungKaung1928/demos-to-policy" target="_blank" rel="noopener">GitHub</a></span>
-                    </li>
-                    <li>
-                        <h3>Reward Is the Spec</h3>
-                        <span class="more-line"><span lang="en">Designing a robot-learning reward from measured term shares instead of guesses.</span><span lang="ja">推測ではなく計測した項の割合からロボット学習の報酬を設計する。</span></span>
-                        <span class="more-links"><a href="https://reward-is-the-spec.vercel.app" target="_blank" rel="noopener"><span lang="en">Open app</span><span lang="ja">アプリを開く</span> <span aria-hidden="true">↗</span></a><a href="https://github.com/AungKaung1928/reward-is-the-spec" target="_blank" rel="noopener">GitHub</a></span>
-                    </li>
+                <ul class="line-list">
+                    <li><a href="https://photon-to-torque.vercel.app" target="_blank" rel="noopener">Photon to Torque ↗</a><span lang="en">One control tick from camera to motor.</span><span lang="ja">カメラからモーターまでの制御1周期。</span><a class="gh" href="https://github.com/AungKaung1928/photon-to-torque" target="_blank" rel="noopener">GitHub ↗</a></li>
+                    <li><a href="https://pixels-to-pose.vercel.app" target="_blank" rel="noopener">Pixels to Pose ↗</a><span lang="en">Camera pixels to a scored pose.</span><span lang="ja">カメラ画像から姿勢の評価まで。</span><a class="gh" href="https://github.com/AungKaung1928/pixels-to-pose" target="_blank" rel="noopener">GitHub ↗</a></li>
+                    <li><a href="https://demos-to-policy.vercel.app" target="_blank" rel="noopener">Demos to Policy ↗</a><span lang="en">How to read imitation-learning results.</span><span lang="ja">模倣学習の結果の読み方。</span><a class="gh" href="https://github.com/AungKaung1928/demos-to-policy" target="_blank" rel="noopener">GitHub ↗</a></li>
+                    <li><a href="https://reward-is-the-spec.vercel.app" target="_blank" rel="noopener">Reward Is the Spec ↗</a><span lang="en">Designing a reward from measured term shares.</span><span lang="ja">計測した項の割合から報酬を設計。</span><a class="gh" href="https://github.com/AungKaung1928/reward-is-the-spec" target="_blank" rel="noopener">GitHub ↗</a></li>
                 </ul>
             </div>
         </section>
@@ -241,19 +221,11 @@
             <div class="container about-grid">
                 <h2 class="section-title"><span lang="en">About</span><span lang="ja">概要</span></h2>
                 <div class="about-text">
-                    <p lang="en">ROS 2, C++ and LiDAR perception on real mobile robots at work. The projects here are personal: learned perception and control trained in simulation, measured against a classical baseline, exported to run on device.</p>
-                    <p lang="ja">業務では実機の移動ロボットでROS 2・C++・LiDAR認識を担当。ここに載せたプロジェクトは個人開発で、シミュレーションで学習した認識・制御を古典的なbaselineと比較して計測し、デバイス上で動く形でexportしています。</p>
-                    <p class="about-goal" lang="en">Goal: Physical AI Engineer, shipping learned behaviour onto real machines.</p>
-                    <p class="about-goal" lang="ja">目標：Physical AI Engineer。学習した挙動を実機に載せて動かす。</p>
-                </div>
-                <h2 class="section-title" id="skills"><span lang="en">Stack</span><span lang="ja">技術</span></h2>
-                <div class="skills-grid">
-                    <div class="skill-row"><h3>Core</h3><ul><li>ROS 2 (Humble)</li><li>C++17</li><li>Python</li><li>Linux</li><li>Docker</li><li>CMake</li></ul></div>
-                    <div class="skill-row"><h3>Robot Learning</h3><ul><li>PPO</li><li>Imitation learning</li><li>Language-conditioned policies</li><li>Domain randomisation</li><li>System identification</li><li>Sim-to-real transfer</li></ul></div>
-                    <div class="skill-row"><h3>ML / DL</h3><ul><li>PyTorch</li><li>CNN</li><li>Object detection</li><li>INT8 quantisation</li><li>ONNX Runtime</li></ul></div>
-                    <div class="skill-row"><h3>Perception</h3><ul><li>LiDAR</li><li>IMU</li><li>Sensor fusion</li><li>OpenCV</li><li>PCL</li></ul></div>
-                    <div class="skill-row"><h3>Navigation &amp; Manipulation</h3><ul><li>Nav2</li><li>SLAM</li><li>MoveIt 2</li><li>OMPL</li></ul></div>
-                    <div class="skill-row"><h3>Simulation</h3><ul><li>MuJoCo</li><li>Gazebo</li><li>RViz</li></ul></div>
+                    <p lang="en">I work on autonomous navigation, mapping and 3D LiDAR perception for real mobile robots using ROS 2, C++ and Python. My personal projects explore robot perception, robot learning and Physical AI.</p>
+                    <p lang="ja">ROS 2、C++、Pythonを使い、実機の移動ロボットの自律ナビゲーション、地図作成、3D LiDAR認識に取り組んでいます。個人プロジェクトでは、ロボットの認識、ロボット学習、Physical AIを探求しています。</p>
+                    <p class="about-oss" lang="en">Open source: pull requests under review at <a href="https://github.com/search?q=author%3AAungKaung1928+type%3Apr+-user%3AAungKaung1928&amp;type=pullrequests" target="_blank" rel="noopener">LeRobot, OpenArm, BOP Toolkit, Gymnasium-Robotics and mink ↗</a></p>
+                    <p class="about-oss" lang="ja">オープンソース：<a href="https://github.com/search?q=author%3AAungKaung1928+type%3Apr+-user%3AAungKaung1928&amp;type=pullrequests" target="_blank" rel="noopener">LeRobot、OpenArm、BOP Toolkit、Gymnasium-Robotics、mink ↗</a>にPull Requestを提出（レビュー中）。</p>
+                    <p class="stack">ROS 2 · Nav2 · SLAM · C++17 · Python · PyTorch · ONNX Runtime · MuJoCo · Gazebo · LiDAR · OpenCV · Docker</p>
                 </div>
             </div>
         </section>
@@ -262,9 +234,9 @@
             <div class="container contact-line">
                 <h2 class="section-title"><span lang="en">Contact</span><span lang="ja">連絡先</span></h2>
                 <p>
+                    <a href="https://www.linkedin.com/in/aung-kaung-myat-30943a215/" target="_blank" rel="noopener">LinkedIn ↗</a>
                     <a href="mailto:aungkaungmyattt1928@gmail.com">aungkaungmyattt1928@gmail.com</a>
-                    <a href="https://www.linkedin.com/in/aung-kaung-myat-30943a215/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-                    <a href="https://github.com/AungKaung1928" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <a href="https://github.com/AungKaung1928" target="_blank" rel="noopener">GitHub ↗</a>
                 </p>
             </div>
         </section>
@@ -278,6 +250,5 @@
     </footer>
 
     <script src="script.js"></script>
-    <script src="chat.js"></script>
 </body>
 </html>

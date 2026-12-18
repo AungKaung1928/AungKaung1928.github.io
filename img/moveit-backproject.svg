@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" role="img" aria-label="Side view of the camera 0.8 metres above the table, looking down at a ball on the table plane, with the ray from the pixel back to the world point.">
+        <rect x="0" y="0" width="760" height="250" fill="#faf8f6"/>
+        <!-- table -->
+        <line x1="60" y1="200" x2="700" y2="200" stroke="#1f1b18" stroke-width="2"/>
+        <text x="60" y="221" font-family="ui-monospace, monospace" font-size="11" fill="#7a7066">table plane, z = 0</text>
+        <!-- base -->
+        <rect x="86" y="176" width="26" height="24" fill="#d6cec6" stroke="#1f1b18" stroke-width="1.2"/>
+        <text x="70" y="243" font-family="ui-monospace, monospace" font-size="11" fill="#4b433d">panda_link0</text>
+        <!-- camera -->
+        <rect x="330" y="46" width="52" height="30" rx="3" fill="#a2624a"/>
+        <polygon points="382,54 400,46 400,76 382,68" fill="#7a4632"/>
+        <text x="300" y="38" font-family="ui-monospace, monospace" font-size="11.5" fill="#7a4632">camera_link · 0.40, 0.00, 0.80 m</text>
+        <!-- frustum -->
+        <polygon points="356,76 160,200 552,200" fill="#a2624a" fill-opacity="0.07" stroke="#e2cabd" stroke-width="1"/>
+        <!-- optical axis -->
+        <line x1="356" y1="76" x2="356" y2="200" stroke="#7a4632" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="362" y="140" font-family="ui-monospace, monospace" font-size="11" fill="#7a4632">h = 0.80 m</text>
+        <!-- ball -->
+        <circle cx="470" cy="192" r="9" fill="#a2624a" stroke="#7a4632" stroke-width="1.2"/>
+        <line x1="356" y1="76" x2="470" y2="192" stroke="#a2624a" stroke-width="1.6"/>
+        <text x="452" y="176" font-family="ui-monospace, monospace" font-size="11" fill="#1f1b18">ball</text>
+        <!-- annotation -->
+        <text x="500" y="106" font-family="ui-monospace, monospace" font-size="11.5" fill="#4b433d">w<tspan dy="3" font-size="8.5">y</tspan><tspan dy="-3"> = cam<tspan dy="3" font-size="8.5">y</tspan><tspan dy="-3"> + (u − c<tspan dy="3" font-size="8.5">x</tspan><tspan dy="-3">)·h / f<tspan dy="3" font-size="8.5">x</tspan><tspan dy="-3"></tspan></text>
+        <text x="500" y="124" font-family="ui-monospace, monospace" font-size="11.5" fill="#4b433d">w<tspan dy="3" font-size="8.5">x</tspan><tspan dy="-3"> = cam<tspan dy="3" font-size="8.5">x</tspan><tspan dy="-3"> − (v − c<tspan dy="3" font-size="8.5">y</tspan><tspan dy="-3">)·h / f<tspan dy="3" font-size="8.5">y</tspan><tspan dy="-3"></tspan></text>
+        <text x="500" y="146" font-family="ui-monospace, monospace" font-size="11" fill="#7a7066">one pixel → one world point,</text>
+        <text x="500" y="162" font-family="ui-monospace, monospace" font-size="11" fill="#7a7066">because z is assumed to be 0</text>
+      </svg>

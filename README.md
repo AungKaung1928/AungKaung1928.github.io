@@ -1,6 +1,6 @@
 # AungKaung1928.github.io
 
-Source of the portfolio site: robot-learning projects in English and Japanese, each with a figure from its own repo and a small chat box.
+Source of the portfolio site: robot perception and robot-learning projects in English and Japanese, each with a visual from its own repo.
 
 Live: https://aungkaung1928.github.io/
 
@@ -8,7 +8,6 @@ Live: https://aungkaung1928.github.io/
 
 - `index.html`, `style.css`, `script.js`: home page (EN/JA toggle, light/dark).
 - `projects/*.html`: one walkthrough per project.
-- `chat.js`, `chat.css`: chat widget; `worker/` is the optional API proxy.
 - `tools/check-*.js`: the checks CI runs before deploy.
 
 ## License

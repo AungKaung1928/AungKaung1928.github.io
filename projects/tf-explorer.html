@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-title-ja="TF Transform Explorer — Aung Kaung Myat">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TF Transform Explorer — Aung Kaung Myat</title>
+<meta name="description" content="ROS 2 Humble package for a TurtleBot3 Burger in Gazebo Harmonic. One launch file starts all of it.">
+<meta name="author" content="Aung Kaung Myat">
+<link rel="canonical" href="https://aungkaung1928.github.io/projects/tf-explorer.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aungkaung1928.github.io/projects/tf-explorer.html">
+<meta property="og:title" content="TF Transform Explorer">
+<meta property="og:description" content="ROS 2 Humble package for a TurtleBot3 Burger in Gazebo Harmonic. One launch file starts all of it.">
+<meta property="og:image" content="https://aungkaung1928.github.io/img/og/tf-explorer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TF Transform Explorer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1118" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d3f72'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'>A</text></svg>">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(d){var l,t;try{l=new URLSearchParams(location.search).get('lang')}catch(e){}
+try{if(l)localStorage.setItem('lang',l);else l=localStorage.getItem('lang');t=localStorage.getItem('theme')}catch(e){}
+if(l==='ja'){d.setAttribute('data-lang','ja');d.lang='ja'}
+if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark-mode')})(document.documentElement);
+</script>
+</head>
+<body class="page">
+<a href="#main" class="skip-link"><span lang="en">Skip to content</span><span lang="ja">本文へ移動</span></a>
+<div id="scroll-percentage" aria-hidden="true">0%</div>
+<header>
+  <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+  <div class="container header-content">
+    <a href="../index.html" class="brand">← Aung Kaung Myat</a>
+    <a href="./" class="crumb"><span lang="en">All projects</span><span lang="ja">全プロジェクト</span></a>
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="Language / 言語"><button type="button" id="lang-en" data-set-lang="en" aria-pressed="true">EN</button><button type="button" id="lang-ja" data-set-lang="ja" aria-pressed="false">日本語</button></div>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Light / dark"><svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path></svg><svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="container page-body">
+<p class="card-tag"><span lang="en">Simulation · ROS 2 + Gazebo</span><span lang="ja">シミュレーション · ROS 2 + Gazebo</span></p>
+<h1>TF Transform Explorer</h1>
+<p class="page-intro" lang="en">ROS 2 Humble package for a TurtleBot3 Burger in Gazebo Harmonic. One launch file starts all of it.</p>
+<p class="page-intro" lang="ja">Gazebo Harmonic上のTurtleBot3 Burger向けROS 2 Humbleパッケージ。launchファイル1つで全体が起動。</p>
+<figure class="page-fig fig-light"><img src="../img/tf-tree.svg" width="860" height="548" fetchpriority="high" decoding="async" alt="TF tree: map, odom, base_footprint, base_link and the sensor frames"></figure>
+<dl class="par">
+<div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">A navigation stack fails quietly when a transform goes stale or wrong. TF health should be data you can read, not a guess from RViz.</span><span lang="ja">transformが古くなったり誤ったりすると、ナビゲーションは静かに失敗する。TFの健全性はRVizで推測するものではなく、読めるデータであるべき。</span></dd></div>
+<div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">SLAM and a Nav2 patrol of random goals, a C++ TF anomaly detector that publishes its own TFDiagnostics message, and a custom Nav2 keepout costmap plugin.</span><span lang="ja">SLAMとランダムゴールのNav2巡回、独自のTFDiagnosticsメッセージを出すC++のTF異常検知、自作のNav2 keepout costmapプラグイン。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">12 patrol goals reached in two 50 s windows, 0 aborts. The three key transforms all report healthy.</span><span lang="ja">50 sの計測2回で巡回ゴール12に到達、中断0。主要な3つのtransformはすべて正常。</span></dd></div>
+</dl>
+<div class="table-wrap"><table>
+<thead><tr><th><span lang="en">signal</span><span lang="ja">信号</span></th><th><span lang="en">value</span><span lang="ja">値</span></th></tr></thead>
+<tbody>
+<tr><td>/scan</td><td>4.5–4.8 Hz (5 Hz configured)</td></tr>
+<tr><td>/odom</td><td>25–27 Hz</td></tr>
+<tr><td>/cmd_vel</td><td>20.0 Hz</td></tr>
+<tr><td>patrol</td><td>12 goals, 0 aborts</td></tr>
+<tr><td>/tf_diagnostics</td><td>map → odom, odom → base_link, map → base_link healthy</td></tr>
+</tbody></table></div>
+<h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
+<ul class="limits">
+<li><span lang="en">Simulation only: Gazebo Harmonic on a laptop without a discrete GPU, two runs of about 2 min.</span><span lang="ja">シミュレーションのみ：dGPUなしのノートPC上のGazebo Harmonic、約2分の計測を2回。</span></li>
+<li><span lang="en">The patrol numbers are an observation from two windows, not a long soak test.</span><span lang="ja">巡回の数値は2回の計測窓での観測で、長時間の耐久試験ではない。</span></li>
+</ul>
+<h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
+<pre><code>mkdir -p ~/tf_explorer_ws/src &amp;&amp; cd ~/tf_explorer_ws/src
+git clone https://github.com/AungKaung1928/TF-Transform-Explorer.git tf_explorer
+cd ~/tf_explorer_ws &amp;&amp; colcon build --symlink-install --packages-select tf_explorer
+source install/setup.bash &amp;&amp; ros2 launch tf_explorer tf_explorer.launch.py</code></pre>
+<p class="page-note"><span lang="en">Full results, tests and the quick start are in the repository README.</span><span lang="ja">詳細な結果、テスト、手順はリポジトリのREADMEにあります。</span></p>
+<p class="card-links"><a href="https://github.com/AungKaung1928/TF-Transform-Explorer" target="_blank" rel="noopener">TF-Transform-Explorer ↗</a></p>
+</article>
+</main>
+<footer><div class="container footer-inner"><p>Aung Kaung Myat · <span lang="en">Robotics Software Engineer</span><span lang="ja">ロボティクスソフトウェアエンジニア</span></p><a href="../index.html"><span lang="en">Home</span><span lang="ja">ホーム</span> ↑</a></div></footer>
+<script src="../script.js"></script>
+</body>
+</html>
