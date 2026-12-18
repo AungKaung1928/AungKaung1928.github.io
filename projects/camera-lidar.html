@@ -51,7 +51,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">Fusion degrades silently when the LiDAR-to-camera calibration drifts. How large an error matters, and can the data reveal it without labels?</span><span lang="ja">LiDAR-カメラ間のキャリブレーションがずれると、融合は気づかないうちに劣化する。どの程度の誤差が問題になり、ラベルなしでデータから検出できるか。</span></dd></div>
 <div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">Inject one known error per axis, project every LiDAR point with the true and the perturbed calibration, and measure the pixel shift. A label-free edge score compares LiDAR depth edges with image edges.</span><span lang="ja">軸ごとに既知の誤差を1つ加え、正しいキャリブレーションと誤差入りで全LiDAR点を投影し、ピクセルのずれを計測。ラベル不要のエッジスコアでLiDARの深度エッジと画像エッジを比較。</span></dd></div>
-<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">1° of yaw moves projected points 14.3–15.5 px at every depth. The edge check flags 1° of yaw in 100 % of frames, roll in only 71 %.</span><span lang="ja">yaw 1°で投影点はどの距離でも14.3〜15.5 pxずれる。エッジ検査はyaw 1°を100 %のフレームで検出、rollは71 %のみ。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">1° of yaw moves projected points 14.3–15.5 px at every depth. The edge check flags 1° of yaw in 100 % of frames, roll in only 71 %.</span><span lang="ja">ヨー角1°で投影点はどの距離でも14.3〜15.5 pxずれる。エッジ検査はヨー角1°を100 %のフレームで検出、ロール角は71 %のみ。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
 <thead><tr><th><span lang="en">error</span><span lang="ja">誤差</span></th><th><span lang="en">shift &lt; 10 m (px)</span><span lang="ja">ずれ &lt; 10 m (px)</span></th><th><span lang="en">shift 20–40 m (px)</span><span lang="ja">ずれ 20〜40 m (px)</span></th><th><span lang="en">frames flagged</span><span lang="ja">検出フレーム</span></th></tr></thead>
@@ -65,7 +65,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <figure class="page-fig"><img src="../img/calib-sensitivity.webp" width="1100" height="770" loading="lazy" decoding="async" alt="Pixel shift of projected LiDAR points per injected error and depth"></figure>
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
-<li><span lang="en">As a calibration estimator the edge score recovers yaw within 0.11° on 4 of 5 drives, pitch on only 2 of 5; all three pre-registered held-out drives fail in pitch.</span><span lang="ja">キャリブレーション推定器としては、yawは5 drive中4で0.11°以内に回復するが、pitchは5中2のみ。事前登録したheld-out 3 driveはすべてpitchで失敗。</span></li>
+<li><span lang="en">As a calibration estimator the edge score recovers yaw within 0.11° on 4 of 5 drives, pitch on only 2 of 5; all three pre-registered held-out drives fail in pitch.</span><span lang="ja">キャリブレーション推定器としては、ヨー角は5走行中4で0.11°以内に回復するが、ピッチ角は5中2のみ。事前登録したホールドアウト3走行はすべてピッチ角で失敗。</span></li>
 <li><span lang="en">One public dataset and one camera; no own hardware.</span><span lang="ja">公開データセット1つ、カメラ1台のみ。自前のハードウェアなし。</span></li>
 </ul>
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>

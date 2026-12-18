@@ -25,12 +25,12 @@ P = [
              ("Inject one known error per axis, project every LiDAR point with the true and the perturbed calibration, and measure the pixel shift. A label-free edge score compares LiDAR depth edges with image edges.",
               "軸ごとに既知の誤差を1つ加え、正しいキャリブレーションと誤差入りで全LiDAR点を投影し、ピクセルのずれを計測。ラベル不要のエッジスコアでLiDARの深度エッジと画像エッジを比較。"),
              ("1° of yaw moves projected points 14.3–15.5 px at every depth. The edge check flags 1° of yaw in 100 % of frames, roll in only 71 %.",
-              "yaw 1°で投影点はどの距離でも14.3〜15.5 pxずれる。エッジ検査はyaw 1°を100 %のフレームで検出、rollは71 %のみ。")],
+              "ヨー角1°で投影点はどの距離でも14.3〜15.5 pxずれる。エッジ検査はヨー角1°を100 %のフレームで検出、ロール角は71 %のみ。")],
         table=(("error", "誤差"), ("shift < 10 m (px)", "ずれ < 10 m (px)"), ("shift 20–40 m (px)", "ずれ 20〜40 m (px)"), ("frames flagged", "検出フレーム")),
         rows=[("yaw 1°", "15.5", "14.3", "100 %"), ("pitch 1°", "13.1", "12.6", "93 %"), ("roll 1°", "6.1", "3.9", "71 %"),
               ("tx 10 cm", "9.8", "2.7", "100 %"), ("ty 10 cm", "9.6", "2.7", "49 %")],
         limits=[("As a calibration estimator the edge score recovers yaw within 0.11° on 4 of 5 drives, pitch on only 2 of 5; all three pre-registered held-out drives fail in pitch.",
-                 "キャリブレーション推定器としては、yawは5 drive中4で0.11°以内に回復するが、pitchは5中2のみ。事前登録したheld-out 3 driveはすべてpitchで失敗。"),
+                 "キャリブレーション推定器としては、ヨー角は5走行中4で0.11°以内に回復するが、ピッチ角は5中2のみ。事前登録したホールドアウト3走行はすべてピッチ角で失敗。"),
                 ("One public dataset and one camera; no own hardware.", "公開データセット1つ、カメラ1台のみ。自前のハードウェアなし。")],
         run="""git clone https://github.com/AungKaung1928/camera-lidar-perception && cd camera-lidar-perception
 python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
@@ -67,19 +67,19 @@ source install/setup.bash && ros2 launch tf_explorer tf_explorer.launch.py""",
         figs=[("so-arm100-lift.webp", 768, 480, "so-arm100.webp", "SO-ARM100 in MuJoCo: the ACT-style policy grasps the red cube and lifts it (one test episode)"),
               ("il-scaling.webp", 728, 468, None, "Lift success against the number of demonstrations for the state, image and ACT-style models")],
         intro=("The low-cost 5-DOF SO-ARM100 in MuJoCo. One shared bench (tasks, physics shifts, success rule) under three learners: imitation, PPO and a language-conditioned policy.",
-               "低価格な5自由度アームSO-ARM100をMuJoCoで。共通ベンチ1つ（タスク、物理の変化、成功判定）の上で、模倣学習・PPO・言語条件付きpolicyの3つを比較。"),
+               "低価格な5自由度アームSO-ARM100をMuJoCoで。共通ベンチ1つ（タスク、物理の変化、成功判定）の上で、模倣学習・PPO・言語条件付き方策の3つを比較。"),
         par=[("Results from different learners compare only on one bench with one protocol: 100 episodes × 5 evaluation seeds per cell, plus held-out physics.",
-              "異なる学習法の結果は、同じベンチ・同じプロトコルでのみ比較できる：1セル100 episode × 5評価seed、さらにheld-out物理。"),
+              "異なる学習法の結果は、同じベンチ・同じプロトコルでのみ比較できる：1セル100エピソード × 5評価シード、さらにホールドアウトの物理条件。"),
              ("Imitation from 200 scripted demos (BC, DAgger, ACT-style action chunking); PPO with domain randomisation; a small language-conditioned policy tested on unseen paraphrases.",
-              "スクリプト化した200デモからの模倣（BC、DAgger、ACT方式のaction chunking）、domain randomisation付きPPO、未知の言い換えで試す小さな言語条件付きpolicy。"),
+              "スクリプト化した200デモからの模倣（BC、DAgger、ACT方式のaction chunking）、ドメインランダム化付きPPO、未知の言い換えで試す小さな言語条件付き方策。"),
              ("ACT-style chunking lifts the cube 0.77 of the time where single-step BC reaches 0.05. A DR fine-tune halves PPO's held-out drop, 0.120 → 0.056.",
-              "ACT方式はキューブを0.77の割合で持ち上げ、1ステップBCは0.05。DR fine-tuneでPPOのheld-out低下が半減、0.120 → 0.056。")],
-        table=(("policy, lift from the camera", "policy（カメラ入力でlift）"), ("success", "成功率")),
+              "ACT方式はキューブを0.77の割合で持ち上げ、1ステップBCは0.05。DR ファインチューニングでPPOのホールドアウト低下が半減、0.120 → 0.056。")],
+        table=(("policy, lift from the camera", "方策（カメラ入力で持ち上げ）"), ("success", "成功率")),
         rows=[("scripted expert (ceiling)", "0.93 ± 0.02"), ("BC, single step", "0.05 ± 0.02"), ("DAgger", "0.14 ± 0.07"), ("ACT-style, chunk of 20", "0.77 ± 0.05")],
         limits=[("One training seed per row; at 200 demos the ACT-style model spans 0.12–0.92 across 6 seeds.",
-                 "各行の学習seedは1つ。200デモでのACT方式は6 seedで0.12〜0.92とばらつく。"),
+                 "各行の学習時の乱数シードは1つ。200デモでのACT方式は6シードで0.12〜0.92とばらつく。"),
                 ("The language policy is weak: 0.110 on seen instructions, 0.027 on held-out (task, colour) pairs.",
-                 "言語policyは弱い：既知の指示で0.110、held-outの（タスク、色）の組で0.027。"),
+                 "言語方策は弱い：既知の指示で0.110、ホールドアウトの（タスク、色）の組で0.027。"),
                 ("Simulation only; transfer results are sim-to-sim.", "シミュレーションのみ。転移の結果はsim-to-sim。")],
         run="""git clone https://github.com/AungKaung1928/so-arm100-il && cd so-arm100-il
 python3 -m venv .venv && . .venv/bin/activate
@@ -98,12 +98,12 @@ python -m pytest tests             # 53 tests, including a record-train-evaluate
              ("One process with a MuJoCo model and data per thread and shared buffers. Equality with the Python reference is proven first and tested on every commit; speed is measured after.",
               "1プロセス、スレッドごとにMuJoCoのmodelとdata、共有バッファ。まずPython版との一致を証明し、毎コミットでテスト。速度はその後に計測。"),
              ("6,275 of 6,275 observations bit-identical, 1.93× the Python env-steps/s at 8 workers.",
-              "observation 6,275 / 6,275がビット単位で一致。8 workersでPython比1.93倍のenv-steps/s。")],
+              "観測値 6,275 / 6,275がビット単位で一致。8ワーカーでPython比1.93倍のenv-steps/s。")],
         table=(("metric", "指標"), ("C++ threads", "C++スレッド"), ("Python processes", "Pythonプロセス")),
         rows=[("env-steps/s, 8 workers", "12,327", "6,385"), ("PPO 50M steps, wall clock", "3.1–3.2 h", "3.8–4.4 h"), ("PPO return of 500, 3 seeds", "339.4 ± 2.3", "348.1 ± 8.1")],
-        limits=[("Faster training, not a better policy.", "学習が速くなるだけで、policyが良くなるわけではない。"),
+        limits=[("Faster training, not a better policy.", "学習が速くなるだけで、方策が良くなるわけではない。"),
                 ("The C++ runs trained with a joint-velocity penalty 21× weaker than the Python runs; the weight is fixed, a retrain is pending.",
-                 "C++側の学習はjoint速度ペナルティがPython側の21分の1だった。重みは修正済み、再学習は未実施。")],
+                 "C++側の学習は関節速度ペナルティがPython側の21分の1だった。重みは修正済み、再学習は未実施。")],
         run=None,
     ),
     dict(
@@ -115,14 +115,14 @@ python -m pytest tests             # 53 tests, including a record-train-evaluate
         par=[("Is a learned detector worth it over a fitted classical pipeline, and can it run on a small CPU budget?",
               "調整済みの古典パイプラインに対して学習型検出器を使う価値はあるか。小さなCPU予算で動くか。"),
              ("A hand-written mAP metric with tests first, a classical background-subtraction baseline, then a CNN trained on domain-randomised renders and exported through ONNX Runtime.",
-              "まずテスト付きで自作したmAP指標、古典的な背景差分のbaseline、次にdomain randomisationしたレンダリング画像で学習したCNNをONNX Runtimeでexport。"),
+              "まずテスト付きで自作したmAP指標、古典的な背景差分のベースライン、次にドメインランダム化したレンダリング画像で学習したCNNをONNX Runtimeでエクスポート。"),
              ("0.91 mAP@[.5:.95] vs 0.53 for the classical pipeline. Static INT8 runs in 1.38 ms on one thread for a 0.001 mAP loss.",
               "mAP@[.5:.95] 0.91、古典パイプラインは0.53。静的INT8は1スレッド1.38 ms、mAPの低下は0.001。")],
         table=(("model", "モデル"), ("mAP@[.5:.95]", "mAP@[.5:.95]"), ("ms, 1 thread", "ms（1スレッド）")),
         rows=[("classical pipeline", "0.532", "2.13"), ("FP32, ONNX Runtime", "0.911", "3.57"), ("INT8 static", "0.910", "1.38"), ("pruned 50 % + INT8", "0.841", "1.25")],
         limits=[("Rendered data only: on 50 real photos (HOPE) the detector scores mAP 0.0063. Sim-to-real is not solved yet.",
                  "レンダリング画像のみ：実写真50枚（HOPE）ではmAP 0.0063。sim-to-realは未解決。"),
-                ("One training seed.", "学習seedは1つ。")],
+                ("One training seed.", "学習時の乱数シードは1つ。")],
         run="""git clone https://github.com/AungKaung1928/mujoco-clutter-detect && cd mujoco-clutter-detect
 python3 -m venv .venv && . .venv/bin/activate
 pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple -r requirements.txt
@@ -134,17 +134,17 @@ pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url h
         figs=[("audit-card.webp", 768, 480, None, "Frames from flagged stacking episodes: the gripper never moves"),
               ("audit-dose.webp", 1050, 540, None, "Held-out policy error against the share of damaged demos: lag raises it, idle padding stays in the noise band")],
         intro=("Finds bad demonstrations in three public SO-100/SO-101 datasets from the parquet alone, without decoding video, then measures whether they hurt a policy.",
-               "公開SO-100/SO-101データセット3つの不良デモを、動画をデコードせずparquetだけで見つけ、policyへの影響を計測。"),
+               "公開SO-100/SO-101データセット3つの不良デモを、動画をデコードせずparquetだけで見つけ、方策への影響を計測。"),
         par=[("Imitation learning trusts its demos. Stubs, idle episodes and command lag hide in public datasets.",
               "模倣学習はデモを信じる。公開データセットには短すぎるエピソード、止まったままのエピソード、指令の遅れが紛れている。"),
              ("Flag episodes shorter than 30 frames or idle for more than half their length, estimate command-to-joint lag per episode, then drop or corrupt demos and measure held-out policy error.",
-              "30フレーム未満または半分以上静止しているエピソードを検出し、エピソードごとに指令から関節までの遅れを推定。その後デモを除外・破損させ、held-outでのpolicy誤差を計測。"),
-             ("5 of 156 episodes flagged, all in one dataset. The arm follows its commands 3.4–4.0 frames late. Dropping the 5 leaves policy error unchanged; a 2–5 frame lag in a fifth of the demos raises it.",
-              "156エピソード中5を検出、すべて1つのデータセット。アームは指令から3.4〜4.0フレーム遅れて追従。5つを除外してもpolicy誤差は変わらず、デモの5分の1に2〜5フレームの遅れを入れると悪化。")],
+              "30フレーム未満または半分以上静止しているエピソードを検出し、エピソードごとに指令から関節までの遅れを推定。その後デモを除外・破損させ、ホールドアウトでの方策誤差を計測。"),
+             ("5 of 156 episodes flagged, all in one dataset. The arm follows its commands 3.4–4.0 frames late. In offline tests, dropping the 5 leaves prediction error unchanged; a 2–5 frame lag in a fifth of the demos raises it.",
+              "156エピソード中5を検出、すべて1つのデータセット。アームは指令から3.4〜4.0フレーム遅れて追従。オフライン評価では、5つを除外しても予測誤差は変わらず、デモの5分の1に2〜5フレームの遅れを入れると悪化。")],
         table=(("dataset", "データセット"), ("episodes", "エピソード"), ("lag (frames)", "遅れ（フレーム）"), ("flagged", "検出")),
         rows=[("svla_so100_pickplace", "50", "3", "0"), ("svla_so100_stacking", "56", "4", "5"), ("svla_so101_pickplace", "50", "4", "0")],
         limits=[("Offline action error of linear, random-feature and small-CNN policies only; no ACT or VLA training and no success rate on hardware.",
-                 "線形・ランダム特徴・小型CNNのpolicyのオフライン行動誤差のみ。ACTやVLAの学習、実機での成功率はなし。")],
+                 "線形・ランダム特徴・小型CNNの方策のオフライン行動誤差のみ。ACTやVLAの学習、実機での成功率はなし。")],
         run="""git clone https://github.com/AungKaung1928/robot-demo-audit && cd robot-demo-audit
 uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
 curl -sL -o stacking.parquet https://huggingface.co/datasets/lerobot/svla_so100_stacking/resolve/main/data/chunk-000/file-000.parquet
@@ -157,15 +157,15 @@ curl -sL -o stacking.parquet https://huggingface.co/datasets/lerobot/svla_so100_
         intro=("PPO balance and push recovery for the Microduck, an open-source 25 cm biped with 14 servos, trained in CPU MuJoCo on a laptop.",
                "オープンソースの25 cm・14サーボの二足ロボットMicroduckのバランスとpush回復を、ノートPCのCPU MuJoCoでPPO学習。"),
         par=[("The shipped PD controller holding the stand pose topples after 0.79 s. Can a learned policy stay up under repeated pushes?",
-              "付属のPD制御で立ち姿勢を保つと0.79 sで倒れる。学習したpolicyは繰り返し押されても立っていられるか。"),
+              "付属のPD制御で立ち姿勢を保つと0.79 sで倒れる。学習した方策は繰り返し押されても立っていられるか。"),
              ("PPO from scratch on a hand-written vector env, 50M steps, scored over 100 episodes × 5 seeds against the PD baseline, tested on held-out physics, exported to ONNX with C++ inference.",
-              "自作のvector環境でPPOを50M steps学習。PD baselineと100 episode × 5 seedで比較、held-out物理で検証、ONNXにexportしてC++で推論。"),
+              "自作のvector環境でPPOを50Mステップ学習。PD ベースラインと100エピソード × 5シードで比較、ホールドアウトの物理条件で検証、ONNXにエクスポートしてC++で推論。"),
              ("Return 344.8 ± 2.9 against 175.8 ± 0.2 for PD, of 500.", "500点中344.8 ± 2.9、PDは175.8 ± 0.2。")],
-        table=(("method", "手法"), ("return of 500", "500点中のreturn")),
+        table=(("method", "手法"), ("return of 500", "500点中のリターン")),
         rows=[("PD hold-pose", "175.8 ± 0.2"), ("PPO, 50M steps, seed 0", "344.8 ± 2.9"), ("PPO, 3 training seeds", "348.1 ± 8.1")],
-        limits=[("The policy survives partly by crouching: median trunk height 5.9 cm.", "policyは一部しゃがむことで倒れずにいる：胴体の高さの中央値は5.9 cm。"),
+        limits=[("The policy survives partly by crouching: median trunk height 5.9 cm.", "方策は一部しゃがむことで倒れずにいる：胴体の高さの中央値は5.9 cm。"),
                 ("Domain randomisation made held-out physics worse (sim-to-sim). Getting up after a fall is not shown.",
-                 "domain randomisationはheld-out物理で悪化（sim-to-sim）。転倒後の起き上がりは未実証。")],
+                 "ドメインランダム化はホールドアウトの物理条件で悪化（sim-to-sim）。転倒後の起き上がりは未実証。")],
         run="""git clone https://github.com/AungKaung1928/microduck-rl && cd microduck-rl
 python3 -m venv .venv && . .venv/bin/activate
 pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt
@@ -176,14 +176,14 @@ pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu && pi
         tag=("Simulation · rendered images", "シミュレーション · レンダリング画像"), repos=["mujoco-cube-pose-cnn"],
         figs=[("cube-predictions.webp", 1024, 548, None, "Eight validation images: white outline ground truth, black outline prediction, error above each")],
         intro=("The planar pose (x, y, yaw) of a cube from one 128×128 MuJoCo render.", "128×128のMuJoCoレンダリング画像1枚から、立方体の平面姿勢（x, y, yaw）を推定。"),
-        par=[("How far does a tiny network beat a calibrated classical baseline?", "小さなネットワークは、校正済みの古典baselineにどこまで勝てるか。"),
+        par=[("How far does a tiny network beat a calibrated classical baseline?", "小さなネットワークは、校正済みの古典ベースラインにどこまで勝てるか。"),
              ("OpenCV baselines first, including one calibrated scalar, then a 27k-parameter CNN with a soft-argmax head, exported to ONNX Runtime.",
-              "まずOpenCVのbaseline（校正したスカラー1つを含む）、次にsoft-argmax headの27kパラメータCNNをONNX Runtimeでexport。"),
+              "まずOpenCVのベースライン（校正したスカラー1つを含む）、次にsoft-argmax headの27kパラメータCNNをONNX Runtimeでエクスポート。"),
              ("0.59 mm median error against 1.91 mm for the calibrated OpenCV baseline, 0.23 ms on one thread.",
               "誤差の中央値0.59 mm、校正済みOpenCVは1.91 mm。1スレッドで0.23 ms。")],
         table=(("method", "手法"), ("parameters", "パラメータ"), ("median xy error", "xy誤差の中央値"), ("latency", "遅延")),
         rows=[("OpenCV, saturation", "0", "3.41 mm", "0.05 ms"), ("OpenCV + 1 calibrated scalar", "1", "1.91 mm", "0.06 ms"), ("CNN, soft-argmax, ONNX 1 thread", "27k", "0.59 mm", "0.23 ms")],
-        limits=[("Rendered images only; one training seed per CNN row.", "レンダリング画像のみ。CNNの各行の学習seedは1つ。")],
+        limits=[("Rendered images only; one training seed per CNN row.", "レンダリング画像のみ。CNNの各行の学習時の乱数シードは1つ。")],
         run=None,
     ),
     dict(
@@ -194,10 +194,10 @@ pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu && pi
                "自作のcart-pole上でゼロから書いたPPOを、閉形式で解いたLQR制御と比較。"),
         par=[("Both reach a perfect 500. What does the score hide?", "どちらも満点500に到達する。そのスコアは何を隠しているか。"),
              ("Sign-projected LQR as the zero-sample baseline, PPO ablations over 16 seeds, and a recovery-basin test with rising initial angular velocity.",
-              "サンプル0のbaselineとして符号射影LQR、16 seedでのPPO ablation、初期角速度を上げていく回復領域テスト。"),
+              "サンプル0のベースラインとして符号射影LQR、16シードでのPPO アブレーション、初期角速度を上げていく回復領域テスト。"),
              ("PPO spends 62,144 environment steps (median, 16 seeds), and its recovery basin is half the LQR's: 1.082 vs 2.169 rad/s.",
-              "PPOは62,144 environment steps（16 seedの中央値）を使い、回復領域はLQRの半分：1.082 vs 2.169 rad/s。")],
-        table=(("method", "手法"), ("steps to threshold", "閾値までのsteps"), ("seeds solved", "成功seed")),
+              "PPOは62,144 環境ステップ（16シードの中央値）を使い、回復領域はLQRの半分：1.082 vs 2.169 rad/s。")],
+        table=(("method", "手法"), ("steps to threshold", "閾値までのステップ数"), ("seeds solved", "成功シード")),
         rows=[("LQR", "0", "—"), ("PPO baseline", "62,144", "16 / 16"), ("PPO, no ratio clipping", "145,368", "8 / 16"), ("PPO, continuous actions", "63,748", "16 / 16")],
         limits=[("A small system chosen on purpose: the point is the measurement, not the task.", "あえて小さな系を選んだ。目的はタスクではなく計測方法。")],
         run="""git clone https://github.com/AungKaung1928/ppo-from-scratch && cd ppo-from-scratch
@@ -359,9 +359,41 @@ def index():
     for p in P:
         out.append(f'<li><a href="{p["slug"]}.html">{escape(p["title"])}</a>{span2(*p["tag"])}'
                    f'<a class="gh" href="{GH}{p["repos"][0]}" target="_blank" rel="noopener">GitHub ↗</a></li>\n')
+    out.append("</ul>\n")
+    out.append('<h2>' + span2("More repositories", "その他のリポジトリ") + '</h2>\n<ul class="line-list">\n')
+    for name, repo, en, ja in MORE:
+        out.append(f'<li><a href="{GH}{repo}" target="_blank" rel="noopener">{escape(name)} ↗</a>{span2(en, ja)}</li>\n')
+    out.append("</ul>\n")
+    out.append('<h2 id="apps">' + span2("Learning apps", "学習アプリ") + '</h2>\n<ul class="line-list">\n')
+    for name, url, repo, en, ja in APPS:
+        out.append(f'<li><a href="{url}" target="_blank" rel="noopener">{escape(name)} ↗</a>{span2(en, ja)}'
+                   f'<a class="gh" href="{GH}{repo}" target="_blank" rel="noopener">GitHub ↗</a></li>\n')
     out.append("</ul>\n</article>\n")
     out.append(FOOT)
     return "".join(out)
+
+
+MORE = [
+    ("SO-ARM100 World Model", "so-arm100-world-model", "Learned arm dynamics: 1-step error 1.84 mrad vs 2.92 for a linear model. Simulation only.",
+     "アームの動力学を学習：1ステップ誤差1.84 mrad、線形モデルは2.92。シミュレーションのみ。"),
+    ("SO-ARM100 RL", "so-arm100-rl", "Curriculum PPO with domain randomisation, scored on held-out physics.",
+     "カリキュラム学習とドメインランダム化付きPPO、ホールドアウトの物理条件で評価。"),
+    ("SO-ARM100 Language Policy (VLA)", "so-arm100-vla", "Language-conditioned policy and SmolVLA on CPU; still weak on unseen instructions and layouts.",
+     "言語条件付き方策とCPU上のSmolVLA。未知の指示や配置ではまだ弱い。"),
+    ("SO-ARM100 Sim Bench", "so-arm100-sim", "The shared MuJoCo tasks, scripted expert and evaluation protocol, plus system ID on public real SO-100 data.",
+     "共通のMuJoCoタスク、スクリプト化した専門家、評価プロトコル。公開SO-100実データでのシステム同定も。"),
+]
+
+APPS = [
+    ("Robotics 101", "https://robotics-101.vercel.app", "robotics-101", "51 chapters from zero to ROS 2, Nav2 and MoveIt. English, Japanese, Burmese.",
+     "ゼロからROS 2、Nav2、MoveItまで全51章。英語・日本語・ビルマ語。"),
+    ("Hello Physical AI", "https://hello-physical-ai.vercel.app", "hello-physical-ai", "How robots learn, in eight chapters on one SO-ARM100 arm.",
+     "1台のSO-ARM100アームで、ロボットの学び方を8章で。"),
+    ("Photon to Torque", "https://photon-to-torque.vercel.app", "photon-to-torque", "One control tick from camera to motor.", "カメラからモーターまでの制御1周期。"),
+    ("Pixels to Pose", "https://pixels-to-pose.vercel.app", "pixels-to-pose", "Camera pixels to a scored pose.", "カメラ画像から姿勢の評価まで。"),
+    ("Demos to Policy", "https://demos-to-policy.vercel.app", "demos-to-policy", "How to read imitation-learning results.", "模倣学習の結果の読み方。"),
+    ("Reward Is the Spec", "https://reward-is-the-spec.vercel.app", "reward-is-the-spec", "Designing a reward from measured term shares.", "計測した項の割合から報酬を設計。"),
+]
 
 
 if __name__ == "__main__":

@@ -46,12 +46,12 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <p class="card-tag"><span lang="en">Public real-robot data · LeRobot</span><span lang="ja">公開実機データ · LeRobot</span></p>
 <h1><span lang="en">Robot Demo Audit</span><span lang="ja">ロボットデモの監査</span></h1>
 <p class="page-intro" lang="en">Finds bad demonstrations in three public SO-100/SO-101 datasets from the parquet alone, without decoding video, then measures whether they hurt a policy.</p>
-<p class="page-intro" lang="ja">公開SO-100/SO-101データセット3つの不良デモを、動画をデコードせずparquetだけで見つけ、policyへの影響を計測。</p>
+<p class="page-intro" lang="ja">公開SO-100/SO-101データセット3つの不良デモを、動画をデコードせずparquetだけで見つけ、方策への影響を計測。</p>
 <figure class="page-fig"><img src="../img/audit-card.webp" width="768" height="480" fetchpriority="high" decoding="async" alt="Frames from flagged stacking episodes: the gripper never moves"></figure>
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">Imitation learning trusts its demos. Stubs, idle episodes and command lag hide in public datasets.</span><span lang="ja">模倣学習はデモを信じる。公開データセットには短すぎるエピソード、止まったままのエピソード、指令の遅れが紛れている。</span></dd></div>
-<div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">Flag episodes shorter than 30 frames or idle for more than half their length, estimate command-to-joint lag per episode, then drop or corrupt demos and measure held-out policy error.</span><span lang="ja">30フレーム未満または半分以上静止しているエピソードを検出し、エピソードごとに指令から関節までの遅れを推定。その後デモを除外・破損させ、held-outでのpolicy誤差を計測。</span></dd></div>
-<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">5 of 156 episodes flagged, all in one dataset. The arm follows its commands 3.4–4.0 frames late. Dropping the 5 leaves policy error unchanged; a 2–5 frame lag in a fifth of the demos raises it.</span><span lang="ja">156エピソード中5を検出、すべて1つのデータセット。アームは指令から3.4〜4.0フレーム遅れて追従。5つを除外してもpolicy誤差は変わらず、デモの5分の1に2〜5フレームの遅れを入れると悪化。</span></dd></div>
+<div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">Flag episodes shorter than 30 frames or idle for more than half their length, estimate command-to-joint lag per episode, then drop or corrupt demos and measure held-out policy error.</span><span lang="ja">30フレーム未満または半分以上静止しているエピソードを検出し、エピソードごとに指令から関節までの遅れを推定。その後デモを除外・破損させ、ホールドアウトでの方策誤差を計測。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">5 of 156 episodes flagged, all in one dataset. The arm follows its commands 3.4–4.0 frames late. In offline tests, dropping the 5 leaves prediction error unchanged; a 2–5 frame lag in a fifth of the demos raises it.</span><span lang="ja">156エピソード中5を検出、すべて1つのデータセット。アームは指令から3.4〜4.0フレーム遅れて追従。オフライン評価では、5つを除外しても予測誤差は変わらず、デモの5分の1に2〜5フレームの遅れを入れると悪化。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
 <thead><tr><th><span lang="en">dataset</span><span lang="ja">データセット</span></th><th><span lang="en">episodes</span><span lang="ja">エピソード</span></th><th><span lang="en">lag (frames)</span><span lang="ja">遅れ（フレーム）</span></th><th><span lang="en">flagged</span><span lang="ja">検出</span></th></tr></thead>
@@ -63,7 +63,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <figure class="page-fig"><img src="../img/audit-dose.webp" width="1050" height="540" loading="lazy" decoding="async" alt="Held-out policy error against the share of damaged demos: lag raises it, idle padding stays in the noise band"></figure>
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
-<li><span lang="en">Offline action error of linear, random-feature and small-CNN policies only; no ACT or VLA training and no success rate on hardware.</span><span lang="ja">線形・ランダム特徴・小型CNNのpolicyのオフライン行動誤差のみ。ACTやVLAの学習、実機での成功率はなし。</span></li>
+<li><span lang="en">Offline action error of linear, random-feature and small-CNN policies only; no ACT or VLA training and no success rate on hardware.</span><span lang="ja">線形・ランダム特徴・小型CNNの方策のオフライン行動誤差のみ。ACTやVLAの学習、実機での成功率はなし。</span></li>
 </ul>
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
 <pre><code>git clone https://github.com/AungKaung1928/robot-demo-audit &amp;&amp; cd robot-demo-audit

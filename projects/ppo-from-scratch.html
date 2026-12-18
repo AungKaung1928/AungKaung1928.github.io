@@ -50,11 +50,11 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <figure class="page-fig"><img src="../img/ppo-ablation.webp" width="1050" height="420" fetchpriority="high" decoding="async" alt="Steps to the return threshold per PPO ablation, median and IQR over 16 seeds"></figure>
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">Both reach a perfect 500. What does the score hide?</span><span lang="ja">どちらも満点500に到達する。そのスコアは何を隠しているか。</span></dd></div>
-<div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">Sign-projected LQR as the zero-sample baseline, PPO ablations over 16 seeds, and a recovery-basin test with rising initial angular velocity.</span><span lang="ja">サンプル0のbaselineとして符号射影LQR、16 seedでのPPO ablation、初期角速度を上げていく回復領域テスト。</span></dd></div>
-<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">PPO spends 62,144 environment steps (median, 16 seeds), and its recovery basin is half the LQR&#x27;s: 1.082 vs 2.169 rad/s.</span><span lang="ja">PPOは62,144 environment steps（16 seedの中央値）を使い、回復領域はLQRの半分：1.082 vs 2.169 rad/s。</span></dd></div>
+<div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">Sign-projected LQR as the zero-sample baseline, PPO ablations over 16 seeds, and a recovery-basin test with rising initial angular velocity.</span><span lang="ja">サンプル0のベースラインとして符号射影LQR、16シードでのPPO アブレーション、初期角速度を上げていく回復領域テスト。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">PPO spends 62,144 environment steps (median, 16 seeds), and its recovery basin is half the LQR&#x27;s: 1.082 vs 2.169 rad/s.</span><span lang="ja">PPOは62,144 環境ステップ（16シードの中央値）を使い、回復領域はLQRの半分：1.082 vs 2.169 rad/s。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
-<thead><tr><th><span lang="en">method</span><span lang="ja">手法</span></th><th><span lang="en">steps to threshold</span><span lang="ja">閾値までのsteps</span></th><th><span lang="en">seeds solved</span><span lang="ja">成功seed</span></th></tr></thead>
+<thead><tr><th><span lang="en">method</span><span lang="ja">手法</span></th><th><span lang="en">steps to threshold</span><span lang="ja">閾値までのステップ数</span></th><th><span lang="en">seeds solved</span><span lang="ja">成功シード</span></th></tr></thead>
 <tbody>
 <tr><td>LQR</td><td>0</td><td>—</td></tr>
 <tr><td>PPO baseline</td><td>62,144</td><td>16 / 16</td></tr>

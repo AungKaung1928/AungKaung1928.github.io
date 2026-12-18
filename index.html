@@ -111,9 +111,9 @@
                         <h3>Camera-LiDAR Calibration Check</h3>
                         <p lang="en">How much calibration error camera-LiDAR fusion tolerates, and how to spot it without labels.</p>
                         <p lang="ja">カメラ-LiDAR融合がどこまでのキャリブレーション誤差に耐えるか、ラベルなしでどう検出するか。</p>
-                        <p class="card-num"><b>14.3–15.5 px</b> <span lang="en">shift from 1° of yaw error</span><span lang="ja">yaw誤差1°による投影ずれ</span></p>
+                        <p class="card-num"><b>14.3–15.5 px</b> <span lang="en">shift from 1° of yaw error</span><span lang="ja">ヨー角誤差1°による投影ずれ</span></p>
                         <p class="card-limit" lang="en">The label-free check catches yaw in 100&nbsp;% of 154 frames, roll in only 71&nbsp;%.</p>
-                        <p class="card-limit" lang="ja">ラベル不要の検査は154フレームの100&nbsp;%でyawを検出、rollは71&nbsp;%のみ。</p>
+                        <p class="card-limit" lang="ja">ラベル不要の検査で、ヨー角のずれは154フレームの100&nbsp;%、ロール角は71&nbsp;%のみ検出。</p>
                         <p class="card-links"><a href="projects/camera-lidar.html"><span lang="en">Details</span><span lang="ja">詳細</span> →</a><a href="https://github.com/AungKaung1928/camera-lidar-perception" target="_blank" rel="noopener">GitHub ↗</a></p>
                     </article>
 
@@ -122,10 +122,10 @@
                         <p class="card-tag"><span lang="en">Simulation · ROS 2 + Gazebo</span><span lang="ja">シミュレーション · ROS 2 + Gazebo</span></p>
                         <h3>TF Transform Explorer</h3>
                         <p lang="en">SLAM, Nav2 patrol, a TF anomaly detector and a custom Nav2 keepout costmap plugin, in C++.</p>
-                        <p lang="ja">SLAM、Nav2巡回、TF異常検知、自作のNav2 keepout costmapプラグインをC++で実装。</p>
-                        <p class="card-num"><b>12 / 12</b> <span lang="en">patrol goals reached, 0 aborts</span><span lang="ja">巡回ゴール到達、中断0</span></p>
+                        <p lang="ja">SLAM、Nav2による巡回、TF異常検知、立入禁止エリア用の自作Nav2コストマッププラグインをC++で実装。</p>
+                        <p class="card-num"><b>12 / 12</b> <span lang="en">patrol goals reached, 0 aborts</span><span lang="ja">巡回ゴールに到達、中断0回</span></p>
                         <p class="card-limit" lang="en">TurtleBot3 in Gazebo Harmonic, two 50 s windows. Not real hardware.</p>
-                        <p class="card-limit" lang="ja">Gazebo Harmonic上のTurtleBot3、50 sの計測を2回。実機ではありません。</p>
+                        <p class="card-limit" lang="ja">Gazebo Harmonic上のTurtleBot3で、50秒間の計測を2回。実機ではない。</p>
                         <p class="card-links"><a href="projects/tf-explorer.html"><span lang="en">Details</span><span lang="ja">詳細</span> →</a><a href="https://github.com/AungKaung1928/TF-Transform-Explorer" target="_blank" rel="noopener">GitHub ↗</a></p>
                     </article>
 
@@ -134,10 +134,10 @@
                         <p class="card-tag"><span lang="en">Simulation · MuJoCo</span><span lang="ja">シミュレーション · MuJoCo</span></p>
                         <h3>Arm Imitation Learning</h3>
                         <p lang="en">An SO-ARM100 arm lifts a cube from camera images, trained on the same 200 demos.</p>
-                        <p lang="ja">SO-ARM100アームがカメラ画像からキューブを持ち上げる。同じ200デモで学習。</p>
-                        <p class="card-num"><b>0.77</b> <span lang="en">lift success, ACT-style vs 0.05 for BC</span><span lang="ja">lift成功率、ACT方式。BCは0.05</span></p>
-                        <p class="card-limit" lang="en">One training seed; across 6 seeds ACT spans 0.12–0.92.</p>
-                        <p class="card-limit" lang="ja">学習seedは1つ。6 seedではACTは0.12〜0.92とばらつく。</p>
+                        <p lang="ja">SO-ARM100アームがカメラ画像を見てキューブを持ち上げる。どの手法も同じ200件のデモで学習。</p>
+                        <p class="card-num"><b>0.77</b> <span lang="en">lift success, ACT-style vs 0.05 for BC, one training run</span><span lang="ja">持ち上げ成功率（ACT方式）、BCは0.05。学習1回</span></p>
+                        <p class="card-limit" lang="en">Across 6 ACT training seeds, success ranges from 0.12 to 0.92.</p>
+                        <p class="card-limit" lang="ja">学習時の乱数シードを6通り変えると、ACTの成功率は0.12〜0.92とばらつく。</p>
                         <p class="card-links"><a href="projects/so-arm100.html"><span lang="en">Details</span><span lang="ja">詳細</span> →</a><a href="https://github.com/AungKaung1928/so-arm100-il" target="_blank" rel="noopener">GitHub ↗</a></p>
                     </article>
 
@@ -146,10 +146,10 @@
                         <p class="card-tag"><span lang="en">Simulation · C++17</span><span lang="ja">シミュレーション · C++17</span></p>
                         <h3>Threaded C++ Simulation Backend</h3>
                         <p lang="en">The Python training env rebuilt as C++ threads, with every observation unchanged.</p>
-                        <p lang="ja">Pythonの学習環境をC++スレッドで作り直し、observationは完全に一致。</p>
-                        <p class="card-num"><b>1.93×</b> <span lang="en">env-steps/s at 8 workers</span><span lang="ja">env-steps/s（8 workers）</span></p>
+                        <p lang="ja">Pythonの学習環境をC++スレッドで作り直し、観測値は完全に一致。</p>
+                        <p class="card-num"><b>1.93×</b> <span lang="en">Python throughput at 8 workers</span><span lang="ja">Python比のスループット（8ワーカー）</span></p>
                         <p class="card-limit" lang="en">6,275 of 6,275 observations bit-identical. Faster training, not a better policy.</p>
-                        <p class="card-limit" lang="ja">observation 6,275 / 6,275がビット単位で一致。学習が速くなるだけで、policyは良くならない。</p>
+                        <p class="card-limit" lang="ja">観測値6,275 / 6,275がビット単位で一致。速くなるのは学習で、方策の性能は変わらない。</p>
                         <p class="card-links"><a href="projects/mujoco-vecenv-cpp.html"><span lang="en">Details</span><span lang="ja">詳細</span> →</a><a href="https://github.com/AungKaung1928/mujoco-vecenv-cpp" target="_blank" rel="noopener">GitHub ↗</a></p>
                     </article>
 
@@ -159,9 +159,9 @@
                         <h3>Tabletop Object Detector</h3>
                         <p lang="en">A small CNN detects boxes, cylinders and spheres; INT8 runs in 1.38 ms on one CPU thread.</p>
                         <p lang="ja">小型CNNで箱・円柱・球を検出。INT8でCPU 1スレッド 1.38 ms。</p>
-                        <p class="card-num"><b>0.91</b> <span lang="en">mAP@[.5:.95] vs 0.53 classical</span><span lang="ja">mAP@[.5:.95]、古典手法は0.53</span></p>
+                        <p class="card-num"><b>0.91</b> <span lang="en">mAP@[.5:.95] vs 0.53 classical</span><span lang="ja">mAP@[.5:.95]、従来手法は0.53</span></p>
                         <p class="card-limit" lang="en">On 50 real photos it scores 0.0063: sim-to-real not solved yet.</p>
-                        <p class="card-limit" lang="ja">実写真50枚では0.0063。sim-to-realは未解決。</p>
+                        <p class="card-limit" lang="ja">実写真50枚では0.0063。シミュレーションから実環境への移行は未解決。</p>
                         <p class="card-links"><a href="projects/clutter-detect.html"><span lang="en">Details</span><span lang="ja">詳細</span> →</a><a href="https://github.com/AungKaung1928/mujoco-clutter-detect" target="_blank" rel="noopener">GitHub ↗</a></p>
                     </article>
 
@@ -169,25 +169,16 @@
                         <a class="card-fig" href="projects/robot-demo-audit.html" tabindex="-1" aria-hidden="true"><img src="img/audit-card.webp" width="768" height="480" loading="lazy" decoding="async" alt=""></a>
                         <p class="card-tag"><span lang="en">Public real-robot data · LeRobot</span><span lang="ja">公開実機データ · LeRobot</span></p>
                         <h3>Robot Demo Audit</h3>
-                        <p lang="en">Finds bad demonstrations in real-robot datasets, then tests whether they hurt a policy.</p>
-                        <p lang="ja">実機ロボットのデータセットから不良デモを見つけ、policyへの影響を検証。</p>
+                        <p lang="en">Finds bad demonstrations in public real-robot datasets, then tests whether they hurt a policy offline.</p>
+                        <p lang="ja">公開の実機ロボットデータセットから不良デモを見つけ、方策への影響をオフラインで検証。</p>
                         <p class="card-num"><b>5 / 156</b> <span lang="en">episodes flagged</span><span lang="ja">エピソードを検出</span></p>
-                        <p class="card-limit" lang="en">Command lag hurts the policy, the flagged demos do not. Offline error only, no hardware runs.</p>
-                        <p class="card-limit" lang="ja">policyを悪化させるのは指令の遅れで、検出したデモではない。オフライン誤差のみ、実機試験なし。</p>
+                        <p class="card-limit" lang="en">In offline tests, command lag raised prediction error; removing the flagged demos changed little. No hardware runs.</p>
+                        <p class="card-limit" lang="ja">オフライン評価では、指令の遅れで予測誤差が増え、検出したデモを除いてもほぼ変わらない。実機試験なし。</p>
                         <p class="card-links"><a href="projects/robot-demo-audit.html"><span lang="en">Details</span><span lang="ja">詳細</span> →</a><a href="https://github.com/AungKaung1928/robot-demo-audit" target="_blank" rel="noopener">GitHub ↗</a></p>
                     </article>
                 </div>
 
-                <h3 class="list-title"><span lang="en">More projects</span><span lang="ja">その他のプロジェクト</span></h3>
-                <ul class="line-list">
-                    <li><a href="projects/so-arm100.html">SO-ARM100 RL and Language</a><span lang="en">PPO and a language-conditioned policy on the same arm bench; the language policy is still weak.</span><span lang="ja">同じアーム環境でPPOと言語条件付きpolicy。言語policyはまだ弱い。</span><a class="gh" href="https://github.com/AungKaung1928/so-arm100-vla" target="_blank" rel="noopener">GitHub ↗</a></li>
-                    <li><a href="https://github.com/AungKaung1928/so-arm100-world-model" target="_blank" rel="noopener">SO-ARM100 World Model</a><span lang="en">Learned arm dynamics: 1-step error 1.84 vs 2.92 mrad for a linear model.</span><span lang="ja">アームの動力学を学習：1ステップ誤差 1.84 mrad、線形モデルは2.92。</span><a class="gh" href="https://github.com/AungKaung1928/so-arm100-world-model" target="_blank" rel="noopener">GitHub ↗</a></li>
-                    <li><a href="projects/microduck-rl.html">Microduck Balance</a><span lang="en">PPO keeps a small biped up under pushes: 344.8 vs 175.8 for PD, of 500.</span><span lang="ja">小型二足のPPOバランス制御：500点中344.8、PDは175.8。</span><a class="gh" href="https://github.com/AungKaung1928/microduck-rl" target="_blank" rel="noopener">GitHub ↗</a></li>
-                    <li><a href="projects/cube-pose-cnn.html">Cube Pose CNN</a><span lang="en">Cube position from one image: 0.59 mm median error, 0.23 ms.</span><span lang="ja">画像1枚から立方体の位置：中央値誤差 0.59 mm、0.23 ms。</span><a class="gh" href="https://github.com/AungKaung1928/mujoco-cube-pose-cnn" target="_blank" rel="noopener">GitHub ↗</a></li>
-                    <li><a href="projects/ppo-from-scratch.html">PPO Against LQR</a><span lang="en">Cart-pole by LQR and a from-scratch PPO; 16 of 16 seeds solve it.</span><span lang="ja">cart-poleをLQRと自作PPOで。16 seed中16で成功。</span><a class="gh" href="https://github.com/AungKaung1928/ppo-from-scratch" target="_blank" rel="noopener">GitHub ↗</a></li>
-                    <li><a href="projects/moveit-pickplace.html">Panda Pick-and-Place</a><span lang="en">Camera to grasp with OpenCV and MoveIt 2, no hard-coded poses.</span><span lang="ja">カメラから把持まで、OpenCVとMoveIt 2。座標のハードコードなし。</span><a class="gh" href="https://github.com/AungKaung1928/moveit_pickplace_demo" target="_blank" rel="noopener">GitHub ↗</a></li>
-                    <li><a href="projects/fleet-monitoring.html">Robot Fleet Monitoring</a><span lang="en">Three simulated robots stream telemetry over Kafka; an alert fires when one stops.</span><span lang="ja">シミュレーション上の3台がKafkaでテレメトリ送信、停止でアラート。</span><a class="gh" href="https://github.com/AungKaung1928/fleet_monitoring_ws" target="_blank" rel="noopener">GitHub ↗</a></li>
-                </ul>
+                <p class="view-all"><a href="projects/"><span lang="en">View all projects</span><span lang="ja">すべてのプロジェクトを見る</span> →</a></p>
             </div>
         </section>
 
@@ -208,12 +199,7 @@
                         <span lang="ja">1台のSO-ARM100アームで、ロボットの学び方を8章で。</span>
                     </a>
                 </div>
-                <ul class="line-list">
-                    <li><a href="https://photon-to-torque.vercel.app" target="_blank" rel="noopener">Photon to Torque ↗</a><span lang="en">One control tick from camera to motor.</span><span lang="ja">カメラからモーターまでの制御1周期。</span><a class="gh" href="https://github.com/AungKaung1928/photon-to-torque" target="_blank" rel="noopener">GitHub ↗</a></li>
-                    <li><a href="https://pixels-to-pose.vercel.app" target="_blank" rel="noopener">Pixels to Pose ↗</a><span lang="en">Camera pixels to a scored pose.</span><span lang="ja">カメラ画像から姿勢の評価まで。</span><a class="gh" href="https://github.com/AungKaung1928/pixels-to-pose" target="_blank" rel="noopener">GitHub ↗</a></li>
-                    <li><a href="https://demos-to-policy.vercel.app" target="_blank" rel="noopener">Demos to Policy ↗</a><span lang="en">How to read imitation-learning results.</span><span lang="ja">模倣学習の結果の読み方。</span><a class="gh" href="https://github.com/AungKaung1928/demos-to-policy" target="_blank" rel="noopener">GitHub ↗</a></li>
-                    <li><a href="https://reward-is-the-spec.vercel.app" target="_blank" rel="noopener">Reward Is the Spec ↗</a><span lang="en">Designing a reward from measured term shares.</span><span lang="ja">計測した項の割合から報酬を設計。</span><a class="gh" href="https://github.com/AungKaung1928/reward-is-the-spec" target="_blank" rel="noopener">GitHub ↗</a></li>
-                </ul>
+                <p class="view-all"><a href="projects/#apps"><span lang="en">Four earlier study apps</span><span lang="ja">以前の学習アプリ4つ</span> →</a></p>
             </div>
         </section>
 
@@ -223,8 +209,8 @@
                 <div class="about-text">
                     <p lang="en">I work on autonomous navigation, mapping and 3D LiDAR perception for real mobile robots using ROS 2, C++ and Python. My personal projects explore robot perception, robot learning and Physical AI.</p>
                     <p lang="ja">ROS 2、C++、Pythonを使い、実機の移動ロボットの自律ナビゲーション、地図作成、3D LiDAR認識に取り組んでいます。個人プロジェクトでは、ロボットの認識、ロボット学習、Physical AIを探求しています。</p>
-                    <p class="about-oss" lang="en">Open source: pull requests under review at <a href="https://github.com/search?q=author%3AAungKaung1928+type%3Apr+-user%3AAungKaung1928&amp;type=pullrequests" target="_blank" rel="noopener">LeRobot, OpenArm, BOP Toolkit, Gymnasium-Robotics and mink ↗</a></p>
-                    <p class="about-oss" lang="ja">オープンソース：<a href="https://github.com/search?q=author%3AAungKaung1928+type%3Apr+-user%3AAungKaung1928&amp;type=pullrequests" target="_blank" rel="noopener">LeRobot、OpenArm、BOP Toolkit、Gymnasium-Robotics、mink ↗</a>にPull Requestを提出（レビュー中）。</p>
+                    <p class="about-oss" lang="en">Open-source contributions: open pull requests at <a href="https://github.com/search?q=author%3AAungKaung1928+type%3Apr+-user%3AAungKaung1928&amp;type=pullrequests" target="_blank" rel="noopener">LeRobot, OpenArm, BOP Toolkit, Gymnasium-Robotics and mink ↗</a></p>
+                    <p class="about-oss" lang="ja">オープンソースへの貢献：<a href="https://github.com/search?q=author%3AAungKaung1928+type%3Apr+-user%3AAungKaung1928&amp;type=pullrequests" target="_blank" rel="noopener">LeRobot、OpenArm、BOP Toolkit、Gymnasium-Robotics、mink ↗</a>にプルリクエストを提出中（未マージ）。</p>
                     <p class="stack">ROS 2 · Nav2 · SLAM · C++17 · Python · PyTorch · ONNX Runtime · MuJoCo · Gazebo · LiDAR · OpenCV · Docker</p>
                 </div>
             </div>

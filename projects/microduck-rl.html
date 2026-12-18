@@ -49,12 +49,12 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <p class="page-intro" lang="ja">オープンソースの25 cm・14サーボの二足ロボットMicroduckのバランスとpush回復を、ノートPCのCPU MuJoCoでPPO学習。</p>
 <figure class="page-fig"><img src="../img/microduck.webp" width="960" height="600" fetchpriority="high" decoding="async" alt="MuJoCo render of the Microduck biped standing"></figure>
 <dl class="par">
-<div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">The shipped PD controller holding the stand pose topples after 0.79 s. Can a learned policy stay up under repeated pushes?</span><span lang="ja">付属のPD制御で立ち姿勢を保つと0.79 sで倒れる。学習したpolicyは繰り返し押されても立っていられるか。</span></dd></div>
-<div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">PPO from scratch on a hand-written vector env, 50M steps, scored over 100 episodes × 5 seeds against the PD baseline, tested on held-out physics, exported to ONNX with C++ inference.</span><span lang="ja">自作のvector環境でPPOを50M steps学習。PD baselineと100 episode × 5 seedで比較、held-out物理で検証、ONNXにexportしてC++で推論。</span></dd></div>
+<div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">The shipped PD controller holding the stand pose topples after 0.79 s. Can a learned policy stay up under repeated pushes?</span><span lang="ja">付属のPD制御で立ち姿勢を保つと0.79 sで倒れる。学習した方策は繰り返し押されても立っていられるか。</span></dd></div>
+<div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">PPO from scratch on a hand-written vector env, 50M steps, scored over 100 episodes × 5 seeds against the PD baseline, tested on held-out physics, exported to ONNX with C++ inference.</span><span lang="ja">自作のvector環境でPPOを50Mステップ学習。PD ベースラインと100エピソード × 5シードで比較、ホールドアウトの物理条件で検証、ONNXにエクスポートしてC++で推論。</span></dd></div>
 <div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">Return 344.8 ± 2.9 against 175.8 ± 0.2 for PD, of 500.</span><span lang="ja">500点中344.8 ± 2.9、PDは175.8 ± 0.2。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
-<thead><tr><th><span lang="en">method</span><span lang="ja">手法</span></th><th><span lang="en">return of 500</span><span lang="ja">500点中のreturn</span></th></tr></thead>
+<thead><tr><th><span lang="en">method</span><span lang="ja">手法</span></th><th><span lang="en">return of 500</span><span lang="ja">500点中のリターン</span></th></tr></thead>
 <tbody>
 <tr><td>PD hold-pose</td><td>175.8 ± 0.2</td></tr>
 <tr><td>PPO, 50M steps, seed 0</td><td>344.8 ± 2.9</td></tr>
@@ -62,8 +62,8 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 </tbody></table></div>
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
-<li><span lang="en">The policy survives partly by crouching: median trunk height 5.9 cm.</span><span lang="ja">policyは一部しゃがむことで倒れずにいる：胴体の高さの中央値は5.9 cm。</span></li>
-<li><span lang="en">Domain randomisation made held-out physics worse (sim-to-sim). Getting up after a fall is not shown.</span><span lang="ja">domain randomisationはheld-out物理で悪化（sim-to-sim）。転倒後の起き上がりは未実証。</span></li>
+<li><span lang="en">The policy survives partly by crouching: median trunk height 5.9 cm.</span><span lang="ja">方策は一部しゃがむことで倒れずにいる：胴体の高さの中央値は5.9 cm。</span></li>
+<li><span lang="en">Domain randomisation made held-out physics worse (sim-to-sim). Getting up after a fall is not shown.</span><span lang="ja">ドメインランダム化はホールドアウトの物理条件で悪化（sim-to-sim）。転倒後の起き上がりは未実証。</span></li>
 </ul>
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
 <pre><code>git clone https://github.com/AungKaung1928/microduck-rl &amp;&amp; cd microduck-rl

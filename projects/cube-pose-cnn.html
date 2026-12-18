@@ -49,8 +49,8 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <p class="page-intro" lang="ja">128×128のMuJoCoレンダリング画像1枚から、立方体の平面姿勢（x, y, yaw）を推定。</p>
 <figure class="page-fig"><img src="../img/cube-predictions.webp" width="1024" height="548" fetchpriority="high" decoding="async" alt="Eight validation images: white outline ground truth, black outline prediction, error above each"></figure>
 <dl class="par">
-<div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">How far does a tiny network beat a calibrated classical baseline?</span><span lang="ja">小さなネットワークは、校正済みの古典baselineにどこまで勝てるか。</span></dd></div>
-<div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">OpenCV baselines first, including one calibrated scalar, then a 27k-parameter CNN with a soft-argmax head, exported to ONNX Runtime.</span><span lang="ja">まずOpenCVのbaseline（校正したスカラー1つを含む）、次にsoft-argmax headの27kパラメータCNNをONNX Runtimeでexport。</span></dd></div>
+<div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">How far does a tiny network beat a calibrated classical baseline?</span><span lang="ja">小さなネットワークは、校正済みの古典ベースラインにどこまで勝てるか。</span></dd></div>
+<div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">OpenCV baselines first, including one calibrated scalar, then a 27k-parameter CNN with a soft-argmax head, exported to ONNX Runtime.</span><span lang="ja">まずOpenCVのベースライン（校正したスカラー1つを含む）、次にsoft-argmax headの27kパラメータCNNをONNX Runtimeでエクスポート。</span></dd></div>
 <div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">0.59 mm median error against 1.91 mm for the calibrated OpenCV baseline, 0.23 ms on one thread.</span><span lang="ja">誤差の中央値0.59 mm、校正済みOpenCVは1.91 mm。1スレッドで0.23 ms。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
@@ -62,7 +62,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 </tbody></table></div>
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
-<li><span lang="en">Rendered images only; one training seed per CNN row.</span><span lang="ja">レンダリング画像のみ。CNNの各行の学習seedは1つ。</span></li>
+<li><span lang="en">Rendered images only; one training seed per CNN row.</span><span lang="ja">レンダリング画像のみ。CNNの各行の学習時の乱数シードは1つ。</span></li>
 </ul>
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
 <p class="page-note"><span lang="en">Full results, tests and the quick start are in the repository README.</span><span lang="ja">詳細な結果、テスト、手順はリポジトリのREADMEにあります。</span></p>

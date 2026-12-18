@@ -50,7 +50,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <figure class="page-fig"><img src="../img/clutter-card.webp" width="682" height="333" fetchpriority="high" decoding="async" alt="Detections on validation images: dashed white ground truth, solid coloured predictions"></figure>
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">Is a learned detector worth it over a fitted classical pipeline, and can it run on a small CPU budget?</span><span lang="ja">調整済みの古典パイプラインに対して学習型検出器を使う価値はあるか。小さなCPU予算で動くか。</span></dd></div>
-<div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">A hand-written mAP metric with tests first, a classical background-subtraction baseline, then a CNN trained on domain-randomised renders and exported through ONNX Runtime.</span><span lang="ja">まずテスト付きで自作したmAP指標、古典的な背景差分のbaseline、次にdomain randomisationしたレンダリング画像で学習したCNNをONNX Runtimeでexport。</span></dd></div>
+<div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">A hand-written mAP metric with tests first, a classical background-subtraction baseline, then a CNN trained on domain-randomised renders and exported through ONNX Runtime.</span><span lang="ja">まずテスト付きで自作したmAP指標、古典的な背景差分のベースライン、次にドメインランダム化したレンダリング画像で学習したCNNをONNX Runtimeでエクスポート。</span></dd></div>
 <div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">0.91 mAP@[.5:.95] vs 0.53 for the classical pipeline. Static INT8 runs in 1.38 ms on one thread for a 0.001 mAP loss.</span><span lang="ja">mAP@[.5:.95] 0.91、古典パイプラインは0.53。静的INT8は1スレッド1.38 ms、mAPの低下は0.001。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
@@ -64,7 +64,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
 <li><span lang="en">Rendered data only: on 50 real photos (HOPE) the detector scores mAP 0.0063. Sim-to-real is not solved yet.</span><span lang="ja">レンダリング画像のみ：実写真50枚（HOPE）ではmAP 0.0063。sim-to-realは未解決。</span></li>
-<li><span lang="en">One training seed.</span><span lang="ja">学習seedは1つ。</span></li>
+<li><span lang="en">One training seed.</span><span lang="ja">学習時の乱数シードは1つ。</span></li>
 </ul>
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
 <pre><code>git clone https://github.com/AungKaung1928/mujoco-clutter-detect &amp;&amp; cd mujoco-clutter-detect

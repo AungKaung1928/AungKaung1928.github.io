@@ -51,7 +51,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">Python training forks one process per environment; pipes and pickling cap throughput on an 8-thread laptop.</span><span lang="ja">Pythonの学習は環境ごとにプロセスをforkする。8スレッドのノートPCではパイプとpickleがスループットの上限になる。</span></dd></div>
 <div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">One process with a MuJoCo model and data per thread and shared buffers. Equality with the Python reference is proven first and tested on every commit; speed is measured after.</span><span lang="ja">1プロセス、スレッドごとにMuJoCoのmodelとdata、共有バッファ。まずPython版との一致を証明し、毎コミットでテスト。速度はその後に計測。</span></dd></div>
-<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">6,275 of 6,275 observations bit-identical, 1.93× the Python env-steps/s at 8 workers.</span><span lang="ja">observation 6,275 / 6,275がビット単位で一致。8 workersでPython比1.93倍のenv-steps/s。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">6,275 of 6,275 observations bit-identical, 1.93× the Python env-steps/s at 8 workers.</span><span lang="ja">観測値 6,275 / 6,275がビット単位で一致。8ワーカーでPython比1.93倍のenv-steps/s。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
 <thead><tr><th><span lang="en">metric</span><span lang="ja">指標</span></th><th><span lang="en">C++ threads</span><span lang="ja">C++スレッド</span></th><th><span lang="en">Python processes</span><span lang="ja">Pythonプロセス</span></th></tr></thead>
@@ -62,8 +62,8 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 </tbody></table></div>
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
-<li><span lang="en">Faster training, not a better policy.</span><span lang="ja">学習が速くなるだけで、policyが良くなるわけではない。</span></li>
-<li><span lang="en">The C++ runs trained with a joint-velocity penalty 21× weaker than the Python runs; the weight is fixed, a retrain is pending.</span><span lang="ja">C++側の学習はjoint速度ペナルティがPython側の21分の1だった。重みは修正済み、再学習は未実施。</span></li>
+<li><span lang="en">Faster training, not a better policy.</span><span lang="ja">学習が速くなるだけで、方策が良くなるわけではない。</span></li>
+<li><span lang="en">The C++ runs trained with a joint-velocity penalty 21× weaker than the Python runs; the weight is fixed, a retrain is pending.</span><span lang="ja">C++側の学習は関節速度ペナルティがPython側の21分の1だった。重みは修正済み、再学習は未実施。</span></li>
 </ul>
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
 <p class="page-note"><span lang="en">Full results, tests and the quick start are in the repository README.</span><span lang="ja">詳細な結果、テスト、手順はリポジトリのREADMEにあります。</span></p>

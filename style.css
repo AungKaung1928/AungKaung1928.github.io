@@ -179,6 +179,9 @@ section { padding-block: var(--section-y); }
 
 /* ── One-line lists ─────────────────────────────────────────────── */
 .list-title { margin-top: clamp(3rem, 6vw, 4.5rem); font-family: var(--mono); font-size: 0.8125rem; font-weight: 500; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+.view-all { margin-top: 2rem; font-weight: 500; }
+.view-all a { color: var(--accent); text-decoration: none; }
+.view-all a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .line-list { margin-top: 0.5rem; }
 .line-list li {
     display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: 0.25rem 2rem; align-items: baseline;
