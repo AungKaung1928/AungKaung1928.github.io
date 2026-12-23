@@ -377,8 +377,8 @@ def index():
 
 
 MORE = [
-    ("SO-ARM100 World Model", "so-arm100-world-model", "Learned arm dynamics: 1-step error 1.84 mrad vs 2.92 for a linear model. Simulation only.",
-     "アームの動力学を学習：1ステップ誤差1.84 mrad、線形モデルは2.92。シミュレーションのみ。"),
+    ("SO-ARM100 World Model", "so-arm100-world-model", "Learned arm dynamics: 1-step error 1.78 mrad vs 2.85 for a linear model. Simulation only.",
+     "アームの動力学を学習：1ステップ誤差1.78 mrad、線形モデルは2.85。シミュレーションのみ。"),
     ("SO-ARM100 RL", "so-arm100-rl", "Curriculum PPO with domain randomisation, scored on held-out physics.",
      "カリキュラム学習とドメインランダム化付きPPO、ホールドアウトの物理条件で評価。"),
     ("SO-ARM100 Language Policy (VLA)", "so-arm100-vla", "Language-conditioned policy, and SmolVLA fine-tuned on a Kaggle T4 GPU; still weak on unseen instructions and layouts.",
