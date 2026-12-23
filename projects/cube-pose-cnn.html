@@ -51,13 +51,13 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">How far does a tiny network beat a calibrated classical baseline?</span><span lang="ja">小さなネットワークは、校正済みの古典ベースラインにどこまで勝てるか。</span></dd></div>
 <div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">OpenCV baselines first, including one calibrated scalar, then a 27k-parameter CNN with a soft-argmax head, exported to ONNX Runtime.</span><span lang="ja">まずOpenCVのベースライン（校正したスカラー1つを含む）、次にsoft-argmax headの27kパラメータCNNをONNX Runtimeでエクスポート。</span></dd></div>
-<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">0.59 mm median error against 1.91 mm for the calibrated OpenCV baseline, 0.23 ms on one thread.</span><span lang="ja">誤差の中央値0.59 mm、校正済みOpenCVは1.91 mm。1スレッドで0.23 ms。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">0.59 mm median error against 0.76 mm for the calibrated OpenCV baseline, a 1.3x lead, 0.23 ms on one thread. One calibrated scalar closes most of the gap; the CNN is clearly better only in the worst yaw errors.</span><span lang="ja">誤差の中央値0.59 mm、校正済みOpenCVは0.76 mmで、差は1.3倍。1スレッドで0.23 ms。校正したスカラー1つで差の大部分が縮まり、CNNが明確に優れるのはヨー角の大きな誤差のみ。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
 <thead><tr><th><span lang="en">method</span><span lang="ja">手法</span></th><th><span lang="en">parameters</span><span lang="ja">パラメータ</span></th><th><span lang="en">median xy error</span><span lang="ja">xy誤差の中央値</span></th><th><span lang="en">latency</span><span lang="ja">遅延</span></th></tr></thead>
 <tbody>
-<tr><td>OpenCV, saturation</td><td>0</td><td>3.41 mm</td><td>0.05 ms</td></tr>
-<tr><td>OpenCV + 1 calibrated scalar</td><td>1</td><td>1.91 mm</td><td>0.06 ms</td></tr>
+<tr><td>OpenCV, saturation</td><td>0</td><td>3.19 mm</td><td>0.05 ms</td></tr>
+<tr><td>OpenCV + 1 calibrated scalar</td><td>1</td><td>0.76 mm</td><td>0.06 ms</td></tr>
 <tr><td>CNN, soft-argmax, ONNX 1 thread</td><td>27k</td><td>0.59 mm</td><td>0.23 ms</td></tr>
 </tbody></table></div>
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
