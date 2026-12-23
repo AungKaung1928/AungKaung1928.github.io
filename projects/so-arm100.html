@@ -51,7 +51,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">Results from different learners compare only on one bench with one protocol: 100 episodes × 5 evaluation seeds per cell (4 for BC, DAgger and ACT: one seed reused demo scenes), plus held-out physics.</span><span lang="ja">異なる学習法の結果は、同じベンチ・同じプロトコルでのみ比較できる：1セル100エピソード × 5評価シード（BC・DAgger・ACTは4：1つがデモと同じ場面だったため除外）、さらにホールドアウトの物理条件。</span></dd></div>
 <div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">Imitation from 200 scripted demos (BC, DAgger, ACT-style action chunking); PPO with domain randomisation; a small language-conditioned policy tested on unseen paraphrases.</span><span lang="ja">スクリプト化した200デモからの模倣（BC、DAgger、ACT方式のaction chunking）、ドメインランダム化付きPPO、未知の言い換えで試す小さな言語条件付き方策。</span></dd></div>
-<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">ACT-style chunking lifts the cube 0.75 of the time where single-step BC reaches 0.06. A DR fine-tune halves PPO&#x27;s held-out drop, 0.144 → 0.067, most of it from one lag case.</span><span lang="ja">ACT方式はキューブを0.75の割合で持ち上げ、1ステップBCは0.06。DR ファインチューニングでPPOのホールドアウト低下が半減、0.144 → 0.067（大半は遅延の1条件による）。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">Same network, 3 training seeds: chunks of 20 actions lift the cube 0.58 of the time on average, single actions 0.08. A DR fine-tune halves PPO&#x27;s held-out drop, 0.144 → 0.067, most of it from one lag case.</span><span lang="ja">同じネットワーク、学習シード3つの平均で、20アクションのチャンクは0.58、1アクションは0.08の割合でキューブを持ち上げた。DR ファインチューニングでPPOのホールドアウト低下が半減、0.144 → 0.067（大半は遅延の1条件による）。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
 <thead><tr><th><span lang="en">policy, lift from the camera</span><span lang="ja">方策（カメラ入力で持ち上げ）</span></th><th><span lang="en">success</span><span lang="ja">成功率</span></th></tr></thead>
@@ -64,7 +64,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <figure class="page-fig"><img src="../img/il-scaling.webp" width="728" height="468" loading="lazy" decoding="async" alt="Lift success against the number of demonstrations for the state, image and ACT-style models"></figure>
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
-<li><span lang="en">One training seed per row; at 200 demos the ACT-style model spans 0.12–0.92 across 6 seeds.</span><span lang="ja">各行の学習時の乱数シードは1つ。200デモでのACT方式は6シードで0.12〜0.92とばらつく。</span></li>
+<li><span lang="en">One training seed per row; the 0.75 run is one of the better ones. At 200 demos the ACT-style model spans 0.12–0.92 across 6 seeds.</span><span lang="ja">各行の学習時の乱数シードは1つで、0.75は良い方の結果。200デモでのACT方式は6シードで0.12〜0.92とばらつく。</span></li>
 <li><span lang="en">The language policy is weak: 0.102 on seen instructions, 0.036 on held-out (task, colour) pairs.</span><span lang="ja">言語方策は弱い：既知の指示で0.102、ホールドアウトの（タスク、色）の組で0.036。</span></li>
 <li><span lang="en">Simulation only; transfer results are sim-to-sim.</span><span lang="ja">シミュレーションのみ。転移の結果はsim-to-sim。</span></li>
 </ul>
@@ -73,7 +73,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 python3 -m venv .venv &amp;&amp; . .venv/bin/activate
 pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt &amp;&amp; pip install -e &quot;.[dev]&quot;
-python -m pytest tests             # 53 tests, including a record-train-evaluate smoke</code></pre>
+python -m pytest tests             # 90 tests, including a record-train-evaluate smoke</code></pre>
 <p class="page-note"><span lang="en">Full results, tests and the quick start are in the repository README.</span><span lang="ja">詳細な結果、テスト、手順はリポジトリのREADMEにあります。</span></p>
 <p class="card-links"><a href="https://github.com/AungKaung1928/so-arm100-il" target="_blank" rel="noopener">so-arm100-il ↗</a><a href="https://github.com/AungKaung1928/so-arm100-sim" target="_blank" rel="noopener">so-arm100-sim ↗</a><a href="https://github.com/AungKaung1928/so-arm100-rl" target="_blank" rel="noopener">so-arm100-rl ↗</a><a href="https://github.com/AungKaung1928/so-arm100-vla" target="_blank" rel="noopener">so-arm100-vla ↗</a></p>
 </article>
