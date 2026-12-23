@@ -51,7 +51,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">How far does a tiny network beat a calibrated classical baseline?</span><span lang="ja">小さなネットワークは、校正済みの古典ベースラインにどこまで勝てるか。</span></dd></div>
 <div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">OpenCV baselines first, including one calibrated scalar, then a 27k-parameter CNN with a soft-argmax head, exported to ONNX Runtime.</span><span lang="ja">まずOpenCVのベースライン（校正したスカラー1つを含む）、次にsoft-argmax headの27kパラメータCNNをONNX Runtimeでエクスポート。</span></dd></div>
-<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">0.59 mm median error against 0.76 mm for the calibrated OpenCV baseline, a 1.3x lead, 0.23 ms on one thread. One calibrated scalar closes most of the gap; the CNN is clearly better only in the worst yaw errors.</span><span lang="ja">誤差の中央値0.59 mm、校正済みOpenCVは0.76 mmで、差は1.3倍。1スレッドで0.23 ms。校正したスカラー1つで差の大部分が縮まり、CNNが明確に優れるのはヨー角の大きな誤差のみ。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">0.59 mm median error (mean of five training seeds, 0.51 to 0.68) against 0.76 mm for the calibrated OpenCV baseline, a 1.3x lead, 0.23 ms on one thread. One calibrated scalar closes most of the gap; the CNN is clearly better only in the worst yaw errors.</span><span lang="ja">誤差の中央値0.59 mm（学習シード5つの平均、0.51〜0.68）、校正済みOpenCVは0.76 mmで、差は1.3倍。1スレッドで0.23 ms。校正したスカラー1つで差の大部分が縮まり、CNNが明確に優れるのはヨー角の大きな誤差のみ。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
 <thead><tr><th><span lang="en">method</span><span lang="ja">手法</span></th><th><span lang="en">parameters</span><span lang="ja">パラメータ</span></th><th><span lang="en">median xy error</span><span lang="ja">xy誤差の中央値</span></th><th><span lang="en">latency</span><span lang="ja">遅延</span></th></tr></thead>
@@ -62,7 +62,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 </tbody></table></div>
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
-<li><span lang="en">Rendered images only; one training seed per CNN row.</span><span lang="ja">レンダリング画像のみ。CNNの各行の学習時の乱数シードは1つ。</span></li>
+<li><span lang="en">Rendered images only; the CNN table row is one of five training seeds.</span><span lang="ja">レンダリング画像のみ。表のCNNの行は、5つの学習シードのうちの1つ。</span></li>
 </ul>
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
 <p class="page-note"><span lang="en">Full results, tests and the quick start are in the repository README.</span><span lang="ja">詳細な結果、テスト、手順はリポジトリのREADMEにあります。</span></p>
