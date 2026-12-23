@@ -78,8 +78,8 @@ source install/setup.bash && ros2 launch tf_explorer tf_explorer.launch.py""",
         rows=[("scripted expert (ceiling)", "0.93 ± 0.02"), ("BC, single step", "0.06 ± 0.01"), ("DAgger", "0.12 ± 0.07"), ("ACT-style, chunk of 20", "0.75 ± 0.03")],
         limits=[("One training seed per row; at 200 demos the ACT-style model spans 0.12–0.92 across 6 seeds.",
                  "各行の学習時の乱数シードは1つ。200デモでのACT方式は6シードで0.12〜0.92とばらつく。"),
-                ("The language policy is weak: 0.110 on seen instructions, 0.027 on held-out (task, colour) pairs.",
-                 "言語方策は弱い：既知の指示で0.110、ホールドアウトの（タスク、色）の組で0.027。"),
+                ("The language policy is weak: 0.102 on seen instructions, 0.036 on held-out (task, colour) pairs.",
+                 "言語方策は弱い：既知の指示で0.102、ホールドアウトの（タスク、色）の組で0.036。"),
                 ("Simulation only; transfer results are sim-to-sim.", "シミュレーションのみ。転移の結果はsim-to-sim。")],
         run="""git clone https://github.com/AungKaung1928/so-arm100-il && cd so-arm100-il
 python3 -m venv .venv && . .venv/bin/activate
