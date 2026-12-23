@@ -65,7 +65,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <figure class="page-fig"><img src="../img/calib-sensitivity.webp" width="1100" height="770" loading="lazy" decoding="async" alt="Pixel shift of projected LiDAR points per injected error and depth"></figure>
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
-<li><span lang="en">As a calibration estimator the edge score recovers yaw within 0.11° on 4 of 5 drives, pitch on only 2 of 5; all three pre-registered held-out drives fail in pitch.</span><span lang="ja">キャリブレーション推定器としては、ヨー角は5走行中4で0.11°以内に回復するが、ピッチ角は5中2のみ。事前登録したホールドアウト3走行はすべてピッチ角で失敗。</span></li>
+<li><span lang="en">The edge check is weaker elsewhere: on three other moving drives at least one 1° error goes unnoticed in 81–91 % of frames, and a repair tuned on this drive failed there. As a calibration estimator the edge score recovers yaw within 0.11° on 4 of 5 drives, pitch on only 2 of 5; all three pre-registered held-out drives fail in pitch.</span><span lang="ja">エッジ検査は他の走行では弱く、移動中の別の3走行では81〜91 %のフレームで1°の誤差を少なくとも1つ見逃し、この走行で調整した改善案もそこでは不合格だった。キャリブレーション推定器としては、ヨー角は5走行中4で0.11°以内に回復するが、ピッチ角は5中2のみ。事前登録したホールドアウト3走行はすべてピッチ角で失敗。</span></li>
 <li><span lang="en">One public dataset and one camera; no own hardware.</span><span lang="ja">公開データセット1つ、カメラ1台のみ。自前のハードウェアなし。</span></li>
 </ul>
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>

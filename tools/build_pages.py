@@ -29,8 +29,8 @@ P = [
         table=(("error", "誤差"), ("shift < 10 m (px)", "ずれ < 10 m (px)"), ("shift 20–40 m (px)", "ずれ 20〜40 m (px)"), ("frames flagged (+ / −)", "検出フレーム (+ / −)")),
         rows=[("yaw ±1°", "15.5–15.6", "14.3–14.4", "100 % / 95 %"), ("pitch ±1°", "13.1", "12.6", "93 % / 45 %"), ("roll ±1°", "6.1", "3.9", "71 % / 73 %"),
               ("tx ±10 cm", "9.8", "2.7", "100 % / 89 %"), ("ty ±10 cm", "9.6–9.8", "2.7", "49 % / 92 %")],
-        limits=[("As a calibration estimator the edge score recovers yaw within 0.11° on 4 of 5 drives, pitch on only 2 of 5; all three pre-registered held-out drives fail in pitch.",
-                 "キャリブレーション推定器としては、ヨー角は5走行中4で0.11°以内に回復するが、ピッチ角は5中2のみ。事前登録したホールドアウト3走行はすべてピッチ角で失敗。"),
+        limits=[("The edge check is weaker elsewhere: on three other moving drives at least one 1° error goes unnoticed in 81–91 % of frames, and a repair tuned on this drive failed there. As a calibration estimator the edge score recovers yaw within 0.11° on 4 of 5 drives, pitch on only 2 of 5; all three pre-registered held-out drives fail in pitch.",
+                 "エッジ検査は他の走行では弱く、移動中の別の3走行では81〜91 %のフレームで1°の誤差を少なくとも1つ見逃し、この走行で調整した改善案もそこでは不合格だった。キャリブレーション推定器としては、ヨー角は5走行中4で0.11°以内に回復するが、ピッチ角は5中2のみ。事前登録したホールドアウト3走行はすべてピッチ角で失敗。"),
                 ("One public dataset and one camera; no own hardware.", "公開データセット1つ、カメラ1台のみ。自前のハードウェアなし。")],
         run="""git clone https://github.com/AungKaung1928/camera-lidar-perception && cd camera-lidar-perception
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
