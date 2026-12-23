@@ -198,7 +198,7 @@ pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu && pi
              ("PPO spends 62,144 environment steps (median, 16 seeds), and its recovery basin is half the LQR's: 1.082 vs 2.169 rad/s.",
               "PPOは62,144 環境ステップ（16シードの中央値）を使い、回復領域はLQRの半分：1.082 vs 2.169 rad/s。")],
         table=(("method", "手法"), ("steps to threshold", "閾値までのステップ数"), ("seeds solved", "成功シード")),
-        rows=[("LQR", "0", "—"), ("PPO baseline", "62,144", "16 / 16"), ("PPO, no ratio clipping", "145,368", "8 / 16"), ("PPO, continuous actions", "63,748", "16 / 16")],
+        rows=[("LQR", "0", "—"), ("PPO baseline", "62,144", "16 / 16"), ("PPO, no ratio clipping", "≥ 140,736", "8 / 16"), ("PPO, continuous actions", "63,748", "16 / 16")],
         limits=[("A small system chosen on purpose: the point is the measurement, not the task.", "あえて小さな系を選んだ。目的はタスクではなく計測方法。")],
         run="""git clone https://github.com/AungKaung1928/ppo-from-scratch && cd ppo-from-scratch
 python3 -m venv .venv && . .venv/bin/activate
