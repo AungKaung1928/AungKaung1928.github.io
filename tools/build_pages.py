@@ -24,16 +24,16 @@ P = [
               "LiDAR-カメラ間のキャリブレーションがずれると、融合は気づかないうちに劣化する。どの程度の誤差が問題になり、ラベルなしでデータから検出できるか。"),
              ("Inject one known error per axis, project every LiDAR point with the true and the perturbed calibration, and measure the pixel shift. A label-free edge score compares LiDAR depth edges with image edges.",
               "軸ごとに既知の誤差を1つ加え、正しいキャリブレーションと誤差入りで全LiDAR点を投影し、ピクセルのずれを計測。ラベル不要のエッジスコアでLiDARの深度エッジと画像エッジを比較。"),
-             ("1° of yaw moves projected points 14.3–15.5 px at every depth. The edge check flags 1° of yaw in 100 % of frames, roll in only 71 %.",
-              "ヨー角1°で投影点はどの距離でも14.3〜15.5 pxずれる。エッジ検査はヨー角1°を100 %のフレームで検出、ロール角は71 %のみ。")],
-        table=(("error", "誤差"), ("shift < 10 m (px)", "ずれ < 10 m (px)"), ("shift 20–40 m (px)", "ずれ 20〜40 m (px)"), ("frames flagged", "検出フレーム")),
-        rows=[("yaw 1°", "15.5", "14.3", "100 %"), ("pitch 1°", "13.1", "12.6", "93 %"), ("roll 1°", "6.1", "3.9", "71 %"),
-              ("tx 10 cm", "9.8", "2.7", "100 %"), ("ty 10 cm", "9.6", "2.7", "49 %")],
+             ("1° of yaw moves projected points 14.3–15.6 px out to 40 m. The edge check flags +1° / −1° of yaw in 100 % / 95 % of frames, but +1° / −1° of pitch in 93 % / 45 %: a pitch error in one direction goes unnoticed.",
+              "ヨー角1°で40 mまでの投影点は14.3〜15.6 pxずれる。エッジ検査はヨー角+1° / −1°を100 % / 95 %のフレームで検出するが、ピッチ角+1° / −1°は93 % / 45 %で、片方向のずれは見逃す。")],
+        table=(("error", "誤差"), ("shift < 10 m (px)", "ずれ < 10 m (px)"), ("shift 20–40 m (px)", "ずれ 20〜40 m (px)"), ("frames flagged (+ / −)", "検出フレーム (+ / −)")),
+        rows=[("yaw ±1°", "15.5–15.6", "14.3–14.4", "100 % / 95 %"), ("pitch ±1°", "13.1", "12.6", "93 % / 45 %"), ("roll ±1°", "6.1", "3.9", "71 % / 73 %"),
+              ("tx ±10 cm", "9.8", "2.7", "100 % / 89 %"), ("ty ±10 cm", "9.6–9.8", "2.7", "49 % / 92 %")],
         limits=[("As a calibration estimator the edge score recovers yaw within 0.11° on 4 of 5 drives, pitch on only 2 of 5; all three pre-registered held-out drives fail in pitch.",
                  "キャリブレーション推定器としては、ヨー角は5走行中4で0.11°以内に回復するが、ピッチ角は5中2のみ。事前登録したホールドアウト3走行はすべてピッチ角で失敗。"),
                 ("One public dataset and one camera; no own hardware.", "公開データセット1つ、カメラ1台のみ。自前のハードウェアなし。")],
         run="""git clone https://github.com/AungKaung1928/camera-lidar-perception && cd camera-lidar-perception
-python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 ./verify.sh                                  # unit tests, no data needed
 scripts/download_kitti.sh data/kitti         # 646 MB, sha256-checked""",
     ),
