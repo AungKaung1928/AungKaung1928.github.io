@@ -120,8 +120,8 @@ python -m pytest tests             # 53 tests, including a record-train-evaluate
               "mAP@[.5:.95] 0.91、古典パイプラインは0.53。静的INT8は1スレッド1.38 ms、mAPの低下は0.001。")],
         table=(("model", "モデル"), ("mAP@[.5:.95]", "mAP@[.5:.95]"), ("ms, 1 thread", "ms（1スレッド）")),
         rows=[("classical pipeline", "0.532", "2.13"), ("FP32, ONNX Runtime", "0.911", "3.57"), ("INT8 static", "0.910", "1.38"), ("pruned 50 % + INT8", "0.841", "1.25")],
-        limits=[("Rendered data only: on 50 real photos (HOPE) the detector scores mAP 0.0063. Sim-to-real is not solved yet.",
-                 "レンダリング画像のみ：実写真50枚（HOPE）ではmAP 0.0063。sim-to-realは未解決。"),
+        limits=[("Rendered data only: 50 real photos (HOPE) give mAP 0.0063, 0.0151 after textured training. Not usable yet.",
+                 "レンダリング画像のみ：実写真50枚（HOPE）でmAP 0.0063、テクスチャ学習で0.0151。実用不可。"),
                 ("One training seed.", "学習時の乱数シードは1つ。")],
         run="""git clone https://github.com/AungKaung1928/mujoco-clutter-detect && cd mujoco-clutter-detect
 python3 -m venv .venv && . .venv/bin/activate
