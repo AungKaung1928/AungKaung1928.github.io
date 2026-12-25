@@ -65,6 +65,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
 <li><span lang="en">One training seed per row; the 0.75 run is one of the better ones. In shorter 20-epoch runs at 200 demos the ACT-style model spans 0.08–0.60 across 6 seeds on new scenes.</span><span lang="ja">各行の学習時の乱数シードは1つで、0.75は良い方の結果。より短い20エポックの学習では、200デモのACT方式は新しいシーンで6シードの成功率が0.08〜0.60とばらつく。</span></li>
+<li><span lang="en">The figure above was scored on the scenes of the demonstrations. On new scenes the 20-epoch ACT-style curve is lower at every size: mean 0.06, 0.17, 0.22, 0.33, 0.38 for 10, 25, 50, 100, 200 demos, against 0.08, 0.24, 0.30, 0.41, 0.51 (6 training seeds per size).</span><span lang="ja">上の図はデモと同じシーンで採点したもの。新しいシーンでは、20エポックのACT方式の曲線はどのデモ数でも低い：10、25、50、100、200デモで平均0.06、0.17、0.22、0.33、0.38、デモと同じシーンでは0.08、0.24、0.30、0.41、0.51（各デモ数で学習シード6つ）。</span></li>
 <li><span lang="en">The language policy is weak: 0.102 on seen instructions, 0.036 on held-out (task, colour) pairs.</span><span lang="ja">言語方策は弱い：既知の指示で0.102、ホールドアウトの（タスク、色）の組で0.036。</span></li>
 <li><span lang="en">Simulation only; transfer results are sim-to-sim.</span><span lang="ja">シミュレーションのみ。転移の結果はsim-to-sim。</span></li>
 </ul>
@@ -73,7 +74,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 python3 -m venv .venv &amp;&amp; . .venv/bin/activate
 pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt &amp;&amp; pip install -e &quot;.[dev]&quot;
-python -m pytest tests             # 90 tests, including a record-train-evaluate smoke</code></pre>
+python -m pytest tests             # 93 tests, including a record-train-evaluate smoke</code></pre>
 <p class="page-note"><span lang="en">Full results, tests and the quick start are in the repository README.</span><span lang="ja">詳細な結果、テスト、手順はリポジトリのREADMEにあります。</span></p>
 <p class="card-links"><a href="https://github.com/AungKaung1928/so-arm100-il" target="_blank" rel="noopener">so-arm100-il ↗</a><a href="https://github.com/AungKaung1928/so-arm100-sim" target="_blank" rel="noopener">so-arm100-sim ↗</a><a href="https://github.com/AungKaung1928/so-arm100-rl" target="_blank" rel="noopener">so-arm100-rl ↗</a><a href="https://github.com/AungKaung1928/so-arm100-vla" target="_blank" rel="noopener">so-arm100-vla ↗</a></p>
 </article>
