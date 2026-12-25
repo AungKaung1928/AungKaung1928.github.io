@@ -200,6 +200,7 @@ html:not(.dark-mode) .home {
 
 /* ── Project cards ──────────────────────────────────────────────── */
 .card-grid, .app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); }
+.app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .card {
     --inset: clamp(1.125rem, 2.2vw, 1.75rem);
     display: flex; flex-direction: column; gap: 0.6rem; min-width: 0;
