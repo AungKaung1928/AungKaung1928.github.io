@@ -78,6 +78,8 @@ source install/setup.bash && ros2 launch tf_explorer tf_explorer.launch.py""",
         rows=[("scripted expert (ceiling)", "0.93 ± 0.02"), ("BC, single step", "0.06 ± 0.01"), ("DAgger", "0.12 ± 0.07"), ("ACT-style, chunk of 20", "0.75 ± 0.03")],
         limits=[("One training seed per row; the 0.75 run is one of the better ones. In shorter 20-epoch runs at 200 demos the ACT-style model spans 0.08–0.60 across 6 seeds on new scenes.",
                  "各行の学習時の乱数シードは1つで、0.75は良い方の結果。より短い20エポックの学習では、200デモのACT方式は新しいシーンで6シードの成功率が0.08〜0.60とばらつく。"),
+                ("The figure above was scored on the scenes of the demonstrations. On new scenes the 20-epoch ACT-style curve is lower at every size: mean 0.06, 0.17, 0.22, 0.33, 0.38 for 10, 25, 50, 100, 200 demos, against 0.08, 0.24, 0.30, 0.41, 0.51 (6 training seeds per size).",
+                 "上の図はデモと同じシーンで採点したもの。新しいシーンでは、20エポックのACT方式の曲線はどのデモ数でも低い：10、25、50、100、200デモで平均0.06、0.17、0.22、0.33、0.38、デモと同じシーンでは0.08、0.24、0.30、0.41、0.51（各デモ数で学習シード6つ）。"),
                 ("The language policy is weak: 0.102 on seen instructions, 0.036 on held-out (task, colour) pairs.",
                  "言語方策は弱い：既知の指示で0.102、ホールドアウトの（タスク、色）の組で0.036。"),
                 ("Simulation only; transfer results are sim-to-sim.", "シミュレーションのみ。転移の結果はsim-to-sim。")],
@@ -85,7 +87,7 @@ source install/setup.bash && ros2 launch tf_explorer tf_explorer.launch.py""",
 python3 -m venv .venv && . .venv/bin/activate
 pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt && pip install -e ".[dev]"
-python -m pytest tests             # 90 tests, including a record-train-evaluate smoke""",
+python -m pytest tests             # 93 tests, including a record-train-evaluate smoke""",
     ),
     dict(
         slug="mujoco-vecenv-cpp", title="Threaded C++ Simulation Backend", ja="スレッド化したC++シミュレーション環境",
@@ -390,10 +392,11 @@ MORE = [
 APPS = [
     ("Robotics 101", "https://robotics-101.vercel.app", "robotics-101", "51 chapters from zero to ROS 2, Nav2 and MoveIt. English, Japanese, Burmese.",
      "ゼロからROS 2、Nav2、MoveItまで全51章。英語・日本語・ビルマ語。"),
-    ("Hello Physical AI", "https://hello-physical-ai.vercel.app", "hello-physical-ai", "How robots learn, in eight chapters on one SO-ARM100 arm.",
-     "1台のSO-ARM100アームで、ロボットの学び方を8章で。"),
+    ("Hello Physical AI", "https://hello-physical-ai.vercel.app", "hello-physical-ai", "How robots learn, in twelve chapters on one SO-ARM100 arm.",
+     "1台のSO-ARM100アームで、ロボットの学び方を12章で。"),
+    ("Robot Perception", "https://pixels-to-pose.vercel.app", "robot-perception", "From camera pixels to a scored pose, in twelve chapters of measured numbers.",
+     "カメラの画素から評価付きの姿勢まで、実測の数値でたどる12章。"),
     ("Photon to Torque", "https://photon-to-torque.vercel.app", "photon-to-torque", "One control tick from camera to motor.", "カメラからモーターまでの制御1周期。"),
-    ("Pixels to Pose", "https://pixels-to-pose.vercel.app", "pixels-to-pose", "Camera pixels to a scored pose.", "カメラ画像から姿勢の評価まで。"),
     ("Demos to Policy", "https://demos-to-policy.vercel.app", "demos-to-policy", "How to read imitation-learning results.", "模倣学習の結果の読み方。"),
     ("Reward Is the Spec", "https://reward-is-the-spec.vercel.app", "reward-is-the-spec", "Designing a reward from measured term shares.", "計測した項の割合から報酬を設計。"),
 ]
