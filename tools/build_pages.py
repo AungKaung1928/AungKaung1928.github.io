@@ -139,6 +139,7 @@ pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url h
     dict(
         slug="robot-demo-audit", title="Robot Demo Audit", ja="ロボットデモの監査",
         tag=("Public real-robot data · LeRobot", "公開実機データ · LeRobot"), repos=["robot-demo-audit"],
+        links=[("https://www.kaggle.com/code/kaugmyat/how-good-are-your-robot-demonstrations", "Kaggle notebook", "Kaggleノートブック")],
         figs=[("audit-card.webp", 768, 480, None, "Frames from flagged stacking episodes: the gripper never moves"),
               ("audit-dose.webp", 1050, 540, None, "Held-out policy error against the share of damaged demos: lag raises it, idle padding stays in the noise band")],
         intro=("Finds bad demonstrations in three public SO-100/SO-101 datasets from the parquet alone, without decoding video, then measures whether they hurt a policy.",
@@ -354,7 +355,8 @@ def page(p):
     if p["run"]:
         out.append(f'<pre><code>{escape(p["run"])}</code></pre>\n')
     out.append(f'<p class="page-note">{span2("Full results, tests and the quick start are in the repository README.", "詳細な結果、テスト、手順はリポジトリのREADMEにあります。")}</p>\n')
-    out.append('<p class="card-links">' + "".join(f'<a href="{GH}{r}" target="_blank" rel="noopener">{r} ↗</a>' for r in p["repos"]) + "</p>\n")
+    out.append('<p class="card-links">' + "".join(f'<a href="{GH}{r}" target="_blank" rel="noopener">{r} ↗</a>' for r in p["repos"])
+               + "".join(f' <a href="{u}" target="_blank" rel="noopener">{span2(en + " ↗", ja + " ↗")}</a>' for u, en, ja in p.get("links", [])) + "</p>\n")
     out.append("</article>\n")
     out.append(FOOT)
     return "".join(out)
