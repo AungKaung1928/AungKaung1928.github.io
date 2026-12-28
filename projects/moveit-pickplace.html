@@ -51,13 +51,13 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">Pick-and-place demos often hard-code object poses. Here the arm may pick only what perception found and a validator approved.</span><span lang="ja">ピック＆プレースのデモは物体の位置をハードコードしがち。ここではアームは認識で見つかり、検証を通ったものしか掴めない。</span></dd></div>
 <div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">OpenCV finds the balls and back-projects pixels to table coordinates, a C++ node drops unreachable targets, and a state machine plans straight-line moves with MoveIt 2, with OMPL as fallback.</span><span lang="ja">OpenCVでボールを見つけてピクセルをテーブル座標へ逆投影、C++ノードが届かない目標を除外し、状態機械がMoveIt 2で直線移動を計画（OMPLはfallback）。</span></dd></div>
-<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">7 of 7 balls placed on mock hardware, 11 nodes from one launch.</span><span lang="ja">mock hardware上で7個中7個を配置。launch 1つで11ノード。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">7 of 7 balls placed on mock hardware, 12 nodes from one launch.</span><span lang="ja">mock hardware上で7個中7個を配置。launch 1つで12ノード。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
 <thead><tr><th><span lang="en">item</span><span lang="ja">項目</span></th><th><span lang="en">value</span><span lang="ja">値</span></th></tr></thead>
 <tbody>
 <tr><td>packages</td><td>2 (Python + C++)</td></tr>
-<tr><td>nodes launched</td><td>11</td></tr>
+<tr><td>nodes launched</td><td>12</td></tr>
 <tr><td>balls placed</td><td>7 of 7</td></tr>
 <tr><td>hardware</td><td>none, ros2_control mock</td></tr>
 </tbody></table></div>

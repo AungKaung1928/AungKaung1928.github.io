@@ -51,7 +51,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">A navigation stack fails quietly when a transform goes stale or wrong. TF health should be data you can read, not a guess from RViz.</span><span lang="ja">transformが古くなったり誤ったりすると、ナビゲーションは静かに失敗する。TFの健全性はRVizで推測するものではなく、読めるデータであるべき。</span></dd></div>
 <div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">SLAM and a Nav2 patrol of random goals, a C++ TF anomaly detector that publishes its own TFDiagnostics message, and a custom Nav2 keepout costmap plugin.</span><span lang="ja">SLAMとランダムゴールのNav2巡回、独自のTFDiagnosticsメッセージを出すC++のTF異常検知、自作のNav2 keepout costmapプラグイン。</span></dd></div>
-<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">12 patrol goals reached in two 50 s windows, 0 aborts. The three key transforms all report healthy.</span><span lang="ja">50 sの計測2回で巡回ゴール12に到達、中断0。主要な3つのtransformはすべて正常。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">12 patrol goals reached in two 50 s windows, 0 aborts. The three key transforms all report healthy.</span><span lang="ja">50 sの計測2回で巡回ゴール12か所に到達、中断0回。主要な3つのtransformはすべて正常。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
 <thead><tr><th><span lang="en">signal</span><span lang="ja">信号</span></th><th><span lang="en">value</span><span lang="ja">値</span></th></tr></thead>
@@ -66,6 +66,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <ul class="limits">
 <li><span lang="en">Simulation only: Gazebo Harmonic on a laptop without a discrete GPU, two runs of about 2 min.</span><span lang="ja">シミュレーションのみ：dGPUなしのノートPC上のGazebo Harmonic、約2分の計測を2回。</span></li>
 <li><span lang="en">The patrol numbers are an observation from two windows, not a long soak test.</span><span lang="ja">巡回の数値は2回の計測窓での観測で、長時間の耐久試験ではない。</span></li>
+<li><span lang="en">Measured before the Nav2 acceleration limit was lowered from 2.5 to 1.0 m/s² to match the simulated base; not measured again since.</span><span lang="ja">Nav2の加速度上限を、シミュレーションの台車に合わせて2.5から1.0 m/s²へ下げる前の計測。その後の再計測はしていない。</span></li>
 </ul>
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
 <pre><code>mkdir -p ~/tf_explorer_ws/src &amp;&amp; cd ~/tf_explorer_ws/src

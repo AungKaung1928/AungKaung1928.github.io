@@ -68,7 +68,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
 <pre><code>git clone https://github.com/AungKaung1928/ppo-from-scratch &amp;&amp; cd ppo-from-scratch
 python3 -m venv .venv &amp;&amp; . .venv/bin/activate
-pip install torch --index-url https://download.pytorch.org/whl/cpu &amp;&amp; pip install -r requirements.txt
+pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu &amp;&amp; pip install -r requirements.txt
 python lqr.py &amp;&amp; python ppo.py --seed 0     # ~11 s on an idle core</code></pre>
 <p class="page-note"><span lang="en">Full results, tests and the quick start are in the repository README.</span><span lang="ja">詳細な結果、テスト、手順はリポジトリのREADMEにあります。</span></p>
 <p class="card-links"><a href="https://github.com/AungKaung1928/ppo-from-scratch" target="_blank" rel="noopener">ppo-from-scratch ↗</a></p>

@@ -54,15 +54,16 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">0.91 mAP@[.5:.95] vs 0.53 for the classical pipeline. Static INT8 runs in 1.38 ms on one thread for a 0.001 mAP loss.</span><span lang="ja">mAP@[.5:.95] 0.91、古典パイプラインは0.53。静的INT8は1スレッド1.38 ms、mAPの低下は0.001。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
-<thead><tr><th><span lang="en">model</span><span lang="ja">モデル</span></th><th><span lang="en">mAP@[.5:.95]</span><span lang="ja">mAP@[.5:.95]</span></th><th><span lang="en">ms, 1 thread</span><span lang="ja">ms（1スレッド）</span></th></tr></thead>
+<thead><tr><th><span lang="en">model</span><span lang="ja">モデル</span></th><th><span lang="en">mAP@[.5:.95]</span><span lang="ja">mAP@[.5:.95]</span></th><th><span lang="en">model ms, 1 thread</span><span lang="ja">モデルのms（1スレッド）</span></th></tr></thead>
 <tbody>
-<tr><td>classical pipeline</td><td>0.532</td><td>2.13</td></tr>
+<tr><td>classical pipeline</td><td>0.532</td><td>—</td></tr>
 <tr><td>FP32, ONNX Runtime</td><td>0.911</td><td>3.57</td></tr>
 <tr><td>INT8 static</td><td>0.910</td><td>1.38</td></tr>
 <tr><td>pruned 50 % + INT8</td><td>0.841</td><td>1.25</td></tr>
 </tbody></table></div>
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
+<li><span lang="en">Speed against the classical pipeline, timed together with decoding included: INT8 is 6–10 % slower in Python and 0.5–7.8 % faster in C++.</span><span lang="ja">古典パイプラインとの速度比較（同じセッションで計測、デコード込み）：INT8はPythonで6〜10 %遅く、C++で0.5〜7.8 %速い。</span></li>
 <li><span lang="en">Rendered data only: 50 real photos (HOPE) give mAP 0.0063, 0.0151 after textured training. Not usable yet.</span><span lang="ja">レンダリング画像のみ：実写真50枚（HOPE）でmAP 0.0063、テクスチャ学習で0.0151。実用不可。</span></li>
 <li><span lang="en">One training seed.</span><span lang="ja">学習時の乱数シードは1つ。</span></li>
 </ul>

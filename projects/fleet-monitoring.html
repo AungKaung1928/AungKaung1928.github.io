@@ -51,7 +51,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">An operator needs to know when a robot stops, without watching every robot.</span><span lang="ja">オペレーターは、全台を見張らなくてもロボットの停止に気づける必要がある。</span></dd></div>
 <div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">The fleet is one YAML file. One Kafka consumer stores every reading in QuestDB; another opens an alert in PostgreSQL when position variance drops below 0.001 m².</span><span lang="ja">フリートはYAMLファイル1つで定義。Kafka consumerの1つが全データをQuestDBに保存し、もう1つは位置の分散が0.001 m²未満になるとPostgreSQLにアラートを登録。</span></dd></div>
-<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">CI proves the whole chain on every push with 4 of 4 assertions; a smoke run writes 369 rows in 25 s.</span><span lang="ja">CIがpushごとに4つのassertionすべてでチェーン全体を検証。smoke runで25 sに369行を書き込み。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">On every push CI runs the chain from Kafka to both databases with a mock robot feed, without Gazebo, and checks 4 assertions; one smoke run wrote 369 rows in 25 s.</span><span lang="ja">CIはpushごとに、Gazeboを使わず模擬ロボットのデータでKafkaから2つのデータベースまでを動かし、4つのassertionで確認。smoke runの1回では25 sに369行を書き込んだ。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
 <thead><tr><th><span lang="en">item</span><span lang="ja">項目</span></th><th><span lang="en">value</span><span lang="ja">値</span></th></tr></thead>

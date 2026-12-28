@@ -63,6 +63,7 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
 <li><span lang="en">Faster training, not a better policy.</span><span lang="ja">学習が速くなるだけで、方策が良くなるわけではない。</span></li>
+<li><span lang="en">The timing reference drifted during both speed runs (1.93× and 2.04×): read it as about 2×.</span><span lang="ja">速度計測は2回とも（1.93倍と2.04倍）、基準の計測値が途中で変動した。約2倍と読むこと。</span></li>
 <li><span lang="en">The C++ runs trained with a joint-velocity penalty 21× weaker than the Python runs; the weight is fixed, a retrain is pending.</span><span lang="ja">C++側の学習は関節速度ペナルティがPython側の21分の1だった。重みは修正済み、再学習は未実施。</span></li>
 </ul>
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
