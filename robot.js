@@ -1,220 +1,219 @@
-// Side-view illustration. The fixed field shows the vertical limits of a level sensor.
+// Learning to cross. Illustrative motion only.
 (() => {
   const cv = document.getElementById('art'),
     c = cv.getContext('2d'),
     play = document.getElementById('play');
   if (!c) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let t = 0.048,
+  let t = motion.matches ? 3.99 : 0,
     run = !motion.matches,
     visible = true,
     last = 0,
     frame = 0;
-  const pi = Math.PI,
-    tau = pi * 2,
-    { cos, sin, sqrt } = Math;
-  const ink = '#091923',
-    metal = '#4f6878',
-    white = '#effbff',
-    accent = '#62efb9';
-  function paint(f, s, w) {
-    if (f) {
-      c.fillStyle = f;
-      c.fill();
-    }
-    if (s) {
-      c.strokeStyle = s;
-      c.lineWidth = w;
-      c.stroke();
-    }
+  // The camera follows a four-stone cycle. Feet stay in terrain coordinates.
+  const ink = '#102839', shade = '#365568', white = '#eefaff',
+    blue = '#bddaea', mint = '#62efb9', dark = '#09292a';
+  const heights = [326, 320, 306, 292];
+  const stoneX = i => 165 + 114 * i;
+  const stoneY = i => heights[(i + 4) % 4];
+  const mix = (a, b, u) => a + (b - a) * u;
+  function ease(x) {
+    x = Math.min(1, Math.max(0, x));
+    return x * x * (3 - 2 * x);
   }
-  function path(d, f, s, w = 3) {
-    let p = new Path2D(d);
-    if (f) {
-      c.fillStyle = f;
-      c.fill(p);
-    }
-    if (s) {
-      c.lineWidth = w;
-      c.strokeStyle = s;
-      c.stroke(p);
-    }
-  }
-  function panel(d, f = white, w = 3) {
-    path(d, f, ink, w);
-  }
-  function box(x, y, w, h, f, r = 0, s = null, b = 2) {
-    c.beginPath();
-    c.roundRect(x, y, w, h, r);
-    paint(f, s, b);
-  }
-  function oval(x, y, a, b, f, s = null, w = 2) {
-    c.beginPath();
-    c.ellipse(x, y, a, b, 0, 0, tau);
-    paint(f, s, w);
-  }
-  function dot(x, y, r, f, s, w) {
-    oval(x, y, r, r, f, s, w);
-  }
-  function line(x, y, u, v, f, w = 2) {
+  function stroke(x, y, u, v, color, width) {
     c.beginPath();
     c.moveTo(x, y);
     c.lineTo(u, v);
-    paint(null, f, w);
+    c.lineWidth = width;
+    c.strokeStyle = color;
+    c.stroke();
   }
-  function local(x, y, r, s, fn) {
+  function oval(x, y, rx, ry, color, width = 0) {
+    c.beginPath();
+    c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    if (width) {
+      c.lineWidth = width;
+      c.strokeStyle = color;
+      c.stroke();
+    } else {
+      c.fillStyle = color;
+      c.fill();
+    }
+  }
+  function shape(d, fill, edge, width = 2) {
+    const path = new Path2D(d);
+    c.fillStyle = fill;
+    c.fill(path);
+    if (edge) {
+      c.lineWidth = width;
+      c.strokeStyle = edge;
+      c.stroke(path);
+    }
+  }
+  function stone(i, offset) {
+    const x = stoneX(i) - offset, y = stoneY(i);
+    // Samples settle into a surface as the dog approaches.
+    // The next loop's first target stays a point cloud until the dog stops.
+    const solid = i === 7 ? 0 : i === 3 ? ease((t - 0.05) / 0.85) : ease((642 - x) / 135);
     c.save();
     c.translate(x, y);
-    c.rotate(r);
-    c.scale(s, s);
-    fn();
+    c.globalAlpha = solid;
+    shape('M-46 3L45 -6L55 33L21 49L-31 45L-56 29Z', '#006358');
+    shape('M-46 3L-26 17L-31 45L-56 29Z', ink + 'aa');
+    shape('M-26 17L19 18L-31 45Z', blue + '23');
+    shape('M19 18L45 -6L55 33L21 49L-31 45Z', dark + '8f');
+    shape('M19 18L55 33L21 49Z', blue + '21');
+    shape('M-46 3L-36 -14L-8 -22L27 -21L48 -10L43 6L19 18L-26 17Z',
+      '#00483e', mint + 'cc', 1.3);
+    if (solid < 1) {
+      c.globalAlpha = 1 - solid;
+      for (let j = 0; j < 63; j++) {
+        const u = j % 9 - 4, v = Math.floor(j / 9) - 3;
+        if (u * u + v * v > 19) continue;
+        const scatter = (1 - solid) * 16;
+        const dx = u * 11 + Math.sin(37 * j) * scatter * 0.4;
+        const dy = v * 6 - u + scatter * (Math.cos(13 * j + t * Math.PI / 6) - 0.7);
+        oval(dx, dy, 1.6, 1.6, j % 3 ? mint : blue);
+      }
+    }
     c.restore();
   }
-  function stride(p, r, h) {
-    p = p - Math.floor(p);
-    return p < 0.5 ? [r * (1 - 4 * p), 0] : [-r * cos((p - 0.5) * tau), -h * sin((p - 0.5) * tau) ** 2];
+
+  function target(x, y, alpha) {
+    c.globalAlpha = alpha;
+    oval(x, y, 20, 7, mint, 1.3);
+    oval(x, y, 13, 4, mint, 1.5);
+    oval(x, y, 5, 2.5, mint);
+    c.globalAlpha = 1;
   }
-  const speed = 170,
-    cadence = 0.92,
-    scale = 1.04;
-  function silver(x, y, u, v, far = false) {
-    const g = c.createLinearGradient(x, y, u, v);
-    (far
-      ? ['#7b939e', '#5b7788', '#364a5c', '#273d50']
-      : ['#f4fbff', '#c2d1dc', '#94a7b7', '#647787']
-    ).forEach((col, i) => g.addColorStop([0, 0.29, 0.78, 1][i], col));
-    return g;
+  function arc(x, y, u, v, lift) {
+    c.beginPath();
+    c.moveTo(x, y);
+    c.quadraticCurveTo((x + u) / 2, (y + v) / 2 - 2 * lift, u, v);
+    c.setLineDash([1, 6]);
+    c.lineWidth = 2.6;
+    c.strokeStyle = mint;
+    c.stroke();
+    c.setLineDash([]);
   }
-  function motor(x, y, r, far) {
-    local(x, y, 0, r / 30, () => {
-      oval(3, -2, 33, 31, silver(0, -32, 0, 27, far), ink, 1.7);
-      dot(0, 0, 29, silver(-9, -28, 7, 25, far), '#394e60', 1);
-      dot(-1, 1, 23, null, '#4a5d70', 1);
-      dot(-1, 1, 20, silver(4, -23, -5, 24, far));
-      for (let i = 0; i < 6; i++) dot(26 * cos((i * pi) / 3), 26 * sin((i * pi) / 3), 1.2, ink);
-    });
-  }
-  function leg(x, y, phase, far) {
-    const [dx, h] = stride(phase, speed / (4 * cadence * scale), 29),
-      fx = x + dx - 2,
-      fy = (far ? -22 : -8) + h;
-    const X = fx - x,
-      Y = fy - y,
-      k = sqrt(83 * 83 - (X * X + Y * Y) / 4) / Math.hypot(X, Y),
-      a = x + X / 2 - Y * k,
-      b = y + Y / 2 + X * k;
-    function link(x, y, u, v, upper) {
-      local(x, y, Math.atan2(v - y, u - x) - pi / 2, 1, () => {
-        panel(
-          upper ? 'M-17 0Q-10 49 -9 82Q0 93 10 83L18 8Z' : 'M-9 0Q-4 43 -10 82H9Q4 57 9 5Z',
-          silver(-12, 0, 12, 0, far),
-          1.3,
-        );
-        if (!far) line(-5, 27, -5, 65, '#ffffff66', 1.6);
-      });
+  function paw(i, phase, front, far, offset) {
+    const dx = far ? 21 : -19, dy = far ? -9 : 7;
+    const x = stoneX(i) + dx - offset, y = stoneY(i) + dy;
+    const ty = stoneY(i + 1) + dy;
+    let tx = x + 114;
+    let u = ease(phase), slip = 0, lift = 47;
+    if (front && !far && t < 3.2) {
+      // Reach for the rim, lose contact, then withdraw to try again.
+      tx -= 21;
+      u = ease((t - 0.65) / 0.78) - ease((t - 1.86) / 0.81);
+      slip = ease((t - 1.5) / 0.25) * (1 - ease((t - 1.86) / 0.46));
+      lift = 38;
     }
-    link(a, b, fx, fy, false);
-    box(fx - 10, fy - 5, 20, 13, ink, 6);
-    line(fx - 6, fy - 4, fx + 6, fy - 4, metal, 2);
-    link(x, y, a, b, true);
-    motor(a, b, 10, far);
-    motor(x, y, 30, far);
+    const fx = mix(x, tx, u) - 24 * slip;
+    const fy = mix(y, ty, u) - 4 * u * (1 - u) * lift + 26 * slip;
+    if ((u === 0 || u === 1) && !slip) target(fx, fy, 0.55);
+    if (front && !far && t < 3.2) {
+      if (t > 0.3 && t < 1.5) {
+        target(tx, ty, ease((t - 0.3) / 0.5));
+        arc(x, y, tx, ty, lift);
+      } else if (t > 2.15) {
+        target(tx + 21, ty, ease((t - 2.15) / 0.6));
+        arc(x, y, tx + 21, ty, 47);
+      }
+    } else if (phase >= -1 && phase < 1) {
+      const alpha = front && !far && i === 2 ? 1 : ease(phase + 1);
+      target(tx, ty, alpha);
+      c.globalAlpha = alpha * ease((1 - phase) * 4);
+      if (front) arc(x, y, tx, ty, lift);
+      c.globalAlpha = 1;
+    }
+    return {fx, fy, front, far};
   }
-  const roof = { x: 55, y: -53, lensY: -31 };
-  function sensors() {
-    // Roof sensor and protective hoop.
-    local(roof.x, roof.y, 0, 1, () => {
-      box(-25, -10, 53, 12, metal, 3, ink, 2);
-      box(-20, -21, 41, 14, ink, 3);
-      for (let i = -16; i <= 16; i += 5) line(i, -18, i, -9, metal, 2);
-      oval(0, -21, 18, 5, '#121922');
-      box(-16, -39, 32, 18, ink, 4);
-      box(-16, -35, 32, 8, '#426975', 2);
-      line(-12, -33, -5, -33, '#9bbac5', 2);
-      oval(0, -39, 15, 3, '#344d59', ink, 1.5);
-      path('M-24 -8V-29C-24 -57 24 -57 24 -29V-8', null, ink, 4);
-      oval(0, -50, 10, 3, null, metal, 2);
-    });
+
+  // Equal-length rigid links. Solve the knee from the hip and planted foot.
+  function leg({fx, fy, front, far}, x, y, pitch) {
+    const hip = (front ? 94 : -94) + (far ? 7 : -7);
+    const hx = x + hip * Math.cos(pitch), hy = y + hip * Math.sin(pitch) - (far ? 10 : 0);
+    const dx = fx - hx, dy = fy - 8 - hy;
+    const d = Math.hypot(dx, dy);
+    const k = Math.sqrt(Math.max(0, 84 * 84 - d * d / 4)) / d;
+    const a = hx + dx / 2 - dy * k, b = hy + dy / 2 + dx * k;
+    const color = far ? '#9daec6' : white;
+    stroke(a, b, fx, fy - 8, ink, 17);
+    stroke(a, b, fx, fy - 8, far ? shade : blue, 12);
+    stroke(fx - 6, fy - 7, fx + 7, fy - 7, ink, 14);
+    stroke(fx - 5, fy - 9, fx + 6, fy - 9, shade, 6);
+    stroke(hx, hy, a, b, ink, 28);
+    stroke(hx, hy, a, b, color, 23);
+    oval(a, b, 7, 7, ink);
+    oval(a, b, 3.5, 3.5, far ? shade : blue);
+    oval(hx, hy, 22, 22, ink);
+    oval(hx, hy, 19.5, 19.5, color);
+    oval(hx, hy, 11, 11, far ? shade : blue);
   }
-  function glow(x, y, r) {
-    let g = c.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, accent + '39');
-    g.addColorStop(1, accent + '00');
-    box(x - r, y - r, r * 2, r * 2, g);
+  function body(x, y, pitch, dip) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(pitch);
+    const wag = Math.sin(t * Math.PI);
+    stroke(-113, -26, -149, -48 + wag * 4, ink, 19);
+    stroke(-149, -48 + wag * 4, -161, -76 + wag * 7, ink, 15);
+    stroke(-113, -26, -149, -48 + wag * 4, white, 14);
+    stroke(-149, -48 + wag * 4, -161, -76 + wag * 7, white, 10);
+    shape('M-131 -17Q-131 -58 -91 -58H65L99 -88L133 -63L116 -1Q111 17 90 17H-96Q-131 17 -131 -17Z', white, ink, 3);
+    shape('M-123 -8Q-115 0 -90 0H87L113 -9Q111 16 90 16H-96Q-119 15 -123 -8Z', blue);
+    stroke(85, -74, 119, -46, ink, 12);
+    stroke(85, -74, 119, -46, mint, 6);
+    c.translate(118, -83);
+    c.rotate(0.12 + 0.12 * dip + 0.035 * wag);
+    shape('M-41 -6Q-41 -42 -9 -42H17Q42 -42 44 -15L60 -12Q69 -10 68 2L65 16Q63 29 42 29H-9Q-41 29 -41 -6Z', white, ink, 3);
+    shape('M-8 -23H28Q40 -23 41 -11V0Q41 10 28 10H-8Q-20 10 -20 -2V-11Q-20 -23 -8 -23Z', ink);
+    oval(21, -6, 5, 7, mint);
+    stroke(61, -7, 66, -5, ink, 10);
+    shape('M-13 -36Q-37 -44 -46 -24L-54 9Q-56 23 -42 21L-27 15Q-20 12 -19 1Z', shade, ink, 3);
+    c.restore();
   }
-  function grid() {
-    // Parallel ground tracks keep both stance lanes at the same speed.
-    for (let x = -96 - ((speed * t) % 72); x < 800; x += 72)
-      line(x + 48, 253, x - 48, 420, accent + '35', 1);
-    for (let i = 0; i < 11; i++) line(0, 251 + 1.65 * i * i, 680, 251 + 1.65 * i * i, accent + '39', 1);
-  }
-  function scan(x, y) {
-    const reach = 340,
-      rad = pi / 180;
-    local(x, y, 0, 1, () => {
-      const fade = c.createLinearGradient(0, 0, reach, 0);
-      fade.addColorStop(0, accent + '27');
-      fade.addColorStop(1, accent + '04');
-      const top = -reach * Math.tan(52 * rad),
-        bottom = reach * Math.tan(7 * rad);
-      path('M0 0L340 ' + top + 'V' + bottom + 'Z', fade);
-      for (const end of [top, bottom]) line(0, 0, reach, end, accent + '36', 1);
-    });
-  }
+
   function render() {
     c.setTransform(2, 0, 0, 2, 0, 0);
     c.clearRect(0, 0, 680, 420);
-    c.lineCap = 'round';
-    c.lineJoin = 'round';
-    const u = t * cadence,
-      s = scale,
-      Y = -130 + (4.4 / s) * cos(2 * tau * u);
-    glow(310, 208, 270);
-    grid();
-    scan(290 + s * roof.x, 342 + s * (Y + roof.y + roof.lensY));
-    local(290, 342, 0, s, () => {
-      oval(0, 0, 137, 8, '#0b243939');
+    c.lineCap = c.lineJoin = 'round';
+    const steps = Math.max(0, (t - 3.2) / 2.2);
+    const i = Math.floor(steps), u = steps - i;
+    const offset = 114 * (i + ease(u));
+    for (let j = i - 2; j <= i + 5; j++) stone(j, offset);
 
-      for (let x of [75, -75]) leg(x + 13, Y - 10, u + (x > 0 ? 0.5 : 0), true);
-      local(0, Y, 0, 1, () => {
-        panel(
-          'M-122 -24Q-121 -48 -82 -52H83Q127 -52 142 -23V11Q142 32 123 33H105L71 13H-81Q-121 13 -122 -24Z',
-          silver(0, -52, 0, 18),
-          2,
-        );
-        panel('M-98 -50L-75 -61H5L18 -54L14 -49Z', silver(0, -61, 0, -48), 1);
-        for (let i = 0; i < 3; i++) line(-68, -59 + i * 4, 5, -59 + i * 4, '#8b9baa', 1);
-        box(-51, -20, 78, 31, '#8297a7', 5, '#506578', 1);
-        for (let x of [-22, 1]) {
-          box(x, -10, 15, 18, metal, 3);
-          box(x + 2, -8, 10, 14, ink, 2);
-        }
-        for (let j = 0; j < 5; j++) line(-45 + j * 4, -12, -45 + j * 4, 3, metal, 2);
-        box(132, -20, 11, 44, ink, 4);
-        dot(138, -11, 3, metal);
-        line(137, 3, 137, 8, accent, 2);
-        box(103, 28, 35, 18, ink, 6);
-        oval(128, 45, 8, 8, ink);
-        oval(112, 45, 8, 8, ink);
-        line(106, 35, 133, 35, metal, 2);
-        box(-122, -27, 6, 18, '#ef6753', 3, ink, 1);
-        sensors();
-      });
-      for (let x of [75, -75]) leg(x - 12, Y + 4, u + (x > 0 ? 0 : 0.5), false);
-    });
+    const feet = [];
+    for (const far of [true, false]) {
+      for (const front of [false, true]) {
+        const phase = (t < 3.2 ? (t - 3.2) / 0.55 : u * 4) - (far ? 2 : 0) - (front ? 1 : 0);
+        feet.push(paw(i + (front ? 2 : 0), phase, front, far, offset));
+      }
+    }
+    const lean = ease((t - 0.55) / 0.87) - ease((t - 1.8) / 0.9);
+    const dip = ease((t - 1.5) / 0.26) - ease((t - 1.91) / 0.7);
+    const rear = mix(stoneY(i), stoneY(i + 1), ease(u));
+    const fore = mix(stoneY(i + 2), stoneY(i + 3), ease(u));
+    const x = 279 + lean * 19, y = (rear + fore) / 2 - 125 + 14 * dip - 4 * Math.sin(4 * Math.PI * u) ** 2;
+    const pitch = (fore - rear) / 228 + 0.17 * dip;
+    for (const foot of feet) if (foot.far) leg(foot, x, y, pitch);
+    body(x, y, pitch, dip);
+    for (const foot of feet) if (!foot.far) leg(foot, x, y, pitch);
   }
 
   function animate(ms) {
     if (!run || !visible) return;
-    if (ms - last > 30) {
-      t += Math.min(0.06, (ms - last) / 1000);
-      last = ms;
-      render();
-    }
+    t = (t + Math.min(0.06, (ms - last) / 1000)) % 12;
+    last = ms;
+    render();
     frame = requestAnimationFrame(animate);
   }
   function playback() {
     cancelAnimationFrame(frame);
+    cv.setAttribute('aria-label', document.documentElement.lang === 'ja'
+      ? '犬型ロボットが足を滑らせ、足場を選び直して渡る様子を描いたイラスト'
+      : 'Illustration of a robot dog slipping, choosing a safer foothold and crossing stepping stones');
     play.textContent =
       document.documentElement.lang === 'ja' ? (run ? 'Ⅱ 停止' : '▷ 再生') : run ? 'Ⅱ Pause' : '▷ Play';
     last = performance.now();
