@@ -66,6 +66,7 @@ source install/setup.bash && ros2 launch tf_explorer tf_explorer.launch.py""",
     dict(
         slug="so-arm100", title="SO-ARM100: One Arm, Three Ways to Learn", ja="SO-ARM100：1本のアーム、3通りの学習",
         tag=("Simulation · MuJoCo", "シミュレーション · MuJoCo"), repos=["so-arm100-il", "so-arm100-sim", "so-arm100-rl", "so-arm100-vla"],
+        links=[("https://www.kaggle.com/code/kaugmyat/one-action-or-twenty-action-chunking", "Kaggle notebook: one action or twenty?", "Kaggleノートブック：1アクションか20アクションか")],
         figs=[("so-arm100-lift.webp", 768, 480, "so-arm100.webp", "SO-ARM100 in MuJoCo: the ACT-style policy grasps the red cube and lifts it (one test episode)"),
               ("il-scaling.webp", 728, 468, None, "Lift success against the number of demonstrations for the state, image and ACT-style models")],
         intro=("The low-cost 5-DOF SO-ARM100 in MuJoCo. One shared bench (tasks, physics shifts, success rule) under three learners: imitation, PPO and a language-conditioned policy.",
