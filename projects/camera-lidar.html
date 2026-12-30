@@ -51,21 +51,21 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">Fusion degrades silently when the LiDAR-to-camera calibration drifts. How large an error matters, and can the data reveal it without labels?</span><span lang="ja">LiDAR-カメラ間のキャリブレーションがずれると、融合は気づかないうちに劣化する。どの程度の誤差が問題になり、ラベルなしでデータから検出できるか。</span></dd></div>
 <div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">Inject one known error per axis, project every LiDAR point with the true and the perturbed calibration, and measure the pixel shift. A label-free edge score compares LiDAR depth edges with image edges.</span><span lang="ja">軸ごとに既知の誤差を1つ加え、正しいキャリブレーションと誤差入りで全LiDAR点を投影し、ピクセルのずれを計測。ラベル不要のエッジスコアでLiDARの深度エッジと画像エッジを比較。</span></dd></div>
-<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">1° of yaw moves projected points 14.3–15.6 px out to 40 m. The edge check flags +1° / −1° of yaw in 100 % / 95 % of frames, but +1° / −1° of pitch in 93 % / 45 %: a pitch error in one direction goes unnoticed.</span><span lang="ja">ヨー角1°で40 mまでの投影点は14.3〜15.6 pxずれる。エッジ検査はヨー角+1° / −1°を100 % / 95 %のフレームで検出するが、ピッチ角+1° / −1°は93 % / 45 %で、片方向のずれは見逃す。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">1° of yaw moves projected points 14.3–15.6 px out to 40 m. The edge check flags +1° / −1° of yaw in 100 % / 95 % of frames, but +1° / −1° of pitch in 93 % / 44 %: a pitch error in one direction goes unnoticed.</span><span lang="ja">ヨー角1°で40 mまでの投影点は14.3〜15.6 pxずれる。エッジ検査はヨー角+1° / −1°を100 % / 95 %のフレームで検出するが、ピッチ角+1° / −1°は93 % / 44 %で、片方向のずれは見逃す。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
 <thead><tr><th><span lang="en">error</span><span lang="ja">誤差</span></th><th><span lang="en">shift &lt; 10 m (px)</span><span lang="ja">ずれ &lt; 10 m (px)</span></th><th><span lang="en">shift 20–40 m (px)</span><span lang="ja">ずれ 20〜40 m (px)</span></th><th><span lang="en">frames flagged (+ / −)</span><span lang="ja">検出フレーム (+ / −)</span></th></tr></thead>
 <tbody>
 <tr><td>yaw ±1°</td><td>15.5–15.6</td><td>14.3–14.4</td><td>100 % / 95 %</td></tr>
-<tr><td>pitch ±1°</td><td>13.1</td><td>12.6</td><td>93 % / 45 %</td></tr>
-<tr><td>roll ±1°</td><td>6.1</td><td>3.9</td><td>71 % / 73 %</td></tr>
-<tr><td>tx ±10 cm</td><td>9.8</td><td>2.7</td><td>100 % / 89 %</td></tr>
+<tr><td>pitch ±1°</td><td>13.1</td><td>12.6</td><td>93 % / 44 %</td></tr>
+<tr><td>roll ±1°</td><td>6.1</td><td>3.9</td><td>71 % / 72 %</td></tr>
+<tr><td>tx ±10 cm</td><td>9.8</td><td>2.7</td><td>100 % / 88 %</td></tr>
 <tr><td>ty ±10 cm</td><td>9.6–9.8</td><td>2.7</td><td>49 % / 92 %</td></tr>
 </tbody></table></div>
 <figure class="page-fig"><img src="../img/calib-sensitivity.webp" width="1100" height="770" loading="lazy" decoding="async" alt="Pixel shift of projected LiDAR points per injected error and depth"></figure>
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
-<li><span lang="en">The edge check is weaker elsewhere: on three other moving drives at least one 1° error goes unnoticed in 81–91 % of frames, and a repair tuned on this drive failed there. As a calibration estimator the edge score recovers yaw within 0.11° on 4 of 5 drives, pitch on only 2 of 5; all three pre-registered held-out drives fail in pitch.</span><span lang="ja">エッジ検査は他の走行では弱く、移動中の別の3走行では81〜91 %のフレームで1°の誤差を少なくとも1つ見逃し、この走行で調整した改善案もそこでは不合格だった。キャリブレーション推定器としては、ヨー角は5走行中4で0.11°以内に回復するが、ピッチ角は5中2のみ。事前登録したホールドアウト3走行はすべてピッチ角で失敗。</span></li>
+<li><span lang="en">The edge check is weaker elsewhere: on three other moving drives at least one 1° error goes unnoticed in 85–94 % of frames, and a repair tuned on this drive failed there. As a calibration estimator the edge score recovers yaw within 0.11° on 3 of 5 drives, pitch on only 2 of 5; all three pre-registered held-out drives fail in pitch.</span><span lang="ja">エッジ検査は他の走行では弱く、移動中の別の3走行では85〜94 %のフレームで1°の誤差を少なくとも1つ見逃し、この走行で調整した改善案もそこでは不合格だった。キャリブレーション推定器としては、ヨー角は5走行中3で0.11°以内に回復するが、ピッチ角は5中2のみ。事前登録したホールドアウト3走行はすべてピッチ角で失敗。</span></li>
 <li><span lang="en">One public dataset and one camera; no own hardware.</span><span lang="ja">公開データセット1つ、カメラ1台のみ。自前のハードウェアなし。</span></li>
 </ul>
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
