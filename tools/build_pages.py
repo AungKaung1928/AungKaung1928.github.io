@@ -29,8 +29,8 @@ P = [
         table=(("error", "誤差"), ("shift < 10 m (px)", "ずれ < 10 m (px)"), ("shift 20–40 m (px)", "ずれ 20〜40 m (px)"), ("frames flagged (+ / −)", "検出フレーム (+ / −)")),
         rows=[("yaw ±1°", "15.5–15.6", "14.3–14.4", "100 % / 95 %"), ("pitch ±1°", "13.1", "12.6", "93 % / 44 %"), ("roll ±1°", "6.1", "3.9", "71 % / 72 %"),
               ("tx ±10 cm", "9.8", "2.7", "100 % / 88 %"), ("ty ±10 cm", "9.6–9.8", "2.7", "49 % / 92 %")],
-        limits=[("The edge check is weaker elsewhere: on three other moving drives at least one 1° error goes unnoticed in 85–94 % of frames, and a repair tuned on this drive failed there. As a calibration estimator the edge score recovers yaw within 0.11° on 3 of 5 drives, pitch on only 2 of 5; all three pre-registered held-out drives fail in pitch.",
-                 "エッジ検査は他の走行では弱く、移動中の別の3走行では85〜94 %のフレームで1°の誤差を少なくとも1つ見逃し、この走行で調整した改善案もそこでは不合格だった。キャリブレーション推定器としては、ヨー角は5走行中3で0.11°以内に回復するが、ピッチ角は5中2のみ。事前登録したホールドアウト3走行はすべてピッチ角で失敗。"),
+        limits=[("The edge check is weaker elsewhere: on three other moving drives at least one 1° error goes unnoticed in 85–94 % of frames, and three attempted repairs failed the rules written before they were scored there. As a calibration estimator the edge score recovers yaw within 0.11° on 3 of 5 drives, pitch on only 2 of 5; all three pre-registered held-out drives fail in pitch.",
+                 "エッジ検査は他の走行では弱く、移動中の別の3走行では85〜94 %のフレームで1°の誤差を少なくとも1つ見逃し、改善案を3つ試したが、いずれも採点前に決めた合格基準に届かなかった。キャリブレーション推定器としては、ヨー角は5走行中3で0.11°以内に回復するが、ピッチ角は5中2のみ。事前登録したホールドアウト3走行はすべてピッチ角で失敗。"),
                 ("One public dataset and one camera; no own hardware.", "公開データセット1つ、カメラ1台のみ。自前のハードウェアなし。")],
         run="""git clone https://github.com/AungKaung1928/camera-lidar-perception && cd camera-lidar-perception
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
@@ -90,7 +90,7 @@ source install/setup.bash && ros2 launch tf_explorer tf_explorer.launch.py""",
 python3 -m venv .venv && . .venv/bin/activate
 pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt && pip install -e ".[dev]"
-python -m pytest tests             # 96 passed, 1 skipped, including a record-train-evaluate smoke""",
+python -m pytest tests             # 108 passed, 1 skipped, including a record-train-evaluate smoke""",
     ),
     dict(
         slug="mujoco-vecenv-cpp", title="Threaded C++ Simulation Backend", ja="スレッド化したC++シミュレーション環境",
@@ -403,8 +403,8 @@ APPS = [
      "ゼロからROS 2、Nav2、MoveItまで全51章。英語・日本語・ビルマ語。"),
     ("Hello Physical AI", "https://hello-physical-ai.vercel.app", "hello-physical-ai", "How robots learn, in twelve chapters on one SO-ARM100 arm.",
      "1台のSO-ARM100アームで、ロボットの学び方を12章で。"),
-    ("Robot Perception", "https://pixels-to-pose.vercel.app", "robot-perception", "From camera pixels to a scored pose, in twelve chapters of measured numbers.",
-     "カメラの画素から評価付きの姿勢まで、実測の数値でたどる12章。"),
+    ("Robot Perception", "https://pixels-to-pose.vercel.app", "robot-perception", "From camera pixels to a scored pose, in thirteen chapters of measured numbers.",
+     "カメラの画素から評価付きの姿勢まで、実測の数値でたどる13章。"),
     ("Photon to Torque", "https://photon-to-torque.vercel.app", "photon-to-torque", "One control tick from camera to motor.", "カメラからモーターまでの制御1周期。"),
     ("Demos to Policy", "https://demos-to-policy.vercel.app", "demos-to-policy", "How to read imitation-learning results.", "模倣学習の結果の読み方。"),
     ("Reward Is the Spec", "https://reward-is-the-spec.vercel.app", "reward-is-the-spec", "Designing a reward from measured term shares.", "計測した項の割合から報酬を設計。"),
