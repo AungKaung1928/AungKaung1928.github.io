@@ -90,7 +90,7 @@ source install/setup.bash && ros2 launch tf_explorer tf_explorer.launch.py""",
 python3 -m venv .venv && . .venv/bin/activate
 pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt && pip install -e ".[dev]"
-python -m pytest tests             # 108 passed, 1 skipped, including a record-train-evaluate smoke""",
+python -m pytest tests             # 113 passed, 1 skipped, including a record-train-evaluate smoke""",
     ),
     dict(
         slug="mujoco-vecenv-cpp", title="Threaded C++ Simulation Backend", ja="スレッド化したC++シミュレーション環境",
