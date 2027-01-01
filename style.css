@@ -169,6 +169,7 @@ html:not(.dark-mode) .home {
     color: var(--intro-label); letter-spacing: 0.04em; text-wrap: balance;
     font: 700 clamp(11px, 1.17vw, 14px)/1.5 'SFMono-Regular', Consolas, monospace;
 }
+.job-title { word-break: keep-all; }
 .hero-desc { max-width: 410px; color: #bddaea; font-size: clamp(16px, 1.46vw, 19px); line-height: 1.56; text-wrap: pretty; }
 .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 23px; padding-top: 7px; font: 700 14px/1.55 var(--font); }
 .hero-links a:first-child { padding: 12px 18px; background: var(--intro-label); color: var(--intro); border-radius: 6px; }
