@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TF Transform Explorer — Aung Kaung Myat</title>
-<meta name="description" content="ROS 2 Humble package for a TurtleBot3 Burger in Gazebo Harmonic. One launch file starts all of it.">
+<meta name="description" content="ROS 2 Humble package for a TurtleBot3 Burger in Gazebo Harmonic. One launch file starts all of it except the keepout plugin, which is off by default.">
 <meta name="author" content="Aung Kaung Myat">
 <link rel="canonical" href="https://aungkaung1928.github.io/projects/tf-explorer.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aungkaung1928.github.io/projects/tf-explorer.html">
 <meta property="og:title" content="TF Transform Explorer">
-<meta property="og:description" content="ROS 2 Humble package for a TurtleBot3 Burger in Gazebo Harmonic. One launch file starts all of it.">
+<meta property="og:description" content="ROS 2 Humble package for a TurtleBot3 Burger in Gazebo Harmonic. One launch file starts all of it except the keepout plugin, which is off by default.">
 <meta property="og:image" content="https://aungkaung1928.github.io/img/og/tf-explorer.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -45,8 +45,8 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <article class="container page-body">
 <p class="card-tag"><span lang="en">Simulation · ROS 2 + Gazebo</span><span lang="ja">シミュレーション · ROS 2 + Gazebo</span></p>
 <h1>TF Transform Explorer</h1>
-<p class="page-intro" lang="en">ROS 2 Humble package for a TurtleBot3 Burger in Gazebo Harmonic. One launch file starts all of it.</p>
-<p class="page-intro" lang="ja">Gazebo Harmonic上のTurtleBot3 Burger向けROS 2 Humbleパッケージ。launchファイル1つで全体が起動。</p>
+<p class="page-intro" lang="en">ROS 2 Humble package for a TurtleBot3 Burger in Gazebo Harmonic. One launch file starts all of it except the keepout plugin, which is off by default.</p>
+<p class="page-intro" lang="ja">Gazebo Harmonic上のTurtleBot3 Burger向けROS 2 Humbleパッケージ。launchファイル1つで、標準では無効のkeepoutプラグイン以外のすべてが起動。</p>
 <figure class="page-fig fig-light"><img src="../img/tf-tree.svg" width="860" height="548" fetchpriority="high" decoding="async" alt="TF tree: map, odom, base_footprint, base_link and the sensor frames"></figure>
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">A navigation stack fails quietly when a transform goes stale or wrong. TF health should be data you can read, not a guess from RViz.</span><span lang="ja">transformが古くなったり誤ったりすると、ナビゲーションは静かに失敗する。TFの健全性はRVizで推測するものではなく、読めるデータであるべき。</span></dd></div>
