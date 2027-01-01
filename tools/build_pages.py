@@ -109,8 +109,10 @@ python -m pytest tests             # 113 passed, 1 skipped, including a record-t
         limits=[("Faster training, not a better policy.", "学習が速くなるだけで、方策が良くなるわけではない。"),
                 ("The timing reference drifted during both speed runs (1.93× and 2.04×): read it as about 2×.",
                  "速度計測は2回とも（1.93倍と2.04倍）、基準の計測値が途中で変動した。約2倍と読むこと。"),
-                ("The C++ runs trained with a joint-velocity penalty 21× weaker than the Python runs; the weight is fixed, a retrain is pending.",
-                 "C++側の学習は関節速度ペナルティがPython側の21分の1だった。重みは修正済み、再学習は未実施。")],
+                ("Speed and training times were measured before step() got a lock for a safe close() on 2026-12-31. Old and new code side by side on 2027-01-01 showed no speed difference at 1, 2 and 4 threads; 8 threads and the training times were not measured again.",
+                 "速度と学習時間は、close()を安全にするロックをstep()に追加した2026-12-31より前の計測。2027-01-01に新旧のコードを並べて測り、1、2、4スレッドでは速度の差は見られなかった。8スレッドと学習時間は再計測していない。"),
+                ("The C++ runs trained with an older reward whose joint-velocity penalty was 21× weaker, so the return row compares two rewards as well as two backends; the weight is fixed, a retrain is pending.",
+                 "C++側の学習は、関節速度ペナルティがPython側の21分の1だった古い報酬で行った。returnの行は環境の違いだけでなく報酬の違いも含む比較。重みは修正済み、再学習は未実施。")],
         run=None,
     ),
     dict(
