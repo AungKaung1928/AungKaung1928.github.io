@@ -51,22 +51,22 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 <dl class="par">
 <div><dt><span lang="en">Problem</span><span lang="ja">課題</span></dt><dd><span lang="en">Results from different learners compare only on one bench with one success rule per task, plus held-out physics. PPO gets 100 episodes × 5 evaluation seeds per cell, the table below 100 × 4 (one seed reused demo scenes), the average over 16 training seeds 25 × 4, the language policy 20 × 3 or 4.</span><span lang="ja">異なる学習法の結果は、同じベンチ・タスクごとに同じ成功判定でのみ比較できる。さらにホールドアウトの物理条件でも試す。1セルあたりPPOは100エピソード × 5評価シード、下の表は100 × 4（1つはデモと同じ場面だったため除外）、学習シード16個の平均は25 × 4、言語方策は20 × 3または4。</span></dd></div>
 <div><dt><span lang="en">Approach</span><span lang="ja">方法</span></dt><dd><span lang="en">Imitation from 200 scripted demos (BC, DAgger, ACT-style action chunking); PPO with domain randomisation; a small language-conditioned policy tested on unseen paraphrases.</span><span lang="ja">スクリプト化した200デモからの模倣（BC、DAgger、ACT方式のaction chunking）、ドメインランダム化付きPPO、未知の言い換えで試す小さな言語条件付き方策。</span></dd></div>
-<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">Same network, 16 training seeds: chunks of 20 actions lift the cube 0.48 of the time on average, single actions 0.10. 10 of the 16 chunked runs reach 0.63 to 0.87, the other 6 stay at 0.32 or below. With the same amount of training, 4 training seeds show no effect of a DR fine-tune on PPO&#x27;s held-out drop (0.108 without, 0.050 with).</span><span lang="ja">同じネットワーク、学習シード16個の平均で、20アクションのチャンクは0.48、1アクションは0.10の割合でキューブを持ち上げた。チャンク方式の16回のうち10回は0.63〜0.87、残り6回は0.32以下。学習量をそろえた学習シード4個の比較では、DR ファインチューニングがPPOのホールドアウト低下に与える効果は示せなかった（低下: なし0.108、あり0.050）。</span></dd></div>
+<div><dt><span lang="en">Result</span><span lang="ja">結果</span></dt><dd><span lang="en">Same network, 16 training seeds: chunks of 20 actions, with overlapping predictions averaged, lift the cube 0.48 of the time on average, single actions 0.10; the two effects were not tested apart. 10 of the 16 chunked runs reach 0.63 to 0.87, the other 6 stay at 0.32 or below. With the same amount of training, 4 training seeds show no effect of a DR fine-tune on PPO&#x27;s held-out drop (0.108 without, 0.050 with).</span><span lang="ja">同じネットワーク、学習シード16個の平均で、20アクションのチャンク（重なる予測の平均あり）は0.48、1アクションは0.10の割合でキューブを持ち上げた。チャンクと平均の効果は分けて調べていない。チャンク方式の16回のうち10回は0.63〜0.87、残り6回は0.32以下。学習量をそろえた学習シード4個の比較では、DR ファインチューニングがPPOのホールドアウト低下に与える効果は示せなかった（低下: なし0.108、あり0.050）。</span></dd></div>
 </dl>
 <div class="table-wrap"><table>
 <thead><tr><th><span lang="en">policy, lift from the camera</span><span lang="ja">方策（カメラ入力で持ち上げ）</span></th><th><span lang="en">success</span><span lang="ja">成功率</span></th></tr></thead>
 <tbody>
 <tr><td>scripted expert (ceiling)</td><td>0.93 ± 0.02</td></tr>
 <tr><td>BC, single step</td><td>0.06 ± 0.01</td></tr>
-<tr><td>DAgger</td><td>0.12 ± 0.07</td></tr>
-<tr><td>ACT-style, chunk of 20</td><td>0.75 ± 0.03</td></tr>
+<tr><td>DAgger, +100 relabelled rollouts</td><td>0.12 ± 0.07</td></tr>
+<tr><td>ACT-style transformer, chunk of 20</td><td>0.75 ± 0.03</td></tr>
 </tbody></table></div>
 <figure class="page-fig"><img src="../img/il-scaling.webp" width="728" height="468" loading="lazy" decoding="async" alt="Lift success against the number of demonstrations for the state, image and ACT-style models"></figure>
 <h2><span lang="en">Limits</span><span lang="ja">限界</span></h2>
 <ul class="limits">
-<li><span lang="en">One training seed per row; the 0.75 run is one of the better ones. In shorter 20-epoch runs at 200 demos the ACT-style model spans 0.08–0.60 across 6 seeds on new scenes.</span><span lang="ja">各行の学習時の乱数シードは1つで、0.75は良い方の結果。より短い20エポックの学習では、200デモのACT方式は新しいシーンで6シードの成功率が0.08〜0.60とばらつく。</span></li>
+<li><span lang="en">One training seed per row, and the DAgger run also differs in training length; the 0.75 run is one of the better ones. In shorter 20-epoch runs at 200 demos the ACT-style model spans 0.08–0.60 across 6 seeds on new scenes.</span><span lang="ja">各行の学習時の乱数シードは1つで、DAggerは学習の長さも異なる。0.75は良い方の結果。より短い20エポックの学習では、200デモのACT方式は新しいシーンで6シードの成功率が0.08〜0.60とばらつく。</span></li>
 <li><span lang="en">The figure above was scored on the scenes of the demonstrations. On new scenes the 20-epoch ACT-style curve is lower at every size: mean 0.06, 0.17, 0.22, 0.33, 0.38 for 10, 25, 50, 100, 200 demos, against 0.08, 0.24, 0.30, 0.41, 0.51 (6 training seeds per size).</span><span lang="ja">上の図はデモと同じシーンで採点したもの。新しいシーンでは、20エポックのACT方式の曲線はどのデモ数でも低い：10、25、50、100、200デモで平均0.06、0.17、0.22、0.33、0.38、デモと同じシーンでは0.08、0.24、0.30、0.41、0.51（各デモ数で学習シード6つ）。</span></li>
-<li><span lang="en">The language policy is weak: 0.102 on seen instructions, 0.036 on held-out (task, colour) pairs.</span><span lang="ja">言語方策は弱い：既知の指示で0.102、ホールドアウトの（タスク、色）の組で0.036。</span></li>
+<li><span lang="en">The language policy is weak: 0.102 on seen instructions, 0.036 on held-out (task, colour) pairs. Most of the gap is the task mix: no held-out pair is a reach, the easiest task, and without reach the seen score is 0.044.</span><span lang="ja">言語方策は弱い：既知の指示で0.102、ホールドアウトの（タスク、色）の組で0.036。差の大部分はタスクの構成による：ホールドアウトの組には最も易しいreachがなく、reachを除くと既知の指示でも0.044。</span></li>
 <li><span lang="en">Simulation only; transfer results are sim-to-sim.</span><span lang="ja">シミュレーションのみ。転移の結果はsim-to-sim。</span></li>
 </ul>
 <h2><span lang="en">Reproduce</span><span lang="ja">再現方法</span></h2>
